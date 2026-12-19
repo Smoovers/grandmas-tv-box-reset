@@ -1,321 +1,541 @@
 {
   "closed": [],
+  "credits_left": 496,
   "ignored": [],
   "odds_cache": {
-    "at": "2026-12-19T21:19:26.186610+00:00",
-    "games": [
-      {
-        "away_team": "Seattle Seahawks",
-        "commence_time": "2026-12-19T22:00:00Z",
-        "home_team": "Philadelphia Eagles",
-        "probs": {
-          "Philadelphia Eagles": 0.1608,
-          "Seattle Seahawks": 0.8392,
-          "_books": 9
+    "NBA": {
+      "at": "2026-12-19T21:36:51.760510+00:00",
+      "games": [
+        {
+          "away_team": "Portland Trail Blazers",
+          "commence_time": "2026-12-19T23:10:00Z",
+          "home_team": "Charlotte Hornets",
+          "probs": {
+            "Charlotte Hornets": 0.3931,
+            "Portland Trail Blazers": 0.6069,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Orlando Magic",
+          "commence_time": "2026-12-20T00:10:00Z",
+          "home_team": "Atlanta Hawks",
+          "probs": {
+            "Atlanta Hawks": 0.6064,
+            "Orlando Magic": 0.3936,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Chicago Bulls",
+          "commence_time": "2026-12-20T01:10:00Z",
+          "home_team": "Dallas Mavericks",
+          "probs": {
+            "Chicago Bulls": 0.3228,
+            "Dallas Mavericks": 0.6772,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Los Angeles Lakers",
+          "commence_time": "2026-12-20T02:10:00Z",
+          "home_team": "Denver Nuggets",
+          "probs": {
+            "Denver Nuggets": 0.698,
+            "Los Angeles Lakers": 0.302,
+            "_books": 9
+          }
         }
-      },
-      {
-        "away_team": "Chicago Bears",
-        "commence_time": "2026-12-20T01:20:00Z",
-        "home_team": "Buffalo Bills",
-        "probs": {
-          "Buffalo Bills": 0.6271,
-          "Chicago Bears": 0.3729,
-          "_books": 9
+      ]
+    },
+    "NFL": {
+      "at": "2026-12-19T21:36:51.760510+00:00",
+      "games": [
+        {
+          "away_team": "Seattle Seahawks",
+          "commence_time": "2026-12-19T22:00:00Z",
+          "home_team": "Philadelphia Eagles",
+          "probs": {
+            "Philadelphia Eagles": 0.1608,
+            "Seattle Seahawks": 0.8392,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Chicago Bears",
+          "commence_time": "2026-12-20T01:20:00Z",
+          "home_team": "Buffalo Bills",
+          "probs": {
+            "Buffalo Bills": 0.6271,
+            "Chicago Bears": 0.3729,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Atlanta Falcons",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "Washington Commanders",
+          "probs": {
+            "Atlanta Falcons": 0.3111,
+            "Washington Commanders": 0.6889,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Baltimore Ravens",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "Pittsburgh Steelers",
+          "probs": {
+            "Baltimore Ravens": 0.4289,
+            "Pittsburgh Steelers": 0.5711,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Cincinnati Bengals",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "Carolina Panthers",
+          "probs": {
+            "Carolina Panthers": 0.375,
+            "Cincinnati Bengals": 0.625,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Cleveland Browns",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "New York Giants",
+          "probs": {
+            "Cleveland Browns": 0.4086,
+            "New York Giants": 0.5914,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Miami Dolphins",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "Green Bay Packers",
+          "probs": {
+            "Green Bay Packers": 0.8653,
+            "Miami Dolphins": 0.1347,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Jacksonville Jaguars",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "Houston Texans",
+          "probs": {
+            "Houston Texans": 0.6486,
+            "Jacksonville Jaguars": 0.3514,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Indianapolis Colts",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "Tennessee Titans",
+          "probs": {
+            "Indianapolis Colts": 0.5137,
+            "Tennessee Titans": 0.4863,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "New Orleans Saints",
+          "commence_time": "2026-12-20T18:00:00Z",
+          "home_team": "Tampa Bay Buccaneers",
+          "probs": {
+            "New Orleans Saints": 0.2754,
+            "Tampa Bay Buccaneers": 0.7246,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "New York Jets",
+          "commence_time": "2026-12-20T21:05:00Z",
+          "home_team": "Arizona Cardinals",
+          "probs": {
+            "Arizona Cardinals": 0.3372,
+            "New York Jets": 0.6628,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Dallas Cowboys",
+          "commence_time": "2026-12-20T21:25:00Z",
+          "home_team": "Los Angeles Rams",
+          "probs": {
+            "Dallas Cowboys": 0.3571,
+            "Los Angeles Rams": 0.6429,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Denver Broncos",
+          "commence_time": "2026-12-20T21:25:00Z",
+          "home_team": "Las Vegas Raiders",
+          "probs": {
+            "Denver Broncos": 0.7261,
+            "Las Vegas Raiders": 0.2739,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Detroit Lions",
+          "commence_time": "2026-12-21T01:20:00Z",
+          "home_team": "Minnesota Vikings",
+          "probs": {
+            "Detroit Lions": 0.3475,
+            "Minnesota Vikings": 0.6525,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "New England Patriots",
+          "commence_time": "2026-12-22T01:15:00Z",
+          "home_team": "Kansas City Chiefs",
+          "probs": {
+            "Kansas City Chiefs": 0.8309,
+            "New England Patriots": 0.1691,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Houston Texans",
+          "commence_time": "2026-12-25T01:15:00Z",
+          "home_team": "Philadelphia Eagles",
+          "probs": {
+            "Houston Texans": 0.7173,
+            "Philadelphia Eagles": 0.2827,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Green Bay Packers",
+          "commence_time": "2026-12-25T18:00:00Z",
+          "home_team": "Chicago Bears",
+          "probs": {
+            "Chicago Bears": 0.6705,
+            "Green Bay Packers": 0.3295,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Buffalo Bills",
+          "commence_time": "2026-12-25T21:30:00Z",
+          "home_team": "Denver Broncos",
+          "probs": {
+            "Buffalo Bills": 0.5823,
+            "Denver Broncos": 0.4177,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Los Angeles Rams",
+          "commence_time": "2026-12-26T01:15:00Z",
+          "home_team": "Seattle Seahawks",
+          "probs": {
+            "Los Angeles Rams": 0.3272,
+            "Seattle Seahawks": 0.6728,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Cincinnati Bengals",
+          "commence_time": "2026-12-26T21:30:00Z",
+          "home_team": "Indianapolis Colts",
+          "probs": {
+            "Cincinnati Bengals": 0.7959,
+            "Indianapolis Colts": 0.2041,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Washington Commanders",
+          "commence_time": "2026-12-27T01:00:00Z",
+          "home_team": "Minnesota Vikings",
+          "probs": {
+            "Minnesota Vikings": 0.715,
+            "Washington Commanders": 0.285,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Arizona Cardinals",
+          "commence_time": "2026-12-27T18:00:00Z",
+          "home_team": "New Orleans Saints",
+          "probs": {
+            "Arizona Cardinals": 0.4,
+            "New Orleans Saints": 0.6,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Tampa Bay Buccaneers",
+          "commence_time": "2026-12-27T18:00:00Z",
+          "home_team": "Atlanta Falcons",
+          "probs": {
+            "Atlanta Falcons": 0.365,
+            "Tampa Bay Buccaneers": 0.635,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Cleveland Browns",
+          "commence_time": "2026-12-27T18:00:00Z",
+          "home_team": "Baltimore Ravens",
+          "probs": {
+            "Baltimore Ravens": 0.5287,
+            "Cleveland Browns": 0.4713,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Carolina Panthers",
+          "commence_time": "2026-12-27T18:00:00Z",
+          "home_team": "Pittsburgh Steelers",
+          "probs": {
+            "Carolina Panthers": 0.4561,
+            "Pittsburgh Steelers": 0.5439,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Tennessee Titans",
+          "commence_time": "2026-12-27T18:00:00Z",
+          "home_team": "Las Vegas Raiders",
+          "probs": {
+            "Las Vegas Raiders": 0.5692,
+            "Tennessee Titans": 0.4308,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Los Angeles Chargers",
+          "commence_time": "2026-12-27T18:00:00Z",
+          "home_team": "Miami Dolphins",
+          "probs": {
+            "Los Angeles Chargers": 0.6368,
+            "Miami Dolphins": 0.3632,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "New England Patriots",
+          "commence_time": "2026-12-27T18:00:00Z",
+          "home_team": "New York Jets",
+          "probs": {
+            "New England Patriots": 0.4437,
+            "New York Jets": 0.5563,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "San Francisco 49ers",
+          "commence_time": "2026-12-27T21:25:00Z",
+          "home_team": "Kansas City Chiefs",
+          "probs": {
+            "Kansas City Chiefs": 0.439,
+            "San Francisco 49ers": 0.561,
+            "_books": 4
+          }
+        },
+        {
+          "away_team": "Jacksonville Jaguars",
+          "commence_time": "2026-12-28T01:20:00Z",
+          "home_team": "Dallas Cowboys",
+          "probs": {
+            "Dallas Cowboys": 0.3808,
+            "Jacksonville Jaguars": 0.6192,
+            "_books": 3
+          }
+        },
+        {
+          "away_team": "New York Giants",
+          "commence_time": "2026-12-29T01:15:00Z",
+          "home_team": "Detroit Lions",
+          "probs": {
+            "Detroit Lions": 0.7203,
+            "New York Giants": 0.2797,
+            "_books": 3
+          }
         }
-      },
-      {
-        "away_team": "Atlanta Falcons",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "Washington Commanders",
-        "probs": {
-          "Atlanta Falcons": 0.3089,
-          "Washington Commanders": 0.6911,
-          "_books": 9
+      ]
+    },
+    "NHL": {
+      "at": "2026-12-19T21:36:51.760510+00:00",
+      "games": [
+        {
+          "away_team": "Utah Mammoth",
+          "commence_time": "2026-12-19T20:45:03Z",
+          "home_team": "Edmonton Oilers",
+          "probs": {
+            "Edmonton Oilers": 0.6966,
+            "Utah Mammoth": 0.3034,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Montr\u00e9al Canadiens",
+          "commence_time": "2026-12-20T00:00:00Z",
+          "home_team": "Minnesota Wild",
+          "probs": {
+            "Minnesota Wild": 0.5995,
+            "Montr\u00e9al Canadiens": 0.4005,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Los Angeles Kings",
+          "commence_time": "2026-12-20T00:10:00Z",
+          "home_team": "Columbus Blue Jackets",
+          "probs": {
+            "Columbus Blue Jackets": 0.4895,
+            "Los Angeles Kings": 0.5105,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Dallas Stars",
+          "commence_time": "2026-12-20T00:10:00Z",
+          "home_team": "Winnipeg Jets",
+          "probs": {
+            "Dallas Stars": 0.5714,
+            "Winnipeg Jets": 0.4286,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "St Louis Blues",
+          "commence_time": "2026-12-20T00:10:00Z",
+          "home_team": "Washington Capitals",
+          "probs": {
+            "St Louis Blues": 0.3863,
+            "Washington Capitals": 0.6137,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Tampa Bay Lightning",
+          "commence_time": "2026-12-20T00:10:00Z",
+          "home_team": "Toronto Maple Leafs",
+          "probs": {
+            "Tampa Bay Lightning": 0.5527,
+            "Toronto Maple Leafs": 0.4473,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "San Jose Sharks",
+          "commence_time": "2026-12-20T03:10:00Z",
+          "home_team": "Vancouver Canucks",
+          "probs": {
+            "San Jose Sharks": 0.599,
+            "Vancouver Canucks": 0.401,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Ottawa Senators",
+          "commence_time": "2026-12-20T13:10:00Z",
+          "home_team": "Chicago Blackhawks",
+          "probs": {
+            "Chicago Blackhawks": 0.307,
+            "Ottawa Senators": 0.693,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "Philadelphia Flyers",
+          "commence_time": "2026-12-20T18:10:00Z",
+          "home_team": "Boston Bruins",
+          "probs": {
+            "Boston Bruins": 0.4895,
+            "Philadelphia Flyers": 0.5105,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "Dallas Stars",
+          "commence_time": "2026-12-20T22:10:00Z",
+          "home_team": "Winnipeg Jets",
+          "probs": {
+            "Dallas Stars": 0.5527,
+            "Winnipeg Jets": 0.4473,
+            "_books": 7
+          }
+        },
+        {
+          "away_team": "Tampa Bay Lightning",
+          "commence_time": "2026-12-20T22:10:00Z",
+          "home_team": "Detroit Red Wings",
+          "probs": {
+            "Detroit Red Wings": 0.4485,
+            "Tampa Bay Lightning": 0.5515,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Los Angeles Kings",
+          "commence_time": "2026-12-20T23:10:00Z",
+          "home_team": "Buffalo Sabres",
+          "probs": {
+            "Buffalo Sabres": 0.593,
+            "Los Angeles Kings": 0.407,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Anaheim Ducks",
+          "commence_time": "2026-12-21T00:10:00Z",
+          "home_team": "Edmonton Oilers",
+          "probs": {
+            "Anaheim Ducks": 0.434,
+            "Edmonton Oilers": 0.566,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "Nashville Predators",
+          "commence_time": "2026-12-21T00:10:00Z",
+          "home_team": "New Jersey Devils",
+          "probs": {
+            "Nashville Predators": 0.4185,
+            "New Jersey Devils": 0.5815,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "New York Rangers",
+          "commence_time": "2026-12-21T00:10:00Z",
+          "home_team": "New York Islanders",
+          "probs": {
+            "New York Islanders": 0.5222,
+            "New York Rangers": 0.4778,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "Seattle Kraken",
+          "commence_time": "2026-12-21T01:10:00Z",
+          "home_team": "Colorado Avalanche",
+          "probs": {
+            "Colorado Avalanche": 0.7339,
+            "Seattle Kraken": 0.2661,
+            "_books": 8
+          }
         }
-      },
-      {
-        "away_team": "Baltimore Ravens",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "Pittsburgh Steelers",
-        "probs": {
-          "Baltimore Ravens": 0.4289,
-          "Pittsburgh Steelers": 0.5711,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Cincinnati Bengals",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "Carolina Panthers",
-        "probs": {
-          "Carolina Panthers": 0.375,
-          "Cincinnati Bengals": 0.625,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Cleveland Browns",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "New York Giants",
-        "probs": {
-          "Cleveland Browns": 0.4086,
-          "New York Giants": 0.5914,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Miami Dolphins",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "Green Bay Packers",
-        "probs": {
-          "Green Bay Packers": 0.8653,
-          "Miami Dolphins": 0.1347,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Jacksonville Jaguars",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "Houston Texans",
-        "probs": {
-          "Houston Texans": 0.6486,
-          "Jacksonville Jaguars": 0.3514,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Indianapolis Colts",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "Tennessee Titans",
-        "probs": {
-          "Indianapolis Colts": 0.5137,
-          "Tennessee Titans": 0.4863,
-          "_books": 8
-        }
-      },
-      {
-        "away_team": "New Orleans Saints",
-        "commence_time": "2026-12-20T18:00:00Z",
-        "home_team": "Tampa Bay Buccaneers",
-        "probs": {
-          "New Orleans Saints": 0.2754,
-          "Tampa Bay Buccaneers": 0.7246,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "New York Jets",
-        "commence_time": "2026-12-20T21:05:00Z",
-        "home_team": "Arizona Cardinals",
-        "probs": {
-          "Arizona Cardinals": 0.3372,
-          "New York Jets": 0.6628,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Dallas Cowboys",
-        "commence_time": "2026-12-20T21:25:00Z",
-        "home_team": "Los Angeles Rams",
-        "probs": {
-          "Dallas Cowboys": 0.3571,
-          "Los Angeles Rams": 0.6429,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Denver Broncos",
-        "commence_time": "2026-12-20T21:25:00Z",
-        "home_team": "Las Vegas Raiders",
-        "probs": {
-          "Denver Broncos": 0.7261,
-          "Las Vegas Raiders": 0.2739,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Detroit Lions",
-        "commence_time": "2026-12-21T01:20:00Z",
-        "home_team": "Minnesota Vikings",
-        "probs": {
-          "Detroit Lions": 0.3475,
-          "Minnesota Vikings": 0.6525,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "New England Patriots",
-        "commence_time": "2026-12-22T01:15:00Z",
-        "home_team": "Kansas City Chiefs",
-        "probs": {
-          "Kansas City Chiefs": 0.8309,
-          "New England Patriots": 0.1691,
-          "_books": 9
-        }
-      },
-      {
-        "away_team": "Houston Texans",
-        "commence_time": "2026-12-25T01:15:00Z",
-        "home_team": "Philadelphia Eagles",
-        "probs": {
-          "Houston Texans": 0.7173,
-          "Philadelphia Eagles": 0.2827,
-          "_books": 5
-        }
-      },
-      {
-        "away_team": "Green Bay Packers",
-        "commence_time": "2026-12-25T18:00:00Z",
-        "home_team": "Chicago Bears",
-        "probs": {
-          "Chicago Bears": 0.6705,
-          "Green Bay Packers": 0.3295,
-          "_books": 5
-        }
-      },
-      {
-        "away_team": "Buffalo Bills",
-        "commence_time": "2026-12-25T21:30:00Z",
-        "home_team": "Denver Broncos",
-        "probs": {
-          "Buffalo Bills": 0.5833,
-          "Denver Broncos": 0.4167,
-          "_books": 5
-        }
-      },
-      {
-        "away_team": "Los Angeles Rams",
-        "commence_time": "2026-12-26T01:15:00Z",
-        "home_team": "Seattle Seahawks",
-        "probs": {
-          "Los Angeles Rams": 0.3272,
-          "Seattle Seahawks": 0.6728,
-          "_books": 5
-        }
-      },
-      {
-        "away_team": "Cincinnati Bengals",
-        "commence_time": "2026-12-26T21:30:00Z",
-        "home_team": "Indianapolis Colts",
-        "probs": {
-          "Cincinnati Bengals": 0.7959,
-          "Indianapolis Colts": 0.2041,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "Washington Commanders",
-        "commence_time": "2026-12-27T01:00:00Z",
-        "home_team": "Minnesota Vikings",
-        "probs": {
-          "Minnesota Vikings": 0.715,
-          "Washington Commanders": 0.285,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "Arizona Cardinals",
-        "commence_time": "2026-12-27T18:00:00Z",
-        "home_team": "New Orleans Saints",
-        "probs": {
-          "Arizona Cardinals": 0.4,
-          "New Orleans Saints": 0.6,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "Tampa Bay Buccaneers",
-        "commence_time": "2026-12-27T18:00:00Z",
-        "home_team": "Atlanta Falcons",
-        "probs": {
-          "Atlanta Falcons": 0.365,
-          "Tampa Bay Buccaneers": 0.635,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "Cleveland Browns",
-        "commence_time": "2026-12-27T18:00:00Z",
-        "home_team": "Baltimore Ravens",
-        "probs": {
-          "Baltimore Ravens": 0.5287,
-          "Cleveland Browns": 0.4713,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "Carolina Panthers",
-        "commence_time": "2026-12-27T18:00:00Z",
-        "home_team": "Pittsburgh Steelers",
-        "probs": {
-          "Carolina Panthers": 0.4561,
-          "Pittsburgh Steelers": 0.5439,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "Tennessee Titans",
-        "commence_time": "2026-12-27T18:00:00Z",
-        "home_team": "Las Vegas Raiders",
-        "probs": {
-          "Las Vegas Raiders": 0.5692,
-          "Tennessee Titans": 0.4308,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "Los Angeles Chargers",
-        "commence_time": "2026-12-27T18:00:00Z",
-        "home_team": "Miami Dolphins",
-        "probs": {
-          "Los Angeles Chargers": 0.6368,
-          "Miami Dolphins": 0.3632,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "New England Patriots",
-        "commence_time": "2026-12-27T18:00:00Z",
-        "home_team": "New York Jets",
-        "probs": {
-          "New England Patriots": 0.4437,
-          "New York Jets": 0.5563,
-          "_books": 4
-        }
-      },
-      {
-        "away_team": "San Francisco 49ers",
-        "commence_time": "2026-12-27T21:25:00Z",
-        "home_team": "Kansas City Chiefs",
-        "probs": {
-          "Kansas City Chiefs": 0.4359,
-          "San Francisco 49ers": 0.5641,
-          "_books": 3
-        }
-      },
-      {
-        "away_team": "Jacksonville Jaguars",
-        "commence_time": "2026-12-28T01:20:00Z",
-        "home_team": "Dallas Cowboys",
-        "probs": {
-          "Dallas Cowboys": 0.3808,
-          "Jacksonville Jaguars": 0.6192,
-          "_books": 3
-        }
-      },
-      {
-        "away_team": "New York Giants",
-        "commence_time": "2026-12-29T01:15:00Z",
-        "home_team": "Detroit Lions",
-        "probs": {
-          "Detroit Lions": 0.7203,
-          "New York Giants": 0.2797,
-          "_books": 3
-        }
-      }
-    ]
+      ]
+    }
   },
   "positions": {},
+  "spent": {
+    "2026-12": {
+      "NBA": 1,
+      "NFL": 1,
+      "NHL": 1
+    }
+  },
   "synced": true
 }
