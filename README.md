@@ -18,7 +18,7 @@ Create a Kalshi API key (read-only if Kalshi offers it), then add repo secrets `
 - Rules (edge, caps, daily stop) are the constants at the top of `scanner.py`.
 
 ## Budget
-- Odds credits (free tier = 500/month): odds are fetched only when a game kicks off within 5-6 hours, then cached 45-90 minutes. Each sport has a monthly credit budget (see `SPORTS` in `scanner.py`), the scanner never spends the last 15 credits, and it opens an issue when 60 are left. The free tier cannot cover every sport all month; with a paid Odds API plan set the `BUDGET_SCALE` env var (e.g. 40) in the workflow.
+- Odds credits (free tier = 500/month): odds are fetched only when a game kicks off within 5-6 hours, then cached 45-90 minutes. Each sport has a monthly credit budget (see `SPORTS` in `scanner.py`), scheduled runs never spend the last 100 credits (kept for your testing; manual Run workflow tests may use them down to 15), and it opens an issue when 120 are left. The free tier cannot cover every sport all month; with a paid Odds API plan set the `BUDGET_SCALE` env var (e.g. 40) in the workflow.
 - Actions minutes: every 20 minutes, 6am-midnight Pacific, about 1,640 of 2,000 free private minutes.
 - The run log lists any Odds API games it could not match to a Kalshi market ("unmatched"). Paste that to Claude to fix team-name matching.
 

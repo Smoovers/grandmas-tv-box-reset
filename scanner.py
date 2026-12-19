@@ -41,14 +41,15 @@ FEE_RATE = 0.07              # Kalshi taker fee approx: FEE_RATE * p * (1 - p), 
 # Odds API credit protection. Free tier = 500 credits/month. Budgets below are per calendar month
 # on the free tier; set env BUDGET_SCALE (e.g. 40) if you buy a bigger plan.
 BUDGET_SCALE = float(os.environ.get("BUDGET_SCALE", "1"))
-CREDIT_RESERVE = 15          # never spend the last credits
-LOW_CREDIT_ALERT = 60
+CREDIT_RESERVE = 100         # scheduled runs never spend the last 100 credits (kept for testing)
+TEST_RESERVE = 15            # manual 'Run workflow' tests may dip into that reserve, but not below this
+LOW_CREDIT_ALERT = 120
 
 # Priority order matters when credits run short. odds = Odds API sport key, series = Kalshi series.
 SPORTS = [
-    dict(name="NFL", series="KXNFLGAME", odds="americanfootball_nfl", refresh=45, window=6, budget=110),
-    dict(name="NBA", series="KXNBAGAME", odds="basketball_nba", refresh=60, window=5, budget=90),
-    dict(name="NHL", series="KXNHLGAME", odds="icehockey_nhl", refresh=60, window=5, budget=70),
+    dict(name="NFL", series="KXNFLGAME", odds="americanfootball_nfl", refresh=45, window=6, budget=70),
+    dict(name="NBA", series="KXNBAGAME", odds="basketball_nba", refresh=60, window=5, budget=55),
+    dict(name="NHL", series="KXNHLGAME", odds="icehockey_nhl", refresh=60, window=5, budget=40),
 ]
 
 # Soccer is discovered automatically every 24h: every Kalshi "<league> Game" series is paired with an
@@ -59,10 +60,11 @@ SOCCER_OVERRIDES = {   # Kalshi series -> Odds API key, where title matching alo
     "KXUCLGAME": "soccer_uefa_champs_league", "KXUELGAME": "soccer_uefa_europa_league",
     "KXUECLGAME": "soccer_uefa_europa_conference_league", "KXBELGIANPLGAME": "soccer_belgium_first_div",
 }
-SOCCER_BUDGET = {"soccer_epl": 40, "soccer_spain_la_liga": 20, "soccer_italy_serie_a": 20,
-                 "soccer_germany_bundesliga": 20, "soccer_france_ligue_one": 15,
-                 "soccer_uefa_champs_league": 25, "soccer_uefa_europa_league": 15}
-SOCCER_DEFAULT_BUDGET = 8
+SOCCER_BUDGET = {"soccer_epl": 40, "soccer_spain_la_liga": 15, "soccer_italy_serie_a": 15,
+                 "soccer_germany_bundesliga": 12, "soccer_france_ligue_one": 12,
+                 "soccer_uefa_champs_league": 8, "soccer_uefa_europa_league": 5,
+                 "soccer_uefa_europa_conference_league": 5}
+SOCCER_DEFAULT_BUDGET = 4
 UEFA_WORDS = set("""uefa epl spl england english spain spanish italy italian germany german france french
 netherlands dutch portugal portuguese belgium belgian turkey turkish scotland scottish greece greek
 switzerland swiss austria austrian denmark danish sweden swedish norway norwegian poland polish czech
@@ -451,7 +453,9 @@ def get_fairs(sp, key, state, now, ev):
     month = now.strftime("%Y-%m")
     spent = state["spent"].setdefault(month, {}).get(name, 0)
     left = state.get("credits_left")
-    if spent >= sp["budget"] * BUDGET_SCALE or (left is not None and left <= CREDIT_RESERVE):
+    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    reserve = TEST_RESERVE if manual else CREDIT_RESERVE
+    if (spent >= sp["budget"] * BUDGET_SCALE and not manual) or (left is not None and left <= reserve):
         print(f"{name}: odds budget used (spent {spent}, credits left {left}); using cache")
         return cache["games"] if cache else None
     raw, hdr = odds_request(ODDS_BASE + sp["odds"] + "/odds/?" + urllib.parse.urlencode(
