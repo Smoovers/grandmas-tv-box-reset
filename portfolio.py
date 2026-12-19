@@ -20,22 +20,33 @@ def configured():
     return bool(os.environ.get("KALSHI_KEY_ID") and os.environ.get("KALSHI_PRIVATE_KEY"))
 
 
-def normalize_pem(raw):
-    """Rebuild a PEM even if pasting collapsed its line breaks, added quotes, or used literal \\n."""
-    raw = raw.strip().strip("\"'")
-    m = re.search(r"-----BEGIN ([A-Z ]+)-----(.*?)-----END \1-----", raw, re.S)
-    if not m:
-        raise ValueError("KALSHI_PRIVATE_KEY has no BEGIN/END lines")
-    body = re.sub(r"\\n|\s+", "", m.group(2))
-    return (f"-----BEGIN {m.group(1)}-----\n" + "\n".join(textwrap.wrap(body, 64))
-            + f"\n-----END {m.group(1)}-----\n").encode()
+def load_key(raw):
+    """Load an RSA private key from a pasted secret in almost any shape: proper PEM, collapsed
+    newlines, quotes, literal \\n, odd dashes, or just the base64 body with no header lines."""
+    from cryptography.hazmat.primitives import serialization
+
+    text = raw.strip().strip("\"'")
+    found = re.search(r"BEGIN\s+([A-Z ]*?PRIVATE KEY)", text)
+    labels = [found.group(1)] if found else ["PRIVATE KEY", "RSA PRIVATE KEY"]
+    text = re.sub(r"[-\u2010-\u2015]*\s*(?:BEGIN|END)\s+[A-Z ]*?PRIVATE KEY\s*[-\u2010-\u2015]*", "", text)
+    body = re.sub(r"[^A-Za-z0-9+/=]", "", text.replace("\\n", ""))
+    for label in labels:
+        pem = (f"-----BEGIN {label}-----\n" + "\n".join(textwrap.wrap(body, 64))
+               + f"\n-----END {label}-----\n").encode()
+        try:
+            return serialization.load_pem_private_key(pem, password=None)
+        except Exception:
+            continue
+    raise ValueError(f"KALSHI_PRIVATE_KEY could not be read (length {len(raw)}, "
+                     f"has BEGIN: {'BEGIN' in raw}, has END: {'END' in raw}, "
+                     f"base64 chars: {len(body)})")
 
 
 def _headers(method, path):
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding
 
-    key = serialization.load_pem_private_key(normalize_pem(os.environ["KALSHI_PRIVATE_KEY"]), password=None)
+    key = load_key(os.environ["KALSHI_PRIVATE_KEY"])
     ts = str(int(time.time() * 1000))
     sig = key.sign(
         (ts + method + path).encode(),
