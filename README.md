@@ -8,6 +8,9 @@ Read-only scanner. Compares Kalshi NFL moneyline prices with de-vigged sportsboo
 3. Install the GitHub mobile app, allow notifications, and on this repo choose Watch -> All Activity.
 4. Actions tab -> scan -> Run workflow to test once.
 
+## Optional: portfolio sync (read-only)
+Create a Kalshi API key (read-only if Kalshi offers it), then add repo secrets `KALSHI_KEY_ID` and `KALSHI_PRIVATE_KEY`. The scanner then tracks what you actually bought (with your real entry price) instead of assuming every alert was taken, and `skipped.txt` is no longer needed. It only sends GET requests.
+
 ## How it tracks
 - `state.json` is committed after each run: assumed-held positions, settled results, cached odds.
 - Every ENTRY alert is assumed held. Settled automatically from Kalshi results.

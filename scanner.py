@@ -18,6 +18,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+import portfolio
+
 # ------------------------------------------------------------------ your rules
 MIN_EDGE = 0.04              # fair - ask - fee must be at least 4 points
 PER_GAME_CAP = 2.00          # dollars per game
@@ -191,6 +193,47 @@ def realized_today(state, now):
     return sum(c["pnl"] for c in state["closed"] if c["closed_pt_date"] == d)
 
 
+def sync_portfolio(state, now):
+    """If Kalshi secrets exist, make state['positions'] mirror what you actually hold.
+    Returns the real positions dict, or None when sync is off/failed (assumed-held mode)."""
+    if not portfolio.configured():
+        return None
+    try:
+        real = portfolio.open_yes_positions()
+    except Exception as ex:
+        print("portfolio sync failed, using assumed positions this run:", ex)
+        return None
+    for t, p in list(state["positions"].items()):
+        if t in real:
+            continue
+        if p.get("source") == "kalshi":  # you held it and it's gone: settled or sold
+            try:
+                res = kalshi_market(t).get("result")
+            except Exception:
+                res = None
+            if res in ("yes", "no"):
+                cost = p["contracts"] * (p["ask"] + p["fee"])
+                pnl = (p["contracts"] - cost) if res == "yes" else -cost
+                state["closed"].append({"ticker": t, "game": p["game"], "result": res,
+                                        "pnl": round(pnl, 2),
+                                        "closed_pt_date": now.astimezone(PT).date().isoformat()})
+        del state["positions"][t]  # assumed-but-never-bought positions just disappear
+    for t, r in real.items():
+        p = state["positions"].get(t)
+        if not p:
+            code = t.split("-")[2]
+            p = state["positions"][t] = {
+                "ticker": t, "game": t.split("-")[1][7:], "team": code, "ask": r["avg"] or 0.5,
+                "fee": 0.0, "fair": None, "contracts": r["contracts"], "opened": now.isoformat(),
+                "kickoff": "2100-01-01T00:00:00Z", "flags": {}, "source": "kalshi"}
+        p["contracts"] = r["contracts"]
+        if r["avg"]:
+            p["ask"] = r["avg"]
+        p["fee"] = fee(p["ask"])
+    state["synced"] = True
+    return real
+
+
 def get_fairs(key, state, now):
     """Return [{home_team, away_team, commence_time, probs}] or None if nothing is near kickoff.
 
@@ -238,6 +281,7 @@ def main():
             state["ignored"].append(t)
             print("skipped by you:", t)
 
+    real = sync_portfolio(state, now)
     games = get_fairs(key, state, now)
     if games is None:
         print("no NFL kickoff within window; skipping odds (no credits used)")
@@ -266,11 +310,17 @@ def main():
             if not m:
                 continue
             fair_now[m["ticker"]] = (fp[team], m)
+            held = state["positions"].get(m["ticker"])
+            if held and held.get("source") == "kalshi":
+                held["kickoff"] = g["commence_time"]
+                if held["fair"] is None:
+                    held["fair"] = round(fp[team], 4)
             ask = price(m, "yes_ask")
             if ask is None or not pregame or not (MIN_ASK <= ask <= MAX_ASK):
                 continue
             t = m["ticker"]
-            if t in state["positions"] or t in state["ignored"] or is_skipped(t, pats):
+            if (t in state["positions"] or t in state["ignored"] or t in state.get("alerted", [])
+                    or is_skipped(t, pats)):
                 continue
             e = edge(fp[team], ask)
             if e < MIN_EDGE:
@@ -284,10 +334,18 @@ def main():
                 print("cap full; entry alert paused:", t)
                 continue
             f = fee(ask)
-            state["positions"][t] = {
+            pos = {
                 "ticker": t, "game": f"{g['away_team']} @ {g['home_team']}", "team": team,
                 "ask": ask, "fee": f, "fair": round(fp[team], 4), "contracts": n,
                 "opened": now.isoformat(), "kickoff": g["commence_time"], "flags": {}}
+            if real is None:   # assumed-held mode
+                state["positions"][t] = pos
+                after = exposure(state)
+                tail = f"Assumed held. If you skip it, add `{t}` to skipped.txt.\n"
+            else:              # synced mode: it is only tracked once you actually buy it
+                state.setdefault("alerted", []).append(t)
+                after = exposure(state) + n * (ask + f)
+                tail = "Tracked automatically once you buy it.\n"
             create_issue(
                 f"ENTRY: {team} YES @ {ask:.2f} (fair {fp[team]:.1%}, edge {e*100:.1f} pts)",
                 f"**{g['away_team']} @ {g['home_team']}**\n\n"
@@ -295,13 +353,15 @@ def main():
                 f"- Fair (median of {fp['_books']} books, de-vigged): {fp[team]:.1%}\n"
                 f"- Edge after fee: {e*100:.1f} pts\n- Suggested size: {n} contracts "
                 f"(about ${n*(ask+f):.2f})\n- Open exposure after this: "
-                f"${exposure(state):.2f} of ${MAX_OPEN:.0f}\n\n"
-                f"Assumed held. If you skip it, add `{t}` to skipped.txt.\n"
+                f"${after:.2f} of ${MAX_OPEN:.0f}\n\n"
+                f"{tail}"
                 f"Check the live Kalshi ask before trading. Not financial advice.")
 
     # settlement + exit alerts for assumed-held positions
     for t, p in list(state["positions"].items()):
         kick = parse_time(p["kickoff"])
+        if now > kick and p.get("source") == "kalshi":
+            continue  # synced positions are closed by the portfolio sync
         if now > kick:
             try:
                 mkt = kalshi_market(t)
@@ -329,7 +389,7 @@ def main():
                 f"SELL: {p['team']} YES bid {bid:.2f} vs fair {fair:.1%}",
                 f"`{t}` bid {bid:.2f} is {100*(bid-fair):.1f} pts above fair {fair:.1%}. "
                 f"You entered at {p['ask']:.2f}. Selling captures more than holding is worth. "
-                f"Mark skipped in skipped.txt once you've exited.")
+                f"Once you exit it stops tracking (in assumed mode, add it to skipped.txt).")
         elif p["fair"] - fair >= REASSESS_DROP and not fl.get("reassess"):
             fl["reassess"] = True
             create_issue(
