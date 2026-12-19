@@ -25,7 +25,8 @@ L.espn_events = lambda sp: [nfl] if sp == "nfl" else []
 tmp = tempfile.mkdtemp(); L.STATE_F = tmp + "/s.json"; L.LOG_F = tmp + "/l.jsonl"; L.POLL = 1
 issues = []; S.create_issue = lambda t, b: issues.append((t, b))
 import time; _s = time.sleep; L.time.sleep = lambda x: _s(0.05)
-L.run(0.06)   # ~3.6s => a few polls
+S.name_match = S.name_match; json.dump({"odds_cache":{"NFL":{"games":[{"commence_time":"2026-12-19T22:00:00Z","home_team":"Philadelphia Eagles","away_team":"Seattle Seahawks","probs":{"Philadelphia Eagles":0.16,"Seattle Seahawks":0.84}}]}}},open(os.path.join(L.ROOT,"state.json.test"),"w")); L.get_prior = lambda sp,g,now: 0.97
+L.run(0.06)
 st = json.load(open(L.STATE_F)); print("open:", {k: (v["label"], v["ask"], v["wp"]) for k, v in st["open"].items()}); print("issues:", [i[0] for i in issues])
 assert any("PHI" in k for k in st["open"]) or any("Philadelphia" in v["label"] for v in st["open"].values()), "expected paper entry"
 L.espn_events = lambda sp: ([dict(nfl, status={"period": 4, "displayClock": "0:00", "type": {"state": "post", "detail": "Final"}})] if sp == "nfl" else [])

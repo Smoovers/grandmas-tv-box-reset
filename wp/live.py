@@ -11,11 +11,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
 import scanner as S
 import numpy as np, pandas as pd, joblib
+from statistics import NormalDist
+SIGMA = json.load(open(os.path.join(HERE, 'spread_sigma.json')))
 
 LIVE_MIN_EDGE = 0.08      # model fair - ask - fee, in probability points (wide: feed latency + model error)
 MAX_SPREAD = 0.05         # skip illiquid books (ask - bid)
 MIN_ASK, MAX_ASK = 0.10, 0.90
 PERSIST = 2               # edge must hold on this many consecutive polls
+MAX_DISAGREE = 0.20       # model vs market gap this big is far more likely a data/state bug than an edge
 PAPER_STAKE = 1.00        # dollars per paper trade
 POLL = 30
 LOG_EVERY = 60            # seconds between calibration samples per game
@@ -78,7 +81,7 @@ def build_state(sport, ev):
     sd = hs - as_; habbr = h["team"].get("abbreviation", "")
     sp = spread_home(comp, habbr); sit = comp.get("situation") or {}
     out = dict(home=h["team"].get("displayName", ""), away=a["team"].get("displayName", ""), hs=hs, as_=as_, sd=sd,
-               period=period, clock=clock, extra={})
+               period=period, clock=clock, extra={}, has_sp=sp is not None)
     if sport == "nfl":
         if period <= 4: sec = (4 - period) * 900 + clock
         else: sec = clock
@@ -143,6 +146,19 @@ def play_value(g, wp_home):
 
 
 # ------------------------------------------------------------------ io
+def get_prior(sport, g, now):
+    """Pregame devigged sportsbook P(home wins), from the pregame scanner's odds cache (state.json)."""
+    try:
+        oc = json.load(open(os.path.join(ROOT, "state.json"))).get("odds_cache", {}).get(sport.upper(), {})
+        for gm in oc.get("games") or []:
+            if abs((S.parse_time(gm["commence_time"]) - now).total_seconds()) > 20 * 3600: continue
+            if S.name_match(g["home"], gm["home_team"]) and S.name_match(g["away"], gm["away_team"]):
+                return gm["probs"].get(gm["home_team"])
+    except Exception as e:
+        print("  prior lookup error", e)
+    return None
+
+
 def espn_events(sport):
     try:
         return S.get_json(ESPN % SPORTS[sport]["espn"]).get("events", [])
@@ -210,6 +226,17 @@ def run(minutes, dry=False):
                 live += 1
                 state["seen"].setdefault(key, {"t": now.isoformat(), "n": 0})
                 if poll == 1 and live <= 2: print("  raw sample:", json.dumps(ev["competitions"][0].get("situation") or {})[:300])
+                seen = state["seen"][key]
+                if seen.get("prior") is None: seen["prior"] = get_prior(sp, g, now)
+                prior = seen["prior"]; why = ""
+                if sp in ("nfl", "nba"):
+                    if not g["has_sp"]:
+                        if prior is None: why = "no pregame line"
+                        else:
+                            g["state"]["spread"] = NormalDist().inv_cdf(min(max(prior, 0.02), 0.98)) * SIGMA[sp]
+                            if sp == "nba": g["state"]["has_sp"] = 1
+                elif sp == "nhl" and g["period"] < 3: why = "NHL scanned in 3rd period/OT only"
+                elif sp == "mlb" and g["state"]["inning"] < 7: why = "MLB scanned from the 7th inning only"
                 wp = predict(sp, g["state"])
                 gm = {"commence_time": ev["date"], "home_team": g["home"], "away_team": g["away"], "probs": {}}
                 mk = S.match_game(gm, km.get(sp, {}))
@@ -221,15 +248,19 @@ def run(minutes, dry=False):
                 mid = (ah + bh) / 2 if ah and bh else None
                 print(line + (f" | kalshi home {bh:.2f}/{ah:.2f}" if mid else " | no quote"))
                 if mid is None: continue
+                if why: print(f"    observe only: {why}"); continue
+                sus = abs(wp - mid) > MAX_DISAGREE
+                if sus: print(f"    SUSPECT: model {wp:.0%} vs market {mid:.0%} differ by >{MAX_DISAGREE:.0%}; treated as a probable bug, no trade")
                 state["seen"][key]["n"] += 1
                 if time.time() - state["seen"][key].get("lastlog", 0) >= LOG_EVERY:
-                    state["seen"][key]["lastlog"] = time.time(); state["samples"].setdefault(key, []).append([round(wp, 4), round(mid, 4)])
+                    state["seen"][key]["lastlog"] = time.time(); 
+                    if not sus: state["samples"].setdefault(key, []).append([round(wp, 4), round(mid, 4)])
                     with open(LOG_F, "a") as f:
-                        f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=key, wp=round(wp, 4), mid=round(mid, 4), sd=g["sd"], sec=g["sec"], p=g["period"])) + "\n")
+                        f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=key, wp=round(wp, 4), mid=round(mid, 4), sd=g["sd"], sec=g["sec"], p=g["period"], sus=int(sus))) + "\n")
                 # edge check on both sides
                 for side, p_side, ask, bid, m in (("home", wp, ah, bh, mh), ("away", 1 - wp, aa, ba, ma)):
                     tk = m["ticker"]; pk = f"{key}:{side}"
-                    ok = ask and bid is not None and MIN_ASK <= ask <= MAX_ASK and (ask - bid) <= MAX_SPREAD
+                    ok = (not sus) and ask and bid is not None and MIN_ASK <= ask <= MAX_ASK and (ask - bid) <= MAX_SPREAD
                     e = S.edge(p_side, ask) if ok else -1
                     cnt = state["seen"][key].setdefault("streak", {})
                     cnt[side] = cnt.get(side, 0) + 1 if e >= LIVE_MIN_EDGE else 0

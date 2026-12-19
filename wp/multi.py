@@ -18,7 +18,7 @@ def nba():
         sec=np.where(ot==1,d.end_quarter_seconds_remaining,d.end_game_seconds_remaining).clip(0,None)
         sp=pd.to_numeric(d.home_team_spread,errors="coerce")
         has=(d.game_spread_available.fillna(False).astype(bool)&sp.notna()).astype(int)
-        X=pd.DataFrame({"sd":d.home_score-d.away_score,"sec":sec,"ot":ot,"spread":np.where(has==1,-sp.fillna(0),0),"has_sp":has,"qtr":d.qtr.clip(upper=5)})
+        X=pd.DataFrame({"sd":d.home_score-d.away_score,"sec":sec,"ot":ot,"spread":np.where(has==1,sp.fillna(0),0),"has_sp":has,"qtr":d.qtr.clip(upper=5)})
         X["sd_sqrt"]=X.sd/np.sqrt(X.sec+60); X["season"]=d.season.values; X["gid"]=d.game_id.values; X["y"]=d.y.values; X["w"]=1.0
         out.append(X)
     return pd.concat(out,ignore_index=True), 2880
