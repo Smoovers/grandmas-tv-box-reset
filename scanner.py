@@ -14,7 +14,9 @@ import os
 import re
 import statistics
 import sys
+import time
 import unicodedata
+import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
@@ -55,7 +57,7 @@ SOCCER_OVERRIDES = {   # Kalshi series -> Odds API key, where title matching alo
     "KXEPLGAME": "soccer_epl", "KXLALIGAGAME": "soccer_spain_la_liga", "KXSERIEAGAME": "soccer_italy_serie_a",
     "KXBUNDESLIGAGAME": "soccer_germany_bundesliga", "KXLIGUE1GAME": "soccer_france_ligue_one",
     "KXUCLGAME": "soccer_uefa_champs_league", "KXUELGAME": "soccer_uefa_europa_league",
-    "KXUECLGAME": "soccer_uefa_europa_conference_league",
+    "KXUECLGAME": "soccer_uefa_europa_conference_league", "KXBELGIANPLGAME": "soccer_belgium_first_div",
 }
 SOCCER_BUDGET = {"soccer_epl": 40, "soccer_spain_la_liga": 20, "soccer_italy_serie_a": 20,
                  "soccer_germany_bundesliga": 20, "soccer_france_ligue_one": 15,
@@ -408,12 +410,26 @@ def discover_soccer(key, state, now):
     return leagues
 
 
-def fetch_events(sp, key):
-    try:
-        return get_json(ODDS_BASE + sp["odds"] + "/events?" + urllib.parse.urlencode({"apiKey": key}))
-    except Exception as ex:
-        print(f"{sp['name']}: events lookup failed: {ex}")
-        return None
+def fetch_events(sp, key, cache, now):
+    """Upcoming kickoffs for a league. Free endpoint but rate-limited: cached ~55 min, retried on 429.
+    Returns (events, fresh)."""
+    c = cache.get(sp["name"])
+    if c and now - parse_time(c["at"]) < timedelta(minutes=55):
+        return c["events"], False
+    for attempt in range(3):
+        try:
+            ev = get_json(ODDS_BASE + sp["odds"] + "/events?" + urllib.parse.urlencode({"apiKey": key}))
+            return [{"commence_time": e["commence_time"]} for e in ev], True
+        except urllib.error.HTTPError as ex:
+            if ex.code == 429 and attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            print(f"{sp['name']}: events lookup failed: {ex}")
+            break
+        except Exception as ex:
+            print(f"{sp['name']}: events lookup failed: {ex}")
+            break
+    return (c["events"] if c else None), False
 
 
 def get_fairs(sp, key, state, now, ev):
@@ -477,8 +493,14 @@ def main():
     unmatched = []
 
     sports = SPORTS + discover_soccer(key, state, now)
-    with ThreadPoolExecutor(max_workers=8) as pool:  # the events calls are free; run them in parallel
-        events_by = dict(zip([sp["name"] for sp in sports], pool.map(lambda sp: fetch_events(sp, key), sports)))
+    ecache = state.setdefault("events_cache", {})
+    with ThreadPoolExecutor(max_workers=3) as pool:  # free calls, rate-limited: few at a time
+        results = list(pool.map(lambda sp: fetch_events(sp, key, ecache, now), sports))
+    events_by = {}
+    for sp, (evs, fresh) in zip(sports, results):
+        events_by[sp["name"]] = evs
+        if fresh:
+            ecache[sp["name"]] = {"at": now.isoformat(), "events": evs}
     for sp in sports:
         games = get_fairs(sp, key, state, now, events_by.get(sp["name"]))
         if not games:
