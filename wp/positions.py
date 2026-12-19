@@ -24,3 +24,23 @@ try:
     fl=P._get("/portfolio/fills",{"limit":30}).get("fills",[]); print("recent fills:",len(fl))
     for x in fl[:15]: print("  ",{k:x.get(k) for k in ("created_time","ticker","side","action","count","count_fp","yes_price_dollars","yes_price","no_price_dollars")})
 except Exception as e: print("fills error:",str(e)[:100])
+
+# ---- legs of any combo position: price each leg on its own market
+try:
+    prod=1.0; shown=False
+    for p in mp:
+        m=S.kalshi_market(p["ticker"]); m=m.get("market",m)
+        legs=m.get("mve_selected_legs") or []
+        if not legs: continue
+        print("COMBO",p["ticker"],"| paid per contract:", round(float(p.get("total_traded_dollars",0))/max(float(p.get("position_fp") or 1),1e-9),4))
+        prod=1.0
+        for L in legs:
+            lm=S.kalshi_market(L["market_ticker"]); lm=lm.get("market",lm)
+            bid,ask=lm.get("yes_bid_dollars"),lm.get("yes_ask_dollars"); side=L.get("side")
+            yb=float(bid) if bid not in (None,"") else None; ya=float(ask) if ask not in (None,"") else None
+            mid=(yb+ya)/2 if yb is not None and ya is not None and ya>0 else None
+            leg_p=(mid if side=="yes" else (1-mid)) if mid is not None else None
+            if leg_p is not None: prod*=leg_p
+            print("   leg:",side,"|",(lm.get("title") or lm.get("yes_sub_title") or "")[:90],"| yes bid/ask",bid,ask,"| my side prob",None if leg_p is None else round(leg_p,3),"|",lm.get("status"))
+        print("   product of leg mid-prices (if independent):",round(prod,4))
+except Exception as e: print("legs error:",str(e)[:160])
