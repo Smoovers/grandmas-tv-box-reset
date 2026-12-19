@@ -7,18 +7,27 @@ BASE="https://api.elections.kalshi.com/trade-api/v2"
 BANK0=100.0; STAKE=2.00; MAX_OPEN=20.00; DAILY_STOP=-5.00
 MIN_EDGE=0.08; MIN_ASK,MAX_ASK=0.10,0.90; PERSIST=2; MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
 NAMES={"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LA":"Los Angeles Rams","LAC":"Los Angeles Chargers","LV":"Las Vegas Raiders","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SEA":"Seattle Seahawks","SF":"San Francisco 49ers","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
+def kget(u):
+    import urllib.error
+    for i in range(8):
+        try:
+            time.sleep(0.35); return S.get_json(u)
+        except urllib.error.HTTPError as e:
+            if e.code==429: time.sleep(2+3*i); continue
+            raise
+    raise RuntimeError("rate limited: "+u)
 def ts(s): return S.parse_time(s.replace("Z","+00:00") if s.endswith("Z") else s)
 def settled(series):
     out=[]; cur=None; mn=int(datetime(2026,11,28,tzinfo=timezone.utc).timestamp())
     for _ in range(40):
         u=f"{BASE}/markets?series_ticker={series}&status=settled&limit=1000&min_close_ts={mn}"+(f"&cursor={cur}" if cur else "")
-        j=S.get_json(u); out+=j.get("markets",[]); cur=j.get("cursor")
+        j=kget(u); out+=j.get("markets",[]); cur=j.get("cursor")
         if not cur: break
     return out
 def trades(ticker):
     out=[]; cur=None
     for _ in range(60):
-        j=S.get_json(f"{BASE}/markets/trades?ticker={ticker}&limit=1000"+(f"&cursor={cur}" if cur else "")); out+=j.get("trades",[]); cur=j.get("cursor")
+        j=kget(f"{BASE}/markets/trades?ticker={ticker}&limit=1000"+(f"&cursor={cur}" if cur else "")); out+=j.get("trades",[]); cur=j.get("cursor")
         if not cur: break
     ser=[]
     for t in out:
