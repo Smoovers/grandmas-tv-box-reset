@@ -43,31 +43,34 @@ def last(ser,t):
         else: hi=m
     return ser[lo-1] if lo else None
 def main():
-    games=list(csv.DictReader(open(os.path.join(HERE,"nfl_games.csv"))))
-    tl={}
-    for r in csv.DictReader(open(os.path.join(HERE,"nfl_timeline.csv"))): tl.setdefault(r["game_id"],[]).append((ts(r["time_of_day"]),float(r["wp"])))
-    mk=settled("KXNFLGAME"); print("settled Kalshi NFL markets since Nov 28:",len(mk))
-    if mk: print("sample market keys:",sorted(mk[0].keys())[:40]); print("sample:",{k:mk[0].get(k) for k in ("ticker","yes_sub_title","result","close_time","status")})
-    ev=S.group_events(mk); print("events:",len(ev))
-    bank=BANK0; cash=BANK0; trades_log=[]; open_pos=[]; day_pnl={}; ll_m=ll_k=n_s=0.0; matched=0; no_trades=0
-    sched=[]
-    for g in games:
-        hn,an=NAMES[g["home_team"]],NAMES[g["away_team"]]; gd=datetime.strptime(g["game_date"],"%Y-%m-%d").date(); found=None
-        for e in ev.values():
-            if len(e["teams"])!=2 or abs((e["date"]-gd).days)>1: continue
-            (s1,m1),(s2,m2)=e["teams"]
-            for (a,ma),(b,mb) in (((s1,m1),(s2,m2)),((s2,m2),(s1,m1))):
-                if S.name_match(a,hn) and S.name_match(b,an): found=(ma,mb)
-        if not found: print("  no kalshi match:",g["game_id"]); continue
-        matched+=1; mh,ma=found; th,ta=trades(mh["ticker"]),trades(ma["ticker"])
-        if not th and not ta: no_trades+=1; print("  no trades:",g["game_id"]); continue
-        home_won=int(g["result"])>0; sched.append((g,mh,ma,th,ta,home_won))
-    print(f"matched {matched}/{len(games)} games; with trade history {len(sched)}")
+    sched=[]; tl={}; bank=BANK0; cash=BANK0; trades_log=[]; open_pos=[]; day_pnl={}; ll_m=ll_k=n_s=0.0
+    CFG=[("nfl","KXNFLGAME","nfl_games.csv","nfl_timeline.csv","time_of_day"),("nba","KXNBAGAME","nba_games.csv","nba_timeline.csv","wallclock")]
+    for sport,series,gf,tf,tcol in CFG:
+        games=list(csv.DictReader(open(os.path.join(HERE,gf))))
+        for r in csv.DictReader(open(os.path.join(HERE,tf))): tl.setdefault(r["game_id"],[]).append((ts(r[tcol]),float(r["wp"])))
+        for k in tl: tl[k].sort()
+        mk=settled(series); ev=S.group_events(mk); print(f"{sport}: settled Kalshi markets {len(mk)}, events {len(ev)}, games in data {len(games)}")
+        matched=0
+        for g in games:
+            if sport=="nfl": hn,an,gd=NAMES[g["home_team"]],NAMES[g["away_team"]],datetime.strptime(g["game_date"],"%Y-%m-%d").date()
+            else: hn,an,gd=g["home_full"],g["away_full"],datetime.strptime(g["date"][:10],"%Y-%m-%d").date()
+            g["home_name"],g["away_name"],g["sport"]=hn,an,sport; found=None
+            for e in ev.values():
+                if len(e["teams"])!=2 or abs((e["date"]-gd).days)>1: continue
+                (s1,m1),(s2,m2)=e["teams"]
+                for (x,mx),(y_,my) in (((s1,m1),(s2,m2)),((s2,m2),(s1,m1))):
+                    if S.name_match(x,hn) and S.name_match(y_,an): found=(mx,my)
+            if not found: print(f"  {sport} no kalshi match:",g["game_id"],an,"@",hn); continue
+            mh,ma=found; th,ta=trades(mh["ticker"]),trades(ma["ticker"]); matched+=1
+            if not th and not ta: print("  no trades:",g["game_id"]); continue
+            sched.append((g,mh,ma,th,ta,float(g["result"])>0))
+        print(f"{sport}: matched {matched}, with trade history {sum(1 for x in sched if x[0]['sport']==sport)}")
     # one chronological pass over all games
     events=[]
     for (g,mh,ma,th,ta,hw) in sched:
         line=tl[g["game_id"]]; t0,t1=line[0][0],line[-1][0]; t=t0
         while t<=t1+timedelta(minutes=1): events.append((t,g["game_id"])); t+=timedelta(seconds=STEP)
+    sp_ll={}
     events.sort(); info={g["game_id"]:(g,mh,ma,th,ta,hw) for (g,mh,ma,th,ta,hw) in sched}; streak={}; entered=set(); settled_games=set()
     ends={gid:tl[gid][-1][0] for gid in info}
     for t,gid in events:
@@ -90,7 +93,7 @@ def main():
         if pa is None: pa=1-ph
         mid=(ph+(1-pa))/2
         y=1.0 if hw else 0.0; c=lambda p:min(max(p,0.01),0.99)
-        ll_m+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); ll_k+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); n_s+=1
+        ll_m+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); ll_k+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); n_s+=1; sp_ll[g["sport"]]=sp_ll.get(g["sport"],[0,0,0]); sp_ll[g["sport"]][0]+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); sp_ll[g["sport"]][1]+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); sp_ll[g["sport"]][2]+=1
         if abs(wp-mid)>MAX_DISAGREE: continue
         day=t.astimezone(timezone(timedelta(hours=-8))).date().isoformat()
         for side,ps,price,tk in (("home",wp,ph,mh["ticker"]),("away",1-wp,pa,ma["ticker"])):
@@ -100,13 +103,15 @@ def main():
             if streak[k]>=PERSIST and k not in entered and n>=1 and exposure+n*ask<=MAX_OPEN and cash>=n*ask+n*S.fee(ask) and day_pnl.get(day,0)>DAILY_STOP:
                 entered.add(k); cash-=n*ask+n*S.fee(ask) -0  # pay price now; fee tracked in pnl
                 cash+=n*S.fee(ask)  # fee is deducted at settlement in pnl; keep cash simple
-                open_pos.append(dict(gid=gid,side=side,label=NAMES[g["home_team"] if side=="home" else g["away_team"]],ask=round(ask,2),wp=round(ps,3),n=n,fee=S.fee(ask),t=t.isoformat(timespec="seconds"),day=day,sd_clock=w[-1][0].isoformat(timespec="seconds")))
-    # anything unsettled
-    for p in open_pos: print("  unsettled:",p["gid"])
+                open_pos.append(dict(gid=gid,side=side,label=g["home_name"] if side=="home" else g["away_name"],sport=g["sport"],ask=round(ask,2),wp=round(ps,3),n=n,fee=S.fee(ask),t=t.isoformat(timespec="seconds"),day=day,sd_clock=w[-1][0].isoformat(timespec="seconds")))
+    # settle anything still open at the end of the replay (all games here are finished)
+    for p in list(open_pos):
+        hw=info[p["gid"]][5]; won=(p["side"]=="home")==hw; pnl=p["n"]*((1-p["ask"]) if won else -p["ask"])-p["fee"]*p["n"]
+        p.update(result="WIN" if won else "LOSS",pnl=round(pnl,2)); trades_log.append(p); open_pos.remove(p); day_pnl[p["day"]]=day_pnl.get(p["day"],0)+pnl
     pnl=sum(p["pnl"] for p in trades_log); wins=sum(1 for p in trades_log if p["result"]=="WIN")
     out=dict(bankroll_start=BANK0,bankroll_end=round(BANK0+pnl,2),pnl=round(pnl,2),trades=len(trades_log),wins=wins,staked=round(sum(p["n"]*p["ask"] for p in trades_log),2),
-             games_replayed=len(sched),samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
-    json.dump(out,open(os.path.join(HERE,"results_nfl.json"),"w"),indent=1)
+             games_replayed=len(sched),by_sport={k:dict(games=sum(1 for x in sched if x[0]['sport']==k),trades=sum(1 for p in trades_log if p['sport']==k),pnl=round(sum(p['pnl'] for p in trades_log if p['sport']==k),2),logloss_model=round(v[0]/v[2],4),logloss_market=round(v[1]/v[2],4)) for k,v in sp_ll.items()},samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
+    json.dump(out,open(os.path.join(HERE,"results.json"),"w"),indent=1)
     print(json.dumps({k:v for k,v in out.items() if k!="trade_list"},indent=1))
     for p in trades_log: print(f"  {p['t'][:16]} {p['label']:24s} ask {p['ask']:.2f} model {p['wp']:.0%} x{p['n']} -> {p['result']} {p['pnl']:+.2f}  [{p['gid']}]")
 if __name__=="__main__": main()

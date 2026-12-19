@@ -1,0 +1,109 @@
+game_id,date,home_full,away_full,result,sp
+401909450,2026-12-04,Atlanta Hawks,Philadelphia 76ers,9,-1.5
+401909451,2026-12-04,Dallas Mavericks,San Antonio Spurs,-7,-8.5
+401909452,2026-12-05,Detroit Pistons,Boston Celtics,-14,-5.5
+401909453,2026-12-05,Portland Trail Blazers,Memphis Grizzlies,-14,3.5
+401909456,2026-12-11,Boston Celtics,San Antonio Spurs,10,-2.5
+401910068,2026-12-01,Cleveland Cavaliers,Indiana Pacers,-17,1.5
+401910069,2026-12-01,Philadelphia 76ers,Memphis Grizzlies,6,3.5
+401910070,2026-12-01,Miami Heat,Atlanta Hawks,5,3.5
+401910071,2026-12-01,Chicago Bulls,New York Knicks,6,-8.5
+401910072,2026-12-01,Houston Rockets,Toronto Raptors,5,5.5
+401910073,2026-12-01,Phoenix Suns,LA Clippers,-10,6.5
+401910074,2026-12-01,Portland Trail Blazers,Minnesota Timberwolves,-9,4.5
+401910075,2026-12-01,Golden State Warriors,Utah Jazz,-4,4.5
+401910076,2026-12-02,Detroit Pistons,Memphis Grizzlies,8,3.5
+401910077,2026-12-02,Philadelphia 76ers,Denver Nuggets,16,-8.5
+401910078,2026-12-02,Boston Celtics,Charlotte Hornets,6,11.5
+401910079,2026-12-02,Dallas Mavericks,Orlando Magic,-8,1.5
+401910080,2026-12-02,Milwaukee Bucks,New York Knicks,11,-4.5
+401910081,2026-12-02,New Orleans Pelicans,Los Angeles Lakers,-6,-8.5
+401910082,2026-12-02,Oklahoma City Thunder,Brooklyn Nets,-8,12.5
+401910083,2026-12-02,Phoenix Suns,Sacramento Kings,15,9.5
+401910084,2026-12-02,LA Clippers,Minnesota Timberwolves,-2,-3.5
+401910085,2026-12-02,Atlanta Hawks,Indiana Pacers,-8,5.5
+401910086,2026-12-03,Miami Heat,Washington Wizards,4,10.5
+401910087,2026-12-03,Chicago Bulls,Cleveland Cavaliers,-12,-4.5
+401910088,2026-12-02,San Antonio Spurs,Toronto Raptors,11,16.5
+401910089,2026-12-03,Portland Trail Blazers,Utah Jazz,9,10.5
+401910090,2026-12-12,Memphis Grizzlies,Milwaukee Bucks,33,8.5
+401910091,2026-12-12,Washington Wizards,Charlotte Hornets,-6,-1.5
+401910092,2026-12-12,Philadelphia 76ers,Orlando Magic,-18,1.5
+401910093,2026-12-12,Cleveland Cavaliers,Golden State Warriors,-10,3.5
+401910094,2026-12-12,Miami Heat,New York Knicks,6,1.5
+401910095,2026-12-12,Phoenix Suns,Minnesota Timberwolves,-12,-1.5
+401910096,2026-12-12,Utah Jazz,Denver Nuggets,-14,-5.5
+401910097,2026-12-12,Portland Trail Blazers,Atlanta Hawks,-7,1.5
+401910098,2026-12-13,Brooklyn Nets,Boston Celtics,-10,-7.5
+401910099,2026-12-13,Oklahoma City Thunder,Toronto Raptors,6,3.5
+401910100,2026-12-13,Indiana Pacers,Detroit Pistons,14,-1.5
+401910101,2026-12-13,Chicago Bulls,Houston Rockets,8,-10.5
+401910102,2026-12-13,San Antonio Spurs,LA Clippers,5,9.5
+401910103,2026-12-13,Sacramento Kings,New Orleans Pelicans,-12,-5.5
+401910104,2026-12-14,Charlotte Hornets,Toronto Raptors,11,1.5
+401910105,2026-12-14,Detroit Pistons,Brooklyn Nets,-2,8.5
+401910106,2026-12-14,Orlando Magic,Philadelphia 76ers,32,-2.5
+401910107,2026-12-14,Boston Celtics,Washington Wizards,31,7.5
+401910108,2026-12-14,Chicago Bulls,Miami Heat,-5,-8.5
+401910109,2026-12-14,Dallas Mavericks,Milwaukee Bucks,15,7.5
+401910110,2026-12-14,Memphis Grizzlies,Golden State Warriors,6,1.5
+401910111,2026-12-14,Houston Rockets,New York Knicks,-6,1.5
+401910112,2026-12-14,Phoenix Suns,Atlanta Hawks,18,1.5
+401910113,2026-12-14,Utah Jazz,Minnesota Timberwolves,-4,-5.5
+401910114,2026-12-14,Los Angeles Lakers,New Orleans Pelicans,8,7.5
+401910115,2026-12-15,Cleveland Cavaliers,San Antonio Spurs,-4,-3.5
+401910116,2026-12-15,Portland Trail Blazers,Denver Nuggets,-9,-1.5
+401910117,2026-12-16,Boston Celtics,Washington Wizards,5,9.5
+401910118,2026-12-16,Charlotte Hornets,LA Clippers,23,4.5
+401910119,2026-12-16,Detroit Pistons,Phoenix Suns,-12,4.5
+401910120,2026-12-16,Indiana Pacers,Golden State Warriors,23,7.5
+401910121,2026-12-16,Orlando Magic,Cleveland Cavaliers,-18,2.5
+401910122,2026-12-16,Brooklyn Nets,Dallas Mavericks,-6,-4.5
+401910123,2026-12-16,Toronto Raptors,San Antonio Spurs,-13,-2.5
+401910124,2026-12-16,Chicago Bulls,Utah Jazz,35,1.5
+401910125,2026-12-16,Memphis Grizzlies,Miami Heat,7,-1.5
+401910126,2026-12-16,New Orleans Pelicans,New York Knicks,-1,-6.5
+401910127,2026-12-16,Oklahoma City Thunder,Sacramento Kings,11,15.5
+401910128,2026-12-16,Houston Rockets,Milwaukee Bucks,11,16.5
+401910129,2026-12-16,Minnesota Timberwolves,Los Angeles Lakers,-3,-1.5
+401910130,2026-12-17,Indiana Pacers,Portland Trail Blazers,-8,-1.5
+401910131,2026-12-17,Philadelphia 76ers,Dallas Mavericks,3,7.5
+401910132,2026-12-17,Denver Nuggets,Atlanta Hawks,-7,3.5
+401910133,2026-12-18,Charlotte Hornets,Oklahoma City Thunder,12,-3.5
+401910134,2026-12-18,Miami Heat,LA Clippers,11,9.5
+401910135,2026-12-18,Washington Wizards,New York Knicks,3,-9.5
+401910136,2026-12-18,Boston Celtics,Utah Jazz,15,12.5
+401910137,2026-12-18,Brooklyn Nets,Orlando Magic,-4,-2.5
+401910138,2026-12-18,Detroit Pistons,Cleveland Cavaliers,9,-1.5
+401910139,2026-12-18,Toronto Raptors,Golden State Warriors,3,-2.5
+401910140,2026-12-18,Memphis Grizzlies,Houston Rockets,-27,-5.5
+401910141,2026-12-18,Milwaukee Bucks,Phoenix Suns,-6,-7.5
+401910142,2026-12-18,Minnesota Timberwolves,Los Angeles Lakers,-15,1.5
+401910143,2026-12-18,New Orleans Pelicans,Sacramento Kings,-11,8.5
+401910144,2026-12-18,San Antonio Spurs,Chicago Bulls,-4,12.5
+401937079,2026-12-08,Atlanta Hawks,Boston Celtics,-14,-5.5
+401937080,2026-12-08,Memphis Grizzlies,San Antonio Spurs,-18,-9.5
+401937096,2026-12-06,Houston Rockets,Phoenix Suns,11,9.5
+401937097,2026-12-06,Utah Jazz,Milwaukee Bucks,27,2.5
+401937098,2026-12-06,Cleveland Cavaliers,Orlando Magic,-13,1.5
+401937099,2026-12-06,New York Knicks,Washington Wizards,-3,9.5
+401937100,2026-12-06,Minnesota Timberwolves,LA Clippers,1,5.5
+401937101,2026-12-06,Oklahoma City Thunder,Los Angeles Lakers,-4,1.5
+401937102,2026-12-06,Denver Nuggets,Sacramento Kings,13,14.5
+401937103,2026-12-07,Indiana Pacers,Miami Heat,28,3.5
+401937104,2026-12-07,Toronto Raptors,Charlotte Hornets,6,5.5
+401937105,2026-12-07,Chicago Bulls,Brooklyn Nets,-27,1.5
+401937106,2026-12-07,New Orleans Pelicans,Golden State Warriors,-1,-3.5
+401937107,2026-12-10,Charlotte Hornets,New York Knicks,-11,-4.5
+401937108,2026-12-10,Orlando Magic,Chicago Bulls,-5,8.5
+401937109,2026-12-10,Washington Wizards,Indiana Pacers,1,-5.5
+401937110,2026-12-10,Brooklyn Nets,New Orleans Pelicans,5,-1.5
+401937111,2026-12-10,Miami Heat,Cleveland Cavaliers,50,2.5
+401937112,2026-12-10,Milwaukee Bucks,Toronto Raptors,-11,-7.5
+401937113,2026-12-10,Phoenix Suns,Oklahoma City Thunder,-19,-3.5
+401937114,2026-12-10,Golden State Warriors,Denver Nuggets,25,-1.5
+401937115,2026-12-10,Los Angeles Lakers,Utah Jazz,-1,6.5
+401937116,2026-12-10,Sacramento Kings,Minnesota Timberwolves,3,-10.5
+401937117,2026-12-10,LA Clippers,Houston Rockets,-14,-9.5
+401938680,2026-12-10,Philadelphia 76ers,Detroit Pistons,-17,4.5
+401938765,2026-12-10,Dallas Mavericks,Portland Trail Blazers,34,1.5
