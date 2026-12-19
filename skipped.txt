@@ -1,0 +1,2 @@
+# Add a line to stop tracking an alert you did NOT take.
+# Use the contract ticker from the alert, or just part of it (e.g. SEAPHI skips that whole game).
