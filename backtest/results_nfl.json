@@ -1,0 +1,14 @@
+{
+ "bankroll_start": 100.0,
+ "bankroll_end": 100.0,
+ "pnl": 0,
+ "trades": 0,
+ "wins": 0,
+ "staked": 0,
+ "games_replayed": 30,
+ "samples": 5223,
+ "logloss_model": 0.4152,
+ "logloss_market": 0.3935,
+ "by_day": {},
+ "trade_list": []
+}
