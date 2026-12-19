@@ -316,5 +316,6 @@
       }
     ]
   },
-  "positions": {}
+  "positions": {},
+  "synced": true
 }
