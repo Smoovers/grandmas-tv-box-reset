@@ -1,0 +1,103 @@
+"""Replay the live strategy on December 2026 NFL games with a fake $100 bankroll (runs on GitHub Actions: needs Kalshi access)."""
+import os, sys, json, math, time, csv
+from datetime import datetime, timezone, timedelta
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,ROOT)
+import scanner as S
+BASE="https://api.elections.kalshi.com/trade-api/v2"
+BANK0=100.0; STAKE=2.00; MAX_OPEN=20.00; DAILY_STOP=-5.00
+MIN_EDGE=0.08; MIN_ASK,MAX_ASK=0.10,0.90; PERSIST=2; MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
+NAMES={"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LA":"Los Angeles Rams","LAC":"Los Angeles Chargers","LV":"Las Vegas Raiders","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SEA":"Seattle Seahawks","SF":"San Francisco 49ers","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
+def ts(s): return S.parse_time(s.replace("Z","+00:00") if s.endswith("Z") else s)
+def settled(series):
+    out=[]; cur=None; mn=int(datetime(2026,11,28,tzinfo=timezone.utc).timestamp())
+    for _ in range(40):
+        u=f"{BASE}/markets?series_ticker={series}&status=settled&limit=1000&min_close_ts={mn}"+(f"&cursor={cur}" if cur else "")
+        j=S.get_json(u); out+=j.get("markets",[]); cur=j.get("cursor")
+        if not cur: break
+    return out
+def trades(ticker):
+    out=[]; cur=None
+    for _ in range(60):
+        j=S.get_json(f"{BASE}/markets/trades?ticker={ticker}&limit=1000"+(f"&cursor={cur}" if cur else "")); out+=j.get("trades",[]); cur=j.get("cursor")
+        if not cur: break
+    ser=[]
+    for t in out:
+        p=t.get("yes_price_dollars")
+        p=float(p) if p is not None else (t["yes_price"]/100 if t.get("yes_price") is not None else None)
+        if p is not None: ser.append((ts(t["created_time"]),p))
+    ser.sort(); return ser
+def last(ser,t):
+    lo,hi=0,len(ser)
+    while lo<hi:
+        m=(lo+hi)//2
+        if ser[m][0]<=t: lo=m+1
+        else: hi=m
+    return ser[lo-1] if lo else None
+def main():
+    games=list(csv.DictReader(open(os.path.join(HERE,"nfl_games.csv"))))
+    tl={}
+    for r in csv.DictReader(open(os.path.join(HERE,"nfl_timeline.csv"))): tl.setdefault(r["game_id"],[]).append((ts(r["time_of_day"]),float(r["wp"])))
+    mk=settled("KXNFLGAME"); print("settled Kalshi NFL markets since Nov 28:",len(mk))
+    if mk: print("sample market keys:",sorted(mk[0].keys())[:40]); print("sample:",{k:mk[0].get(k) for k in ("ticker","yes_sub_title","result","close_time","status")})
+    ev=S.group_events(mk); print("events:",len(ev))
+    bank=BANK0; cash=BANK0; trades_log=[]; open_pos=[]; day_pnl={}; ll_m=ll_k=n_s=0.0; matched=0; no_trades=0
+    sched=[]
+    for g in games:
+        hn,an=NAMES[g["home_team"]],NAMES[g["away_team"]]; gd=datetime.strptime(g["game_date"],"%Y-%m-%d").date(); found=None
+        for e in ev.values():
+            if len(e["teams"])!=2 or abs((e["date"]-gd).days)>1: continue
+            (s1,m1),(s2,m2)=e["teams"]
+            for (a,ma),(b,mb) in (((s1,m1),(s2,m2)),((s2,m2),(s1,m1))):
+                if S.name_match(a,hn) and S.name_match(b,an): found=(ma,mb)
+        if not found: print("  no kalshi match:",g["game_id"]); continue
+        matched+=1; mh,ma=found; th,ta=trades(mh["ticker"]),trades(ma["ticker"])
+        if not th and not ta: no_trades+=1; print("  no trades:",g["game_id"]); continue
+        home_won=int(g["result"])>0; sched.append((g,mh,ma,th,ta,home_won))
+    print(f"matched {matched}/{len(games)} games; with trade history {len(sched)}")
+    # one chronological pass over all games
+    events=[]
+    for (g,mh,ma,th,ta,hw) in sched:
+        line=tl[g["game_id"]]; t0,t1=line[0][0],line[-1][0]; t=t0
+        while t<=t1+timedelta(minutes=1): events.append((t,g["game_id"])); t+=timedelta(seconds=STEP)
+    events.sort(); info={g["game_id"]:(g,mh,ma,th,ta,hw) for (g,mh,ma,th,ta,hw) in sched}; streak={}; entered=set(); settled_games=set()
+    ends={gid:tl[gid][-1][0] for gid in info}
+    for t,gid in events:
+        g,mh,ma,th,ta,hw=info[gid]; line=tl[gid]
+        # settle finished games
+        if t>ends[gid]+timedelta(seconds=STEP) and gid not in settled_games:
+            settled_games.add(gid)
+            for p in [p for p in open_pos if p["gid"]==gid]:
+                won=(p["side"]=="home")==hw; pnl=p["n"]*((1-p["ask"]) if won else -p["ask"])-p["fee"]*p["n"]
+                cash+=p["n"]*(1.0 if won else 0.0); p.update(result="WIN" if won else "LOSS",pnl=round(pnl,2)); trades_log.append(p); open_pos.remove(p)
+                day_pnl[p["day"]]=day_pnl.get(p["day"],0)+pnl
+            continue
+        if gid in settled_games: continue
+        w=[x for x in line if x[0]<=t-timedelta(seconds=DELAY)]
+        if not w: continue
+        wp=w[-1][1]; lh,la=last(th,t),last(ta,t)
+        ph=lh[1] if lh and (t-lh[0]).total_seconds()<=STALE else None; pa=la[1] if la and (t-la[0]).total_seconds()<=STALE else None
+        if ph is None and pa is None: continue
+        if ph is None: ph=1-pa
+        if pa is None: pa=1-ph
+        mid=(ph+(1-pa))/2
+        y=1.0 if hw else 0.0; c=lambda p:min(max(p,0.01),0.99)
+        ll_m+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); ll_k+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); n_s+=1
+        if abs(wp-mid)>MAX_DISAGREE: continue
+        day=t.astimezone(timezone(timedelta(hours=-8))).date().isoformat()
+        for side,ps,price,tk in (("home",wp,ph,mh["ticker"]),("away",1-wp,pa,ma["ticker"])):
+            ask=min(price+0.01,0.99); e=S.edge(ps,ask) if MIN_ASK<=ask<=MAX_ASK else -1
+            k=(gid,side); streak[k]=streak.get(k,0)+1 if e>=MIN_EDGE else 0
+            exposure=sum(p["n"]*p["ask"] for p in open_pos); n=int(STAKE//ask)
+            if streak[k]>=PERSIST and k not in entered and n>=1 and exposure+n*ask<=MAX_OPEN and cash>=n*ask+n*S.fee(ask) and day_pnl.get(day,0)>DAILY_STOP:
+                entered.add(k); cash-=n*ask+n*S.fee(ask) -0  # pay price now; fee tracked in pnl
+                cash+=n*S.fee(ask)  # fee is deducted at settlement in pnl; keep cash simple
+                open_pos.append(dict(gid=gid,side=side,label=NAMES[g["home_team"] if side=="home" else g["away_team"]],ask=round(ask,2),wp=round(ps,3),n=n,fee=S.fee(ask),t=t.isoformat(timespec="seconds"),day=day,sd_clock=w[-1][0].isoformat(timespec="seconds")))
+    # anything unsettled
+    for p in open_pos: print("  unsettled:",p["gid"])
+    pnl=sum(p["pnl"] for p in trades_log); wins=sum(1 for p in trades_log if p["result"]=="WIN")
+    out=dict(bankroll_start=BANK0,bankroll_end=round(BANK0+pnl,2),pnl=round(pnl,2),trades=len(trades_log),wins=wins,staked=round(sum(p["n"]*p["ask"] for p in trades_log),2),
+             games_replayed=len(sched),samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
+    json.dump(out,open(os.path.join(HERE,"results_nfl.json"),"w"),indent=1)
+    print(json.dumps({k:v for k,v in out.items() if k!="trade_list"},indent=1))
+    for p in trades_log: print(f"  {p['t'][:16]} {p['label']:24s} ask {p['ask']:.2f} model {p['wp']:.0%} x{p['n']} -> {p['result']} {p['pnl']:+.2f}  [{p['gid']}]")
+if __name__=="__main__": main()
