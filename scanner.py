@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Kalshi NFL moneyline scanner.
+"""Kalshi multi-sport scanner (NFL, NBA, NHL, soccer).
 
-READ-ONLY: it never trades and never needs a Kalshi key (market prices are public).
-It compares Kalshi YES prices with de-vigged sportsbook moneylines and opens a
-GitHub issue (-> phone notification) when a contract clears your rules.
+READ-ONLY: never trades. Kalshi market prices are public, so no Kalshi key is needed for scanning.
+It compares Kalshi YES prices with de-vigged sportsbook odds (The Odds API) and opens a GitHub
+issue (-> phone notification) when a contract clears your rules.
 
-Every ENTRY alert is assumed to be held by you until the game settles, unless you
-list it in skipped.txt. Held positions get SELL / REASSESS alerts.
+Without Kalshi secrets, every ENTRY alert is assumed held until the game settles (skipped.txt to
+opt out). With read-only Kalshi secrets, your real positions are tracked instead (portfolio.py).
 """
 import json
 import math
 import os
+import re
 import statistics
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -22,8 +24,8 @@ import portfolio
 
 # ------------------------------------------------------------------ your rules
 MIN_EDGE = 0.04              # fair - ask - fee must be at least 4 points
-PER_GAME_CAP = 2.00          # dollars per game
-MAX_OPEN = 16.00             # dollars of assumed-open positions; entry alerts pause at the cap
+PER_GAME_CAP = 2.00          # dollars per contract-side per game
+MAX_OPEN = 16.00             # dollars of open positions; entry alerts pause at the cap
 DAILY_STOP = -4.00           # stop new entry alerts when today's realized P&L <= this
 MIN_ASK = 0.08               # skip lottery tickets
 MAX_ASK = 0.90               # skip the "95-cent trap"
@@ -32,34 +34,43 @@ MIN_BOOKS = 3                # need at least this many sportsbooks for a fair pr
 SELL_GAP = 0.03              # SELL alert when Kalshi bid exceeds fair by this much
 REASSESS_DROP = 0.05         # REASSESS alert when fair falls this much since entry
 FEE_RATE = 0.07              # Kalshi taker fee approx: FEE_RATE * p * (1 - p), rounded up to the cent
-# Free-tier budget: the odds feed gives 500 credits/month, 1 credit per odds call.
-# Kalshi prices are free and re-read every run; sportsbook odds are cached and only
-# refreshed when a game kicks off within WINDOW_HOURS.
-ODDS_REFRESH_MIN = 28
-WINDOW_HOURS = 7
+
+# Odds API credit protection. Free tier = 500 credits/month. Budgets below are per calendar month
+# on the free tier; set env BUDGET_SCALE (e.g. 40) if you buy a bigger plan.
+BUDGET_SCALE = float(os.environ.get("BUDGET_SCALE", "1"))
+CREDIT_RESERVE = 15          # never spend the last credits
+LOW_CREDIT_ALERT = 60
+
+# Priority order matters when credits run short. odds = Odds API sport key, series = Kalshi series.
+SPORTS = [
+    dict(name="NFL", series="KXNFLGAME", odds="americanfootball_nfl", refresh=45, window=6, budget=110),
+    dict(name="NBA", series="KXNBAGAME", odds="basketball_nba", refresh=60, window=5, budget=90),
+    dict(name="NHL", series="KXNHLGAME", odds="icehockey_nhl", refresh=60, window=5, budget=70),
+    dict(name="EPL", series="KXEPLGAME", odds="soccer_epl", refresh=60, window=5, budget=50),
+    dict(name="LaLiga", series="KXLALIGAGAME", odds="soccer_spain_la_liga", refresh=90, window=5, budget=25),
+    dict(name="SerieA", series="KXSERIEAGAME", odds="soccer_italy_serie_a", refresh=90, window=5, budget=25),
+    dict(name="Bundesliga", series="KXBUNDESLIGAGAME", odds="soccer_germany_bundesliga", refresh=90, window=5, budget=25),
+    dict(name="Ligue1", series="KXLIGUE1GAME", odds="soccer_france_ligue_one", refresh=90, window=5, budget=20),
+    dict(name="UCL", series="KXUCLGAME", odds="soccer_uefa_champions_league", refresh=90, window=5, budget=15),
+    dict(name="UEL", series="KXUELGAME", odds="soccer_uefa_europa_league", refresh=90, window=5, budget=15),
+]
 # -----------------------------------------------------------------------------
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
-ODDS_BASE = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/"
-ODDS = ODDS_BASE + "odds/"
+ODDS_BASE = "https://api.the-odds-api.com/v4/sports/"
 STATE_FILE = "state.json"
 SKIP_FILE = "skipped.txt"
 PT = ZoneInfo("America/Los_Angeles")
 
-# Odds API full name -> Kalshi ticker code
-CODES = {
-    "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL",
-    "Buffalo Bills": "BUF", "Carolina Panthers": "CAR", "Chicago Bears": "CHI",
-    "Cincinnati Bengals": "CIN", "Cleveland Browns": "CLE", "Dallas Cowboys": "DAL",
-    "Denver Broncos": "DEN", "Detroit Lions": "DET", "Green Bay Packers": "GB",
-    "Houston Texans": "HOU", "Indianapolis Colts": "IND", "Jacksonville Jaguars": "JAC",
-    "Kansas City Chiefs": "KC", "Los Angeles Chargers": "LAC", "Los Angeles Rams": "LAR",
-    "Las Vegas Raiders": "LV", "Miami Dolphins": "MIA", "Minnesota Vikings": "MIN",
-    "New England Patriots": "NE", "New Orleans Saints": "NO", "New York Giants": "NYG",
-    "New York Jets": "NYJ", "Philadelphia Eagles": "PHI", "Pittsburgh Steelers": "PIT",
-    "Seattle Seahawks": "SEA", "San Francisco 49ers": "SF", "Tampa Bay Buccaneers": "TB",
-    "Tennessee Titans": "TEN", "Washington Commanders": "WAS",
+# Kalshi yes_sub_title -> canonical name, for the few that are not simple subsets of the odds name
+ALIASES = {
+    "man city": "manchester city", "man united": "manchester united", "man utd": "manchester united",
+    "spurs": "tottenham hotspur", "wolves": "wolverhampton wanderers", "nottm forest": "nottingham forest",
+    "stade rennais": "rennes", "stade rennais fc": "rennes", "inter milano": "inter milan", "inter": "inter milan",
+    "psg": "paris saint germain", "athletic": "athletic bilbao", "atletico": "atletico madrid",
+    "gladbach": "monchengladbach", "leverkusen": "bayer leverkusen", "dortmund": "borussia dortmund",
 }
+STOP = {"fc", "cf", "afc", "sc", "ac", "as", "ss", "the", "de", "club", "calcio", "wins", "sk", "fk"}
 
 
 # ------------------------------------------------------------------ pure math
@@ -76,20 +87,30 @@ def devig_pair(dec_a, dec_b):
 
 
 def fair_probs(game):
-    """Median de-vigged win probability across books. None if too few books."""
+    """Median across books of each book's de-vigged probabilities (2-way, or 3-way with Draw).
+    Returns {team: p, ..., 'Draw': p (soccer), '_books': n} or None if too few books."""
     home, away = game["home_team"], game["away_team"]
-    homes = []
+    per = {home: [], away: [], "Draw": []}
+    nb = 0
     for bk in game.get("bookmakers", []):
         for mk in bk.get("markets", []):
             if mk.get("key") != "h2h":
                 continue
-            o = {x["name"]: x["price"] for x in mk.get("outcomes", [])}
-            if home in o and away in o and o[home] > 1 and o[away] > 1:
-                homes.append(devig_pair(o[home], o[away])[0])
-    if len(homes) < MIN_BOOKS:
+            o = {x["name"]: x["price"] for x in mk.get("outcomes", []) if x.get("price", 0) > 1}
+            if home not in o or away not in o:
+                continue
+            imp = {k: 1.0 / o[k] for k in (home, away, "Draw") if k in o}
+            tot = sum(imp.values())
+            for k, v in imp.items():
+                per[k].append(v / tot)
+            nb += 1
+    if nb < MIN_BOOKS:
         return None
-    ph = statistics.median(homes)
-    return {home: ph, away: 1 - ph, "_books": len(homes)}
+    med = {k: statistics.median(v) for k, v in per.items() if len(v) >= MIN_BOOKS}
+    tot = sum(med.values())
+    out = {k: v / tot for k, v in med.items()}
+    out["_books"] = nb
+    return out
 
 
 def edge(fair, ask):
@@ -101,11 +122,78 @@ def contracts_for(ask, room):
     return max(0, int(stake // (ask + fee(ask))))
 
 
+# ------------------------------------------------------------------ name matching
+def norm_tokens(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[^a-z0-9 ]", " ", s.replace("-", " "))
+    s = ALIASES.get(" ".join(s.split()), s)
+    return [t for t in s.split() if t not in STOP and not t.isdigit()]
+
+
+def name_match(sub, full):
+    """Does Kalshi's yes_sub_title (e.g. 'Vallecano', 'New York R', 'Frankfurt') refer to this team?"""
+    a, b = norm_tokens(sub), norm_tokens(full)
+    if not a or not b:
+        return False
+    for t in a:
+        if len(t) == 1:  # initial of another word: 'New York R' -> Rangers
+            if not any(x.startswith(t) for x in b if x not in a):
+                return False
+        elif not any(t == x or (len(t) >= 5 and len(x) >= 5 and (x.startswith(t) or t.startswith(x)))
+                     for x in b):
+            return False
+    return True
+
+
+def group_events(markets):
+    """{event_ticker: {'date': date, 'teams': [(sub_title, market)], 'tie': market|None}}"""
+    ev = {}
+    for m in markets:
+        t = m.get("ticker", "")
+        parts = t.split("-")
+        if len(parts) != 3:
+            continue
+        et = m.get("event_ticker") or "-".join(parts[:2])
+        try:
+            d = datetime.strptime(parts[1][:7], "%y%b%d").date()
+        except ValueError:
+            continue
+        e = ev.setdefault(et, {"date": d, "teams": [], "tie": None})
+        sub = m.get("yes_sub_title") or re.sub(r" wins$", "", m.get("title", ""))
+        if parts[2] == "TIE" or sub.strip().lower() == "tie":
+            e["tie"] = m
+        else:
+            e["teams"].append((sub, m))
+    return ev
+
+
+def match_game(g, events):
+    """Return {team_or_Draw: kalshi_market} for an Odds API game, or None."""
+    cd = parse_time(g["commence_time"]).date()
+    for e in events.values():
+        if len(e["teams"]) != 2 or abs((e["date"] - cd).days) > 1:
+            continue
+        (s1, m1), (s2, m2) = e["teams"]
+        for (a, ma), (b, mb) in (((s1, m1), (s2, m2)), ((s2, m2), (s1, m1))):
+            if name_match(a, g["home_team"]) and name_match(b, g["away_team"]):
+                out = {g["home_team"]: ma, g["away_team"]: mb}
+                if e["tie"] is not None and "Draw" in g["probs"]:
+                    out["Draw"] = e["tie"]
+                return out
+    return None
+
+
 # ------------------------------------------------------------------ io helpers
 def get_json(url, headers=None):
     req = urllib.request.Request(url, headers={"User-Agent": "kalshi-scanner", **(headers or {})})
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.load(r)
+
+
+def odds_request(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "kalshi-scanner"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return json.load(r), r.headers
 
 
 def num(x):
@@ -125,10 +213,10 @@ def price(m, field):
     return None
 
 
-def kalshi_markets():
+def kalshi_markets(series):
     out, cursor = [], None
     while True:
-        q = {"series_ticker": "KXNFLGAME", "status": "open", "limit": 1000}
+        q = {"series_ticker": series, "status": "open", "limit": 1000}
         if cursor:
             q["cursor"] = cursor
         d = get_json(KALSHI + "/markets?" + urllib.parse.urlencode(q))
@@ -165,6 +253,9 @@ def load_state():
     s.setdefault("positions", {})
     s.setdefault("closed", [])
     s.setdefault("ignored", [])
+    s.setdefault("spent", {})
+    if not isinstance(s.get("odds_cache"), dict) or "games" in s["odds_cache"]:
+        s["odds_cache"] = {}  # old single-sport cache format
     return s
 
 
@@ -193,13 +284,14 @@ def realized_today(state, now):
     return sum(c["pnl"] for c in state["closed"] if c["closed_pt_date"] == d)
 
 
+# ------------------------------------------------------------------ portfolio + odds
 def sync_portfolio(state, now):
     """If Kalshi secrets exist, make state['positions'] mirror what you actually hold.
     Returns the real positions dict, or None when sync is off/failed (assumed-held mode)."""
     if not portfolio.configured():
         return None
     try:
-        real = portfolio.open_yes_positions()
+        real = portfolio.open_yes_positions(tuple(sp["series"] + "-" for sp in SPORTS))
     except Exception as ex:
         print("portfolio sync failed, using assumed positions this run:", ex)
         return None
@@ -221,9 +313,8 @@ def sync_portfolio(state, now):
     for t, r in real.items():
         p = state["positions"].get(t)
         if not p:
-            code = t.split("-")[2]
             p = state["positions"][t] = {
-                "ticker": t, "game": t.split("-")[1][7:], "team": code, "ask": r["avg"] or 0.5,
+                "ticker": t, "game": t.split("-")[1][7:], "team": t.split("-")[2], "ask": r["avg"] or 0.5,
                 "fee": 0.0, "fair": None, "contracts": r["contracts"], "opened": now.isoformat(),
                 "kickoff": "2100-01-01T00:00:00Z", "flags": {}, "source": "kalshi"}
         p["contracts"] = r["contracts"]
@@ -234,33 +325,46 @@ def sync_portfolio(state, now):
     return real
 
 
-def get_fairs(key, state, now):
-    """Return [{home_team, away_team, commence_time, probs}] or None if nothing is near kickoff.
+def get_fairs(sp, key, state, now):
+    """Games for one sport as [{home_team, away_team, commence_time, probs}] or None.
 
-    The events call is free. The odds call costs 1 credit, so it only runs when a game
-    starts within WINDOW_HOURS and the cache is older than ODDS_REFRESH_MIN.
+    The events call is free and decides if anything kicks off within the window. The odds call costs
+    1 credit, so it runs only inside the window, at most every sp['refresh'] minutes, and within the
+    sport's monthly budget and the global credit reserve.
     """
+    name = sp["name"]
     try:
-        ev = get_json(ODDS_BASE + "events?" + urllib.parse.urlencode({"apiKey": key}))
-        soon = [e for e in ev if timedelta(0) < parse_time(e["commence_time"]) - now
-                <= timedelta(hours=WINDOW_HOURS)]
-        if not soon and not state["positions"]:
-            return None
-    except Exception as ex:  # if the free call fails, fall through to the cache rules
-        print("events lookup failed:", ex)
-    cache = state.get("odds_cache")
-    if cache and now - parse_time(cache["at"]) < timedelta(minutes=ODDS_REFRESH_MIN):
+        ev = get_json(ODDS_BASE + sp["odds"] + "/events?" + urllib.parse.urlencode({"apiKey": key}))
+    except Exception as ex:
+        print(f"{name}: events lookup failed: {ex}")
+        return None
+    if not any(timedelta(0) < parse_time(e["commence_time"]) - now <= timedelta(hours=sp["window"])
+               for e in ev):
+        return None
+    cache = state["odds_cache"].get(name)
+    if cache and now - parse_time(cache["at"]) < timedelta(minutes=sp["refresh"] - 2):
         return cache["games"]
-    raw = get_json(ODDS + "?" + urllib.parse.urlencode(
+    month = now.strftime("%Y-%m")
+    spent = state["spent"].setdefault(month, {}).get(name, 0)
+    left = state.get("credits_left")
+    if spent >= sp["budget"] * BUDGET_SCALE or (left is not None and left <= CREDIT_RESERVE):
+        print(f"{name}: odds budget used (spent {spent}, credits left {left}); using cache")
+        return cache["games"] if cache else None
+    raw, hdr = odds_request(ODDS_BASE + sp["odds"] + "/odds/?" + urllib.parse.urlencode(
         {"apiKey": key, "regions": "us", "markets": "h2h", "oddsFormat": "decimal"}))
+    state["spent"][month][name] = spent + 1
+    try:
+        state["credits_left"] = int(hdr.get("x-requests-remaining"))
+    except (TypeError, ValueError):
+        pass
     games = []
     for g in raw:
         fp = fair_probs(g)
         if fp:
             games.append({"home_team": g["home_team"], "away_team": g["away_team"],
                           "commence_time": g["commence_time"],
-                          "probs": {k: round(v, 4) if k != "_books" else v for k, v in fp.items()}})
-    state["odds_cache"] = {"at": now.isoformat(), "games": games}
+                          "probs": {k: (round(v, 4) if k != "_books" else v) for k, v in fp.items()}})
+    state["odds_cache"][name] = {"at": now.isoformat(), "games": games}
     return games
 
 
@@ -274,90 +378,90 @@ def main():
     state = load_state()
     pats = skip_patterns()
 
-    # drop anything you marked as skipped
-    for t in list(state["positions"]):
+    for t in list(state["positions"]):  # drop anything you marked as skipped
         if is_skipped(t, pats):
             del state["positions"][t]
             state["ignored"].append(t)
             print("skipped by you:", t)
 
     real = sync_portfolio(state, now)
-    games = get_fairs(key, state, now)
-    if games is None:
-        print("no NFL kickoff within window; skipping odds (no credits used)")
-        with open(STATE_FILE, "w") as f:
-            json.dump(state, f, indent=2, sort_keys=True)
-        return 0
-    by_pair = {}
-    for m in kalshi_markets():
-        parts = m["ticker"].split("-")
-        if len(parts) == 3 and len(parts[1]) > 7:
-            by_pair.setdefault(parts[1][7:], {})[parts[2]] = m
-
     fair_now = {}  # ticker -> (fair, market)
-    for g in games:
-        h, a = CODES.get(g["home_team"]), CODES.get(g["away_team"])
-        if not h or not a:
-            continue
-        mk = by_pair.get(a + h)
-        fp = g["probs"]
-        if not mk or not fp:
-            continue
-        kick = parse_time(g["commence_time"])
-        pregame = kick - now > timedelta(minutes=MIN_MINUTES_TO_KICKOFF)
-        for team in (g["home_team"], g["away_team"]):
-            m = mk.get(CODES[team])
-            if not m:
-                continue
-            fair_now[m["ticker"]] = (fp[team], m)
-            held = state["positions"].get(m["ticker"])
-            if held and held.get("source") == "kalshi":
-                held["kickoff"] = g["commence_time"]
-                if held["fair"] is None:
-                    held["fair"] = round(fp[team], 4)
-            ask = price(m, "yes_ask")
-            if ask is None or not pregame or not (MIN_ASK <= ask <= MAX_ASK):
-                continue
-            t = m["ticker"]
-            if (t in state["positions"] or t in state["ignored"] or t in state.get("alerted", [])
-                    or is_skipped(t, pats)):
-                continue
-            e = edge(fp[team], ask)
-            if e < MIN_EDGE:
-                continue
-            if realized_today(state, now) <= DAILY_STOP:
-                print("daily stop hit; no new entries")
-                continue
-            room = MAX_OPEN - exposure(state)
-            n = contracts_for(ask, room)
-            if n < 1:
-                print("cap full; entry alert paused:", t)
-                continue
-            f = fee(ask)
-            pos = {
-                "ticker": t, "game": f"{g['away_team']} @ {g['home_team']}", "team": team,
-                "ask": ask, "fee": f, "fair": round(fp[team], 4), "contracts": n,
-                "opened": now.isoformat(), "kickoff": g["commence_time"], "flags": {}}
-            if real is None:   # assumed-held mode
-                state["positions"][t] = pos
-                after = exposure(state)
-                tail = f"Assumed held. If you skip it, add `{t}` to skipped.txt.\n"
-            else:              # synced mode: it is only tracked once you actually buy it
-                state.setdefault("alerted", []).append(t)
-                after = exposure(state) + n * (ask + f)
-                tail = "Tracked automatically once you buy it.\n"
-            create_issue(
-                f"ENTRY: {team} YES @ {ask:.2f} (fair {fp[team]:.1%}, edge {e*100:.1f} pts)",
-                f"**{g['away_team']} @ {g['home_team']}**\n\n"
-                f"- Contract: `{t}`\n- Ask: {ask:.2f} + ~{f:.2f} fee\n"
-                f"- Fair (median of {fp['_books']} books, de-vigged): {fp[team]:.1%}\n"
-                f"- Edge after fee: {e*100:.1f} pts\n- Suggested size: {n} contracts "
-                f"(about ${n*(ask+f):.2f})\n- Open exposure after this: "
-                f"${after:.2f} of ${MAX_OPEN:.0f}\n\n"
-                f"{tail}"
-                f"Check the live Kalshi ask before trading. Not financial advice.")
+    unmatched = []
 
-    # settlement + exit alerts for assumed-held positions
+    for sp in SPORTS:
+        games = get_fairs(sp, key, state, now)
+        if not games:
+            continue
+        try:
+            events = group_events(kalshi_markets(sp["series"]))
+        except Exception as ex:
+            print(f"{sp['name']}: Kalshi fetch failed: {ex}")
+            continue
+        matched = 0
+        for g in games:
+            mk = match_game(g, events)
+            if not mk:
+                unmatched.append(f"{sp['name']}: {g['away_team']} @ {g['home_team']}")
+                continue
+            matched += 1
+            kick = parse_time(g["commence_time"])
+            pregame = kick - now > timedelta(minutes=MIN_MINUTES_TO_KICKOFF)
+            for label, m in mk.items():
+                p_fair = g["probs"].get(label)
+                if p_fair is None:
+                    continue
+                t = m["ticker"]
+                fair_now[t] = (p_fair, m)
+                held = state["positions"].get(t)
+                if held and held.get("source") == "kalshi":
+                    held["kickoff"] = g["commence_time"]
+                    if held["fair"] is None:
+                        held["fair"] = round(p_fair, 4)
+                ask = price(m, "yes_ask")
+                if ask is None or not pregame or not (MIN_ASK <= ask <= MAX_ASK):
+                    continue
+                if (t in state["positions"] or t in state["ignored"] or t in state.get("alerted", [])
+                        or is_skipped(t, pats)):
+                    continue
+                e = edge(p_fair, ask)
+                if e < MIN_EDGE:
+                    continue
+                if realized_today(state, now) <= DAILY_STOP:
+                    print("daily stop hit; no new entries")
+                    continue
+                n = contracts_for(ask, MAX_OPEN - exposure(state))
+                if n < 1:
+                    print("cap full; entry alert paused:", t)
+                    continue
+                f = fee(ask)
+                pos = {"ticker": t, "game": f"{g['away_team']} @ {g['home_team']}", "team": label,
+                       "ask": ask, "fee": f, "fair": round(p_fair, 4), "contracts": n,
+                       "opened": now.isoformat(), "kickoff": g["commence_time"], "flags": {}}
+                if real is None:   # assumed-held mode
+                    state["positions"][t] = pos
+                    after = exposure(state)
+                    tail = f"Assumed held. If you skip it, add `{t}` to skipped.txt.\n"
+                else:              # synced mode: tracked once you actually buy it
+                    state.setdefault("alerted", []).append(t)
+                    after = exposure(state) + n * (ask + f)
+                    tail = "Tracked automatically once you buy it.\n"
+                create_issue(
+                    f"ENTRY [{sp['name']}]: {label} YES @ {ask:.2f} (fair {p_fair:.1%}, edge {e*100:.1f} pts)",
+                    f"**{g['away_team']} @ {g['home_team']}**\n\n"
+                    f"- Contract: `{t}`\n- Ask: {ask:.2f} + ~{f:.2f} fee\n"
+                    f"- Fair (median of {g['probs'].get('_books', '?')} books, de-vigged): {p_fair:.1%}\n"
+                    f"- Edge after fee: {e*100:.1f} pts\n- Suggested size: {n} contracts "
+                    f"(about ${n*(ask+f):.2f})\n- Open exposure after this: "
+                    f"${after:.2f} of ${MAX_OPEN:.0f}\n\n"
+                    f"{tail}Check the live Kalshi ask before trading. Not financial advice.")
+        print(f"{sp['name']}: {len(games)} odds games, {matched} matched to Kalshi")
+
+    if unmatched:
+        print("unmatched (no Kalshi market found; fine if Kalshi doesn't list them):")
+        for u in unmatched[:15]:
+            print("  ", u)
+
+    # settlement + exit alerts for held positions
     for t, p in list(state["positions"].items()):
         kick = parse_time(p["kickoff"])
         if now > kick and p.get("source") == "kalshi":
@@ -365,7 +469,7 @@ def main():
         if now > kick:
             try:
                 mkt = kalshi_market(t)
-            except Exception as ex:  # keep going if one lookup fails
+            except Exception as ex:
                 print("lookup failed", t, ex)
                 continue
             res = mkt.get("result")
@@ -390,16 +494,25 @@ def main():
                 f"`{t}` bid {bid:.2f} is {100*(bid-fair):.1f} pts above fair {fair:.1%}. "
                 f"You entered at {p['ask']:.2f}. Selling captures more than holding is worth. "
                 f"Once you exit it stops tracking (in assumed mode, add it to skipped.txt).")
-        elif p["fair"] - fair >= REASSESS_DROP and not fl.get("reassess"):
+        elif p["fair"] is not None and p["fair"] - fair >= REASSESS_DROP and not fl.get("reassess"):
             fl["reassess"] = True
             create_issue(
                 f"REASSESS: {p['team']} fair fell {p['fair']:.1%} -> {fair:.1%}",
                 f"`{t}` fair chance dropped {100*(p['fair']-fair):.1f} pts since entry "
                 f"(line move, news, or injury). Check lineups before kickoff.")
 
+    left = state.get("credits_left")
+    month = now.strftime("%Y-%m")
+    if left is not None and left <= LOW_CREDIT_ALERT and state.get("low_alert") != month:
+        state["low_alert"] = month
+        create_issue(f"Odds API credits low: {left} left this month",
+                     "Scanning will slow down to protect the reserve. Upgrade the Odds API plan "
+                     "or reduce sports in SPORTS (scanner.py).")
+
     with open(STATE_FILE, "w") as f:
         json.dump(state, f, indent=2, sort_keys=True)
-    print(f"open: {len(state['positions'])} positions, ${exposure(state):.2f} exposure")
+    print(f"open: {len(state['positions'])} positions, ${exposure(state):.2f} exposure"
+          + (f", odds credits left: {left}" if left is not None else ""))
     return 0
 
 

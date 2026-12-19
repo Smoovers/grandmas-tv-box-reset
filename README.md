@@ -1,6 +1,6 @@
 # kalshi-scanner
 
-Read-only scanner. Compares Kalshi NFL moneyline prices with de-vigged sportsbook lines and opens a GitHub issue (phone notification) when a contract clears your rules. It never trades and never uses a Kalshi key.
+Read-only scanner for NFL, NBA, NHL and soccer (EPL, La Liga, Serie A, Bundesliga, Ligue 1, UCL, UEL) game winners, including soccer draws. Compares Kalshi prices with de-vigged sportsbook lines and opens a GitHub issue (phone notification) when a contract clears your rules. It never trades and never uses a Kalshi key.
 
 ## One-time setup
 1. Get a free key at https://the-odds-api.com (500 credits/month).
@@ -18,7 +18,8 @@ Create a Kalshi API key (read-only if Kalshi offers it), then add repo secrets `
 - Rules (edge, caps, daily stop) are the constants at the top of `scanner.py`.
 
 ## Budget
-- Odds credits: sportsbook odds are fetched only when a game kicks off within 7 hours, at most every ~28 minutes (~300 of 500 credits/month).
-- Actions minutes: every 10 min on game-day hours, about 1,450 of 2,000 free private minutes. Change `*/10` to `*/15` in `.github/workflows/scan.yml` if usage runs high.
+- Odds credits (free tier = 500/month): odds are fetched only when a game kicks off within 5-6 hours, then cached 45-90 minutes. Each sport has a monthly credit budget (see `SPORTS` in `scanner.py`), the scanner never spends the last 15 credits, and it opens an issue when 60 are left. The free tier cannot cover every sport all month; with a paid Odds API plan set the `BUDGET_SCALE` env var (e.g. 40) in the workflow.
+- Actions minutes: every 20 minutes, 6am-midnight Pacific, about 1,640 of 2,000 free private minutes.
+- The run log lists any Odds API games it could not match to a Kalshi market ("unmatched"). Paste that to Claude to fix team-name matching.
 
-Not financial advice. Moneylines only for now; spreads, totals and props are next.
+Not financial advice. Game winners only (moneyline / 3-way); spreads, totals and props are next.

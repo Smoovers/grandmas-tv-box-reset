@@ -83,14 +83,15 @@ def _dollars(d, base):
     return None if v is None else (v / 100 if v > 1 else v)
 
 
-def open_yes_positions():
-    """{ticker: {"contracts": int, "avg": float|None}} for NFL moneyline YES positions you hold."""
+def open_yes_positions(prefixes=("KXNFLGAME-",)):
+    """{ticker: {"contracts": int, "avg": float|None}} for game-winner YES positions you hold
+    in the given series (ticker prefixes)."""
     d = _get("/portfolio/positions", {"limit": 1000, "count_filter": "position"})
     out = {}
     for p in d.get("market_positions", []):
         t = p.get("ticker", "")
         pos = _f(p, "position", "position_fp")
-        if t.startswith("KXNFLGAME-") and pos and pos > 0:
+        if t.startswith(tuple(prefixes)) and pos and pos > 0:
             out[t] = {"contracts": int(pos), "avg": None}
     for t in out:
         fills = _get("/portfolio/fills", {"ticker": t, "limit": 200}).get("fills", [])

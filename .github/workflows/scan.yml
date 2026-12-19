@@ -2,41 +2,6 @@ name: scan
 
 on:
   schedule:
-    # Every 10 min, game-day hours only (UTC). Uses roughly 1,450 of the 2,000 free private minutes/month.
-    # If your Actions usage page nears the limit, change */10 to */15.
-    - cron: "*/10 15-23 * * 0,1,4,6"
-    - cron: "*/10 0-4 * * 0,1,2,5"
-  workflow_dispatch: {}
-
-permissions:
-  contents: write
-  issues: write
-
-concurrency:
-  group: scan
-  cancel-in-progress: false
-
-jobs:
-  scan:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Run scanner
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          KALSHI_KEY_ID: ${{ secrets.KALSHI_KEY_ID }}
-          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
-        run: |
-          if [ -n "$KALSHI_KEY_ID" ]; then pip install -q cryptography; fi
-          python scanner.py
-      - name: Save state
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state.json
-          git diff --cached --quiet || (git commit -m "state" && git pull --rebase -q && git push -q)
+    # Every 20 min from 6am to midnight Pacific (UTC 14:00-07:59), every day: NBA/NHL/soccer play daily.
+    # About 1,640 of the 2,000 free private Actions minutes per month. Runs are short (<1 min each).
+    - cron: "*/20 14-23,0-7 * * *"
