@@ -15,6 +15,7 @@ import re
 import statistics
 import sys
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -46,14 +47,28 @@ SPORTS = [
     dict(name="NFL", series="KXNFLGAME", odds="americanfootball_nfl", refresh=45, window=6, budget=110),
     dict(name="NBA", series="KXNBAGAME", odds="basketball_nba", refresh=60, window=5, budget=90),
     dict(name="NHL", series="KXNHLGAME", odds="icehockey_nhl", refresh=60, window=5, budget=70),
-    dict(name="EPL", series="KXEPLGAME", odds="soccer_epl", refresh=60, window=5, budget=50),
-    dict(name="LaLiga", series="KXLALIGAGAME", odds="soccer_spain_la_liga", refresh=90, window=5, budget=25),
-    dict(name="SerieA", series="KXSERIEAGAME", odds="soccer_italy_serie_a", refresh=90, window=5, budget=25),
-    dict(name="Bundesliga", series="KXBUNDESLIGAGAME", odds="soccer_germany_bundesliga", refresh=90, window=5, budget=25),
-    dict(name="Ligue1", series="KXLIGUE1GAME", odds="soccer_france_ligue_one", refresh=90, window=5, budget=20),
-    dict(name="UCL", series="KXUCLGAME", odds="soccer_uefa_champions_league", refresh=90, window=5, budget=15),
-    dict(name="UEL", series="KXUELGAME", odds="soccer_uefa_europa_league", refresh=90, window=5, budget=15),
 ]
+
+# Soccer is discovered automatically every 24h: every Kalshi "<league> Game" series is paired with an
+# Odds API soccer league, but only leagues from UEFA member countries (plus UEFA competitions).
+SOCCER_OVERRIDES = {   # Kalshi series -> Odds API key, where title matching alone can't work
+    "KXEPLGAME": "soccer_epl", "KXLALIGAGAME": "soccer_spain_la_liga", "KXSERIEAGAME": "soccer_italy_serie_a",
+    "KXBUNDESLIGAGAME": "soccer_germany_bundesliga", "KXLIGUE1GAME": "soccer_france_ligue_one",
+    "KXUCLGAME": "soccer_uefa_champs_league", "KXUELGAME": "soccer_uefa_europa_league",
+    "KXUECLGAME": "soccer_uefa_europa_conference_league",
+}
+SOCCER_BUDGET = {"soccer_epl": 40, "soccer_spain_la_liga": 20, "soccer_italy_serie_a": 20,
+                 "soccer_germany_bundesliga": 20, "soccer_france_ligue_one": 15,
+                 "soccer_uefa_champs_league": 25, "soccer_uefa_europa_league": 15}
+SOCCER_DEFAULT_BUDGET = 8
+UEFA_WORDS = set("""uefa epl spl england english spain spanish italy italian germany german france french
+netherlands dutch portugal portuguese belgium belgian turkey turkish scotland scottish greece greek
+switzerland swiss austria austrian denmark danish sweden swedish norway norwegian poland polish czech
+croatia croatian serbia serbian ukraine ukrainian romania romanian hungary hungarian israel israeli cyprus
+bulgaria bulgarian slovakia slovenia finland finnish ireland irish wales welsh iceland icelandic kazakhstan
+azerbaijan latvia latvian lithuania estonia bosnia albania armenia moldova malta luxembourg montenegro
+macedonia kosovo belarus""".split())
+NOT_TOP_LEAGUE = set("women womens cup pokal copa coppa coupe friendlies qualifiers qualification segunda champ two".split())
 # -----------------------------------------------------------------------------
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -291,7 +306,7 @@ def sync_portfolio(state, now):
     if not portfolio.configured():
         return None
     try:
-        real = portfolio.open_yes_positions(tuple(sp["series"] + "-" for sp in SPORTS))
+        real = portfolio.open_yes_positions(tuple(sp["series"] + "-" for sp in SPORTS + (state.get("soccer_map") or {}).get("leagues", [])))
     except Exception as ex:
         print("portfolio sync failed, using assumed positions this run:", ex)
         return None
@@ -325,7 +340,83 @@ def sync_portfolio(state, now):
     return real
 
 
-def get_fairs(sp, key, state, now):
+DEMONYMS = {"danish": "denmark", "turkish": "turkey", "greek": "greece", "scottish": "scotland", "dutch": "netherlands",
+            "english": "england", "spanish": "spain", "german": "germany", "french": "france", "italian": "italy",
+            "swiss": "switzerland", "polish": "poland", "irish": "ireland", "welsh": "wales", "swedish": "sweden",
+            "norwegian": "norway", "austrian": "austria", "belgian": "belgium", "portuguese": "portugal",
+            "ukrainian": "ukraine", "croatian": "croatia", "serbian": "serbia", "romanian": "romania",
+            "hungarian": "hungary", "israeli": "israel", "bulgarian": "bulgaria", "finnish": "finland",
+            "icelandic": "iceland", "lig": "league", "liga": "league", "ligue": "league", "premier": "premier"}
+
+
+def _tok(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return [DEMONYMS.get(t, t) for t in re.split(r"[^a-z0-9]+", s) if t]
+
+
+def _same(a, b):
+    return a == b or (len(a) >= 5 and len(b) >= 5 and a[:5] == b[:5])
+
+
+def discover_soccer(key, state, now):
+    """UEFA-country soccer leagues present on both Kalshi (game-winner series) and the Odds API.
+    Cached 24h in state. Returns [{name, series, odds, refresh, window, budget}]."""
+    c = state.get("soccer_map")
+    if c and now - parse_time(c["at"]) < timedelta(hours=24):
+        return c["leagues"]
+    try:
+        osp = get_json("https://api.the-odds-api.com/v4/sports/?" + urllib.parse.urlencode({"apiKey": key, "all": "true"}))
+        odds = {x["key"]: x for x in osp if x.get("group") == "Soccer"}
+        ks = get_json(KALSHI + "/series?" + urllib.parse.urlencode({"category": "Sports", "tags": "Soccer"}))
+        series = {x["ticker"]: x.get("title", "") for x in ks.get("series", []) if x["ticker"].endswith("GAME")}
+    except Exception as ex:
+        print("soccer discovery failed, using known leagues only:", ex)
+        series, odds = {}, {}
+    pairs, seen_odds = {}, set()
+    for tk, ok in SOCCER_OVERRIDES.items():
+        if (not series or tk in series) and (not odds or ok in odds):
+            pairs[tk] = ok
+            seen_odds.add(ok)
+    unmapped = []
+    for tk, title in series.items():
+        if tk in pairs:
+            continue
+        kt = [t for t in _tok(title) if t not in ("game", "league")]
+        cands = []
+        for ok, x in odds.items():
+            if ok in seen_odds:
+                continue
+            ot = _tok(ok.replace("soccer_", "") + " " + x.get("title", ""))
+            words = set(ot)
+            if not (words & UEFA_WORDS) or words & NOT_TOP_LEAGUE or re.search(r"\d$", ok):
+                continue
+            if kt and all(any(_same(a, b) for b in ot) for a in kt):
+                cands.append((len(ot), ok))
+        if cands and len({o for _, o in cands}) >= 1 and sorted(cands)[0][1] not in seen_odds:
+            best = sorted(cands)[0][1]
+            pairs[tk] = best
+            seen_odds.add(best)
+        else:
+            unmapped.append(f"{tk} ({title})")
+    leagues = [{"name": ok.replace("soccer_", ""), "series": tk, "odds": ok, "refresh": 90, "window": 5,
+                "budget": SOCCER_BUDGET.get(ok, SOCCER_DEFAULT_BUDGET)} for tk, ok in pairs.items()]
+    print(f"soccer discovery: {len(leagues)} leagues paired")
+    print("  leagues:", ", ".join(l["name"] for l in leagues))
+    if unmapped:
+        print("  Kalshi soccer series with no UEFA/Odds pairing (ignored):", "; ".join(unmapped[:25]))
+    state["soccer_map"] = {"at": now.isoformat(), "leagues": leagues}
+    return leagues
+
+
+def fetch_events(sp, key):
+    try:
+        return get_json(ODDS_BASE + sp["odds"] + "/events?" + urllib.parse.urlencode({"apiKey": key}))
+    except Exception as ex:
+        print(f"{sp['name']}: events lookup failed: {ex}")
+        return None
+
+
+def get_fairs(sp, key, state, now, ev):
     """Games for one sport as [{home_team, away_team, commence_time, probs}] or None.
 
     The events call is free and decides if anything kicks off within the window. The odds call costs
@@ -333,10 +424,7 @@ def get_fairs(sp, key, state, now):
     sport's monthly budget and the global credit reserve.
     """
     name = sp["name"]
-    try:
-        ev = get_json(ODDS_BASE + sp["odds"] + "/events?" + urllib.parse.urlencode({"apiKey": key}))
-    except Exception as ex:
-        print(f"{name}: events lookup failed: {ex}")
+    if not ev:
         return None
     if not any(timedelta(0) < parse_time(e["commence_time"]) - now <= timedelta(hours=sp["window"])
                for e in ev):
@@ -388,8 +476,11 @@ def main():
     fair_now = {}  # ticker -> (fair, market)
     unmatched = []
 
-    for sp in SPORTS:
-        games = get_fairs(sp, key, state, now)
+    sports = SPORTS + discover_soccer(key, state, now)
+    with ThreadPoolExecutor(max_workers=8) as pool:  # the events calls are free; run them in parallel
+        events_by = dict(zip([sp["name"] for sp in sports], pool.map(lambda sp: fetch_events(sp, key), sports)))
+    for sp in sports:
+        games = get_fairs(sp, key, state, now, events_by.get(sp["name"]))
         if not games:
             continue
         try:
