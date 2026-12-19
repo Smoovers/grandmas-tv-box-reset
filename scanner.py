@@ -70,7 +70,7 @@ croatia croatian serbia serbian ukraine ukrainian romania romanian hungary hunga
 bulgaria bulgarian slovakia slovenia finland finnish ireland irish wales welsh iceland icelandic kazakhstan
 azerbaijan latvia latvian lithuania estonia bosnia albania armenia moldova malta luxembourg montenegro
 macedonia kosovo belarus""".split())
-NOT_TOP_LEAGUE = set("women womens cup pokal copa coppa coupe friendlies qualifiers qualification segunda champ two".split())
+NOT_TOP_LEAGUE = set("women womens cup pokal copa coppa coupe trophy friendlies qualifiers qualification segunda champ two b superettan ettan nations".split())
 # -----------------------------------------------------------------------------
 
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
