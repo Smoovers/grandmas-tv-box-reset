@@ -6,6 +6,8 @@ Only ever sends GET requests (positions + fills). It never places or cancels ord
 import base64
 import json
 import os
+import re
+import textwrap
 import time
 import urllib.parse
 import urllib.request
@@ -18,12 +20,22 @@ def configured():
     return bool(os.environ.get("KALSHI_KEY_ID") and os.environ.get("KALSHI_PRIVATE_KEY"))
 
 
+def normalize_pem(raw):
+    """Rebuild a PEM even if pasting collapsed its line breaks, added quotes, or used literal \\n."""
+    raw = raw.strip().strip("\"'")
+    m = re.search(r"-----BEGIN ([A-Z ]+)-----(.*?)-----END \1-----", raw, re.S)
+    if not m:
+        raise ValueError("KALSHI_PRIVATE_KEY has no BEGIN/END lines")
+    body = re.sub(r"\\n|\s+", "", m.group(2))
+    return (f"-----BEGIN {m.group(1)}-----\n" + "\n".join(textwrap.wrap(body, 64))
+            + f"\n-----END {m.group(1)}-----\n").encode()
+
+
 def _headers(method, path):
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding
 
-    pem = os.environ["KALSHI_PRIVATE_KEY"].replace("\\n", "\n").encode()
-    key = serialization.load_pem_private_key(pem, password=None)
+    key = serialization.load_pem_private_key(normalize_pem(os.environ["KALSHI_PRIVATE_KEY"]), password=None)
     ts = str(int(time.time() * 1000))
     sig = key.sign(
         (ts + method + path).encode(),
