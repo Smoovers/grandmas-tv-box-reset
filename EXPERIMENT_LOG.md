@@ -71,3 +71,8 @@ Best realistic result so far is roughly break-even to modest. Nothing is near th
 - Fix: scan all series once, then only series with games in the next 3 days, paced requests.
 - Full run launched 12:05 AM PT (175 min). Second run scheduled ~2:55 AM PT to cover the live European morning games.
 - Known weak spot: ratings are from May (no data since), so the model can be wrong on teams that changed since. MAX_DISAGREE 30 pts guards against the worst of it.
+
+## Sun Dec 20, 2:30 AM PT - knowledge injection (20 pages of screenshots)
+- Full list with status in KNOWLEDGE.md.
+- First forward-test pick (issue #2, NO Besiktas, 6h before kickoff, model 16 pts off market) shows the weakness: no lineups, stale May ratings. Added: pregame picks only within 75 min of kickoff; anchored fair (log-odds shrink toward market) logged on every sample and pick; 3-outcome YES arb check; markout/CLV report (wp/report_soccer.py); print of all Kalshi soccer series.
+- These take effect on the 2:55 AM run. The first run (started 12:05 AM) uses the old rules.

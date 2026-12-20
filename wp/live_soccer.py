@@ -22,6 +22,8 @@ MIN_EDGE = float(os.environ.get("MIN_EDGE", "0.12")); PERSIST = int(os.environ.g
 MIN_ASK, MAX_ASK = 0.10, 0.90; MAX_SPREAD = 0.06; EXIT_HYST = 0.02; POLL = 60
 MAX_DISAGREE = float(os.environ.get("MAX_DISAGREE", "0.30"))   # model vs market this far apart = probably model/data bug
 PRE_HOURS = float(os.environ.get("PRE_HOURS", "6"))            # watch pregame this long before kickoff
+SHRINK_W = float(os.environ.get("SHRINK_W", "0.5"))          # anchor to market: L = L_mkt + w*(L_model - L_mkt)
+PRE_ENTRY_MIN = float(os.environ.get("PRE_ENTRY_MIN", "75"))  # pregame picks only after lineups are out (~1h before kickoff)
 STATE_F = os.path.join(ROOT, "soccer_state.json"); LOG_F = os.path.join(ROOT, "soccer_log.jsonl")
 STOP = {"fc", "cf", "afc", "ac", "as", "ssc", "sc", "fk", "sv", "vfl", "vfb", "tsg", "fsv", "1", "cd", "ud", "rcd", "real", "club", "de",
         "calcio", "ss", "us", "sd", "rc", "og", "aj", "if", "bk", "sk", "kv", "krc", "kaa", "ksc", "rsc"}
@@ -58,6 +60,14 @@ def probs(l1, l2, minute, g1, g2):
     return float(M2[d > 0].sum()), float(M2[d == 0].sum()), float(M2[d < 0].sum())
 
 
+def _lo(p): p = min(max(p, 1e-4), 1 - 1e-4); return math.log(p / (1 - p))
+
+
+def anchored(fair, mid):
+    """Bayesian-style log-odds update from the live market prior (market mid) toward the model."""
+    return 1 / (1 + math.exp(-(_lo(mid) + SHRINK_W * (_lo(fair) - _lo(mid)))))
+
+
 def minute_of(st):
     nm = (st["type"].get("name") or ""); per = st.get("period", 1)
     if "HALF" in nm and "FIRST" not in nm and "SECOND" not in nm: return 45
@@ -77,6 +87,7 @@ def kalshi_all():
         try:
             ks = S.get_json(S.KALSHI + "/series?" + S.urllib.parse.urlencode({"category": "Sports", "tags": "Soccer"}))
             ser += [x["ticker"] for x in ks.get("series", []) if x["ticker"].endswith("GAME") and x["ticker"] not in ser]
+            print("  ALL KALSHI SOCCER SERIES:", [(x["ticker"], x.get("title", "")[:30]) for x in ks.get("series", [])])
         except Exception as e: print("series list failed:", e)
     ev = {}; act = []; today = datetime.now(timezone.utc).date()
     for s_ in ser:
@@ -149,6 +160,13 @@ def run(minutes):
                 if not mk: continue
                 phase = "pregame" if stt == "pre" else "live"; nlive += stt == "in"; npre += stt == "pre"
                 rows = sides(mk, hn, an, ph, pd_, pa)
+                yes_asks = [a_ for l_, _, a_, _, _, k_, _ in rows if k_ == "yes"]
+                if len(yes_asks) == 3 and all(a_ is not None for a_ in yes_asks):      # multi-outcome check: buy all three YES
+                    cost3 = sum(a_ + S.fee(a_) for a_ in yes_asks)
+                    if cost3 < 1.0 and f"arb{gid}" not in state["seen"]:
+                        state["seen"][f"arb{gid}"] = 1
+                        print(f"  >>> ARB: all three YES cost {cost3:.3f} < 1.00 ({hn} v {an})")
+                        S.create_issue(f"SOCCER ARB (paper): {hn} v {an} all 3 YES = {cost3:.3f}", f"Buying Home+Draw+Away YES costs {cost3:.3f} incl. fees and pays $1.00. Check depth before believing it. PAPER ONLY.")
                 seen = state["seen"].setdefault(gid, {"streak": {}, "lastlog": 0})
                 if poll == 1 and nlive + npre <= 2: print("  sample market keys:", sorted(k for k in list(mk.values())[0].keys() if "size" in k or "liq" in k or "bid" in k or "ask" in k))
                 print(f"  {phase.upper()} {an} {as_}-{hs} {hn} {minute}': model H/D/A {ph:.0%}/{pd_:.0%}/{pa:.0%}")
@@ -156,7 +174,8 @@ def run(minutes):
                     seen["lastlog"] = time.time(); state["samples"] += 1
                     with open(LOG_F, "a") as f:
                         f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=gid, ph=phase, min=minute, sc=f"{hs}-{as_}",
-                            sides=[[l, round(p_, 4), a, b] for l, p_, a, b, _, _, _ in rows],
+                            sides=[[l, round(p_, 4), a, b, (round(anchored(p_, (a + b) / 2), 4) if a is not None and b is not None else None)] for l, p_, a, b, _, _, _ in rows],
+                            overround=(round(sum(yes_asks), 4) if len(yes_asks) == 3 and all(a_ is not None for a_ in yes_asks) else None),
                             depth={m_["ticker"][-6:]: {k_: v_ for k_, v_ in m_.items() if "size" in k_ or "liquidity" in k_ or k_ in ("volume_24h_fp", "open_interest_fp")} for m_ in mk.values()})) + "\n")
                 held = [p for p in state["open"].values() if p["game"] == gid]
                 for label, fair, ask, bid, tk, kind, code in rows:
@@ -173,14 +192,15 @@ def run(minutes):
                             state["closed"].append(p); del state["open"][tk]; state["bank"] = round(state["bank"] + pnl, 2)
                             print(f"  >>> CUT LOSS {label} sold {bid:.2f} (paid {p['ask']:.2f}) {pnl:+.2f}")
                         continue
-                    ok = MIN_ASK <= ask <= MAX_ASK and (ask - bid) <= MAX_SPREAD and not held
+                    ok = MIN_ASK <= ask <= MAX_ASK and (ask - bid) <= MAX_SPREAD and not held and (stt == "in" or kick - now <= timedelta(minutes=PRE_ENTRY_MIN))
                     e_ = S.edge(fair, ask) if ok else -1
                     seen["streak"][label] = seen["streak"].get(label, 0) + 1 if e_ >= MIN_EDGE else 0
                     if seen["streak"][label] >= PERSIST and not any(c_["ticker"] == tk and c_["label"] == label for c_ in state["closed"]):
                         stake = STAKE_FRAC * state["bank"]; n = max(int(stake // (ask + S.fee(ask))), 1)
                         settles_on = code
                         pos = dict(ticker=tk, game=gid, label=label, kind=kind, ask=ask, bid_at_entry=bid, fair=round(fair, 4), n=n, fee=S.fee(ask),
-                                   phase=phase, minute=minute, t=now.isoformat(timespec="seconds"), settles_on=settles_on)
+                                   phase=phase, minute=minute, t=now.isoformat(timespec="seconds"), settles_on=settles_on,
+                                   anchored_fair=round(anchored(fair, mid), 4), kick=e["date"])
                         state["open"][tk] = pos; held.append(pos)
                         body = (f"PAPER ONLY (no real order). {phase.upper()} pick. {an} {as_}-{hs} {hn}, minute {minute}.\n\n"
                                 f"{label}: model {fair:.0%}, Kalshi real ask {ask:.2f} / bid {bid:.2f} (fee ~{S.fee(ask):.2f}). Edge {e_*100:.1f} pts held {PERSIST} polls. "
