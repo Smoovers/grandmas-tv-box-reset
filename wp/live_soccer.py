@@ -66,17 +66,29 @@ def minute_of(st):
     return min(m, 50) if per == 1 else max(min(m, 100), 45)
 
 
+_ACTIVE = None
+
+
 def kalshi_all():
-    ser = list(S.SOCCER_OVERRIDES)
-    try:
-        ks = S.get_json(S.KALSHI + "/series?" + S.urllib.parse.urlencode({"category": "Sports", "tags": "Soccer"}))
-        ser += [x["ticker"] for x in ks.get("series", []) if x["ticker"].endswith("GAME") and x["ticker"] not in ser]
-    except Exception as e: print("series list failed:", e)
-    ev = {}
-    for s in ser:
-        try: ev.update(S.group_events(S.kalshi_markets(s)))
-        except Exception as e: print("  kalshi", s, str(e)[:50])
-    return ev
+    """First call scans every soccer series once; later calls only re-read series that have games in the next 3 days (avoids 429s)."""
+    global _ACTIVE
+    ser = list(S.SOCCER_OVERRIDES) if _ACTIVE is None else list(_ACTIVE)
+    if _ACTIVE is None:
+        try:
+            ks = S.get_json(S.KALSHI + "/series?" + S.urllib.parse.urlencode({"category": "Sports", "tags": "Soccer"}))
+            ser += [x["ticker"] for x in ks.get("series", []) if x["ticker"].endswith("GAME") and x["ticker"] not in ser]
+        except Exception as e: print("series list failed:", e)
+    ev = {}; act = []; today = datetime.now(timezone.utc).date()
+    for s_ in ser:
+        for k in range(3):
+            try:
+                time.sleep(0.25); g = S.group_events(S.kalshi_markets(s_)); break
+            except Exception as e:
+                g = None; time.sleep(2 + 2 * k)
+        if g is None: act.append(s_) if _ACTIVE is not None else None; print("  kalshi", s_, "failed"); continue
+        ev.update(g)
+        if any(abs((e["date"] - today).days) <= 3 for e in g.values()): act.append(s_)
+    _ACTIVE = act; return ev
 
 
 def sides(mk, home, away, ph, pd_, pa):
@@ -115,7 +127,7 @@ def run(minutes):
     state = load(); end = time.time() + minutes * 60; poll = 0; kev = {}; last_k = 0
     while True:
         poll += 1; now = datetime.now(timezone.utc); t0 = time.time()
-        if t0 - last_k > 45 or not kev: kev = kalshi_all(); last_k = t0
+        if t0 - last_k > 60 or not kev: kev = kalshi_all(); last_k = t0
         nlive = npre = 0
         for slug, lg in SL.items():
             sb = get(f"{B}/soccer/{slug}/scoreboard")
