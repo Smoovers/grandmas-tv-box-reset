@@ -24,7 +24,7 @@ jobs:
           END: ${{ github.event.inputs.end }}
           SLUGS: ${{ github.event.inputs.slugs }}
           SAMPLE: ${{ github.event.inputs.sample }}
-        run: python3 -u wp/espn_harvest.py 2>&1 | tee data/espn/last_run.txt
+        run: mkdir -p data/espn && python3 -u wp/espn_harvest.py 2>&1 | tee data/espn/last_run.txt
       - name: Save
         if: always()
         run: |

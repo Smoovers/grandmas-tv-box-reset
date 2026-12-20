@@ -5,8 +5,8 @@ from datetime import datetime, timedelta
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import scanner as S
 B = "https://site.api.espn.com/apis/site/v2/sports/soccer"
-SLUGS = os.environ.get("SLUGS", "eng.1,esp.1,ger.1,ita.1,fra.1,ned.1,por.1,tur.1,sco.1,bel.1,gre.1").split(",")
-START = os.environ.get("START", "2025-08-01"); END = os.environ.get("END", datetime.utcnow().strftime("%Y-%m-%d")); SAMPLE = os.environ.get("SAMPLE") == "1"
+SLUGS = (os.environ.get("SLUGS") or "eng.1,esp.1,ger.1,ita.1,fra.1,ned.1,por.1,tur.1,sco.1,bel.1,gre.1").split(",")
+START = os.environ.get("START") or "2025-08-01"; END = os.environ.get("END") or datetime.now().strftime("%Y-%m-%d"); SAMPLE = os.environ.get("SAMPLE") == "1"
 os.makedirs("data/espn", exist_ok=True)
 def get(u):
     for i in range(4):
@@ -31,8 +31,8 @@ d0 = datetime.strptime(START, "%Y-%m-%d"); d1 = datetime.strptime(END, "%Y-%m-%d
 for slug in SLUGS:
     rows = []; d = d0
     while d <= d1:
-        e = min(d + timedelta(days=13), d1)
-        sb = get(f"{B}/{slug}/scoreboard?dates={d:%Y%m%d}-{e:%Y%m%d}&limit=300")
+        e = d
+        sb = get(f"{B}/{slug}/scoreboard?dates={d:%Y%m%d}")
         for ev in (sb or {}).get("events", []):
             if ev["status"]["type"].get("state") != "post": continue
             su = get(f"{B}/{slug}/summary?event={ev['id']}")
@@ -40,7 +40,7 @@ for slug in SLUGS:
             r = compact(su); r.update(slug=slug, id=ev["id"], date=ev["date"]); rows.append(r)
             if SAMPLE and len(rows) == 1: print("SAMPLE KEYS", list(su.keys())); print("SAMPLE", json.dumps(r)[:2500])
         d = e + timedelta(days=1)
-        if SAMPLE: break
+        if SAMPLE and len(rows) >= 2: break
     print(slug, len(rows), "matches"); 
     with gzip.open(f"data/espn/{slug}_{START}_{END}.jsonl.gz", "wt") as f:
         for r in rows: f.write(json.dumps(r) + "\n")
