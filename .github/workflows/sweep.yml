@@ -1,0 +1,47 @@
+name: strict_big_sweep
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        w: [{n: dec, suf: "", ws: "2026-11-28", s: "2026-12-01", d: 20}, {n: nov, suf: "_nov", ws: "2026-11-01", s: "2026-11-01", d: 30}, {n: oct, suf: "_oct", ws: "2026-10-01", s: "2026-10-01", d: 31}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q scikit-learn==1.9.1 pandas numpy joblib scipy
+      - uses: actions/cache/restore@v4
+        with: {path: backtest/cache, key: "sweep-${{ matrix.w.n }}-none", restore-keys: "sweep-${{ matrix.w.n }}-"}
+      - name: Timelines for this window
+        if: matrix.w.n != 'dec'
+        run: WIN_START=${{ matrix.w.s }} WIN_DAYS=${{ matrix.w.d }} SUF=${{ matrix.w.suf }} python3 backtest/make_timelines.py
+      - name: Sweep (soccer, YES + NO bets, sell only to cut losses)
+        run: |
+          W="SUF=${{ matrix.w.suf }} WIN_START=${{ matrix.w.ws }} ONLY=soccer EXIT_MODE=losses_only NO_BETS=1 LIQ_FRAC=0.25"
+          N=${{ matrix.w.n }}
+          run() { tag=$1; shift; env TAG=sw_${N}_$tag $W "$@" python3 backtest/run_backtest.py || true; }
+          run A_base      CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10
+          run B_edge12    MIN_EDGE=0.12 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10
+          run C_persist4  PERSIST=4 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10
+          run D_strict    MIN_EDGE=0.12 PERSIST=4 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10
+          run E_strict_big MIN_EDGE=0.12 PERSIST=4 CAP_FRAC=0.10 KELLY_FRAC=0.5 OPEN_FRAC=0.60 STOP_FRAC=0.15
+          run F_strict_huge MIN_EDGE=0.12 PERSIST=4 CAP_FRAC=0.15 KELLY_FRAC=0.5 OPEN_FRAC=0.80 STOP_FRAC=0.20
+          run G_strict_big_noliq MIN_EDGE=0.12 PERSIST=4 CAP_FRAC=0.10 KELLY_FRAC=0.5 OPEN_FRAC=0.60 STOP_FRAC=0.15 LIQ_FRAC=0
+          run H_vstrict_big MIN_EDGE=0.15 PERSIST=6 CAP_FRAC=0.10 KELLY_FRAC=0.5 OPEN_FRAC=0.60 STOP_FRAC=0.15
+          run I_strict_big_midrange MIN_EDGE=0.12 PERSIST=4 MIN_ASK=0.15 MAX_ASK=0.85 CAP_FRAC=0.10 KELLY_FRAC=0.5 OPEN_FRAC=0.60 STOP_FRAC=0.15
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: backtest/cache, key: "sweep-${{ matrix.w.n }}-${{ github.run_id }}"}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add backtest/results_sw_*.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "sweep results ${{ matrix.w.n }}" -q
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin main && break; sleep $((RANDOM%8+3)); done

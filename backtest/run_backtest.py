@@ -7,7 +7,7 @@ import scanner as S
 BASE="https://api.elections.kalshi.com/trade-api/v2"
 BANK0=100.0
 TAG=os.environ.get('TAG','base'); SUF=os.environ.get('SUF',''); WIN_START=os.environ.get('WIN_START','2026-11-28'); ONLY=set(filter(None,os.environ.get('ONLY','').split(','))); PRE_H=float(os.environ.get('PRE_H','0')); NO_BETS=os.environ.get('NO_BETS','0')=='1'; EXIT_MODE=os.environ.get('EXIT_MODE','model'); CAP_FRAC=float(os.environ.get('CAP_FRAC','0.02')); KELLY_FRAC=float(os.environ.get('KELLY_FRAC','0.25')); OPEN_FRAC=float(os.environ.get('OPEN_FRAC','0.20')); STOP_FRAC=float(os.environ.get('STOP_FRAC','0.05')); SURE_EDGE=float(os.environ.get('SURE_EDGE','0')); SURE_FRAC=float(os.environ.get('SURE_FRAC','0.6')); UNSURE_FRAC=float(os.environ.get('UNSURE_FRAC','0.1')); ALLIN_BELOW=float(os.environ.get('ALLIN_BELOW','0')); SHRINK_US=float(os.environ.get('SHRINK_US','1.0')); EXIT_HYST=float(os.environ.get('EXIT_HYST','0.01')); MAX_GAP_US=float(os.environ.get('MAX_GAP_US','0.20')); SKIP=set(filter(None,os.environ.get('SKIP','').split(',')))
-MIN_EDGE=0.08; MIN_ASK,MAX_ASK=0.10,0.90; PERSIST=2; MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
+MIN_EDGE=float(os.environ.get('MIN_EDGE','0.08')); MIN_ASK=float(os.environ.get('MIN_ASK','0.10')); MAX_ASK=float(os.environ.get('MAX_ASK','0.90')); PERSIST=int(os.environ.get('PERSIST','2')); LIQ_FRAC=float(os.environ.get('LIQ_FRAC','0')); MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
 NAMES={"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LA":"Los Angeles Rams","LAC":"Los Angeles Chargers","LV":"Las Vegas Raiders","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SEA":"Seattle Seahawks","SF":"San Francisco 49ers","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
 def kget(u):
     import urllib.error
@@ -52,11 +52,22 @@ def _trades_raw(ticker):
     for t in out:
         p=t.get("yes_price_dollars")
         p=float(p) if p is not None else (t["yes_price"]/100 if t.get("yes_price") is not None else None)
-        if p is not None: ser.append((ts(t["created_time"]),p))
-    ser.sort(); return [(a.isoformat(),b) for a,b in ser]
+        try: cnt=float(t.get('count_fp') if t.get('count_fp') is not None else t.get('count') or 0)
+        except Exception: cnt=0.0
+        if p is not None: ser.append((ts(t["created_time"]),p,cnt))
+    ser.sort(); return [(a.isoformat(),b,c) for a,b,c in ser]
+import bisect
+SZ={}
 def trades(ticker):
-    raw=_cached("tr_"+ticker.replace("/","_"),lambda:_trades_raw(ticker))
-    return [(datetime.fromisoformat(a),b) for a,b in raw]
+    raw=_cached("tr2_"+ticker.replace("/","_"),lambda:_trades_raw(ticker))
+    ds=[datetime.fromisoformat(a) for a,b,c in raw]; cum=[0.0]
+    for a,b,c in raw: cum.append(cum[-1]+c)
+    SZ[ticker]=(ds,cum)
+    return [(d,b) for d,(a,b,c) in zip(ds,raw)]
+def recent_vol(ticker,t,window=120):
+    z=SZ.get(ticker)
+    if not z: return 0.0
+    ds,cum=z; hi=bisect.bisect_right(ds,t); lo=bisect.bisect_right(ds,t-timedelta(seconds=window)); return cum[hi]-cum[lo]
 def last(ser,t):
     lo,hi=0,len(ser)
     while lo<hi:
@@ -170,6 +181,7 @@ def main():
             exposure=sum(p["n"]*p["ask"] for p in open_pos)
             cost=ask+S.fee(ask); kelly=max((ps-cost)/(1-cost),0.0) if cost<0.995 else 0.0                       # full-Kelly fraction of bankroll
             roll=BANK0+sum(q["pnl"] for q in trades_log); stake=(min(CAP_FRAC*roll, KELLY_FRAC*kelly*roll) if SURE_EDGE<=0 else ((SURE_FRAC if e>=SURE_EDGE else UNSURE_FRAC)*roll)); stake=(cash if (ALLIN_BELOW>0 and roll<ALLIN_BELOW and e>=MIN_EDGE) else stake); n=int(stake//ask)
+            if LIQ_FRAC>0: n=min(n,int(LIQ_FRAC*recent_vol(tk,t)))
             if streak[k]>=PERSIST and k not in entered and n>=1 and exposure+n*ask<=OPEN_FRAC*roll and cash>=n*ask+n*S.fee(ask) and day_pnl.get(day,0)>-STOP_FRAC*roll:
                 entered.add(k); cash-=n*ask+n*S.fee(ask) -0  # pay price now; fee tracked in pnl
                 cash+=n*S.fee(ask)  # fee is deducted at settlement in pnl; keep cash simple
@@ -188,7 +200,7 @@ def main():
              games_replayed=len(sched),same_entries_held_to_end_pnl=hold_total,exits={k:dict(n=v[0],pnl_exit=round(v[1],2),pnl_if_held=round(v[2],2)) for k,v in by_reason.items()},by_sport={k:dict(games=sum(1 for x in sched if x[0]['sport']==k),trades=sum(1 for p in trades_log if p['sport']==k),pnl=round(sum(p['pnl'] for p in trades_log if p['sport']==k),2),logloss_model=round(v[0]/v[2],4),logloss_market=round(v[1]/v[2],4)) for k,v in sp_ll.items()},samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
     eq=BANK0; pk=BANK0; dd=0.0
     for p_ in sorted(trades_log,key=lambda z:z["t"]): eq+=p_["pnl"]; pk=max(pk,eq); dd=max(dd,(pk-eq)/pk)
-    out.update(tag=TAG,cap_frac=CAP_FRAC,kelly_frac=KELLY_FRAC,open_frac=OPEN_FRAC,stop_frac=STOP_FRAC,max_drawdown=round(dd,3),sure_edge=SURE_EDGE,allin_below=ALLIN_BELOW,shrink_us=SHRINK_US,max_gap_us=MAX_GAP_US,pre_hours=PRE_H,exit_mode=EXIT_MODE,no_bets=NO_BETS,skip=sorted(SKIP),exit_hyst=EXIT_HYST)
+    out.update(tag=TAG,cap_frac=CAP_FRAC,kelly_frac=KELLY_FRAC,open_frac=OPEN_FRAC,stop_frac=STOP_FRAC,max_drawdown=round(dd,3),sure_edge=SURE_EDGE,allin_below=ALLIN_BELOW,shrink_us=SHRINK_US,max_gap_us=MAX_GAP_US,pre_hours=PRE_H,exit_mode=EXIT_MODE,no_bets=NO_BETS,min_edge=MIN_EDGE,persist=PERSIST,liq_frac=LIQ_FRAC,min_ask=MIN_ASK,max_ask=MAX_ASK,skip=sorted(SKIP),exit_hyst=EXIT_HYST)
     json.dump(out,open(os.path.join(HERE,"results_"+TAG+".json"),"w"),indent=1)
     print(json.dumps({k:v for k,v in out.items() if k!="trade_list"},indent=1))
     for p in trades_log: print(f"  {p['t'][:16]} {p['label']:24s} ask {p['ask']:.2f} model {p['wp']:.0%} x{p['n']} -> {p['result']} {p['pnl']:+.2f}  [{p['gid']}]")
