@@ -1,0 +1,27 @@
+name: btc_ta
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: btc_ta
+jobs:
+  ta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy scipy pandas scikit-learn
+      - uses: actions/cache@v4
+        with:
+          path: btc/cache
+          key: btc-cache-${{ github.run_id }}
+          restore-keys: btc-cache-
+      - run: python3 -u btc/ta_test.py 2>&1 | tee btc/ta_last_run.txt
+      - name: Save
+        run: |
+          git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
+          git add btc/ta_results.json btc/ta_last_run.txt; git commit -m "btc ta results" || true
+          git pull --rebase -q origin main; git push -q origin main
