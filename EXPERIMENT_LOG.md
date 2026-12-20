@@ -84,3 +84,10 @@ Best realistic result so far is roughly break-even to modest. Nothing is near th
 - btc/live.py (paper only, GitHub alerts): entry only on 15+ pt edge held 3 polls, max 4 per hour until the backtest picks parameters. Quarter Kelly (0.6 edge haircut, 5% cap).
 - Soccer sizing changed to quarter Kelly too.
 - Honest note on "$100 to $10,000 in a week": that is 100x in 672 windows, about 0.7% average log growth every window, while the fee at 50c is ~3.5% of the stake per trade. The successes people post are the survivors; the blown-up ones are not posted. The backtest will show the real distribution (p_ge_10000).
+
+## Sun Dec 20, ~2:50 AM PT - BTC 15m backtest RESULT (3,128 real windows, Nov 17 - Dec 20, real 1-min bid/ask)
+- Model quality gate FAILS: my fair value vs Kalshi mid, Brier skill score -0.9% (min 3), -1.5% (min 6), -2.7% (min 9), -5.7% (min 12). Kalshi is slightly sharper everywhere, most near the close.
+- 20,000 random configs, picked on train (first 60%), chosen on validation, reported on test (last 20%, 626 windows): chosen config test ROI -14.4% on 27 trades; 20,000 bootstrap resamples: 5th-95th percentile -62% to +44%, P(ROI>0) = 32%.
+- Null check: of 4,952 configs with enough trades, 41.6% were positive on test (about a coin flip), median -2.1% (the fee). The best-looking train/validation configs did not hold up (train +17.7%, validation +60% on 17 trades, test -14%). Classic overfitting.
+- Quarter Kelly, $100 start, one-week bootstrap (20,000 paths): median $94.6, 5th pct $63, 95th pct $150, P(>= $1,000) = 0%, P(>= $10,000) = 0%.
+- Conclusion: with Coinbase price + volatility only, there is no edge in Kalshi's 15-minute BTC market. It does NOT prove no edge exists. Untested: lag between Coinbase moves and Kalshi's quotes at 15-second resolution (btc_log.jsonl is collecting it), BRTI-vs-Coinbase basis, order-flow, time-of-day patterns.
