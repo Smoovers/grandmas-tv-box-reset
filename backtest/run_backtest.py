@@ -109,9 +109,9 @@ def main():
         # ---- active management: sell when fair value is reached, take profit, or cut a loss
         for q in [q for q in open_pos if q["gid"]==gid]:
             pr=ph if q["side"]=="home" else pa; fair=wp if q["side"]=="home" else pwa; bid=max(pr-0.01,0.01); why=None
-            if bid>=fair-0.02 and bid>=q["ask"]+0.03: why="target"
-            elif bid>=q["ask"]+0.12: why="take-profit"
-            elif bid<=q["ask"]-0.12: why="stop"
+            # model-driven: hold only while the model's fair value beats what selling now nets (after the sell fee)
+            net_sell=bid-S.fee(bid); hold_ev=fair-0.01   # 1c hysteresis so it doesn't flip-flop on noise
+            if net_sell>=hold_ev: why="fair-reached" if bid>q["ask"] else "edge-gone"
             if why:
                 pnl_x=q["n"]*(bid-q["ask"])-q["fee"]*q["n"]-S.fee(bid)*q["n"]; cash+=q["n"]*bid
                 q.update(result="EXIT-"+why,pnl=round(pnl_x,2),exit=round(bid,2)); trades_log.append(q); open_pos.remove(q); day_pnl[day]=day_pnl.get(day,0)+pnl_x
