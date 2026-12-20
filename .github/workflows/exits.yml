@@ -1,0 +1,35 @@
+name: exit_rules
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q scikit-learn==1.9.1 pandas numpy joblib scipy
+      - uses: actions/cache/restore@v4
+        with: {path: backtest/cache, key: bt-cache-v1-none, restore-keys: "bt-cache-v1-"}
+      - name: Rebuild November timelines (not committed earlier for reuse)
+        run: WIN_START=2026-11-01 WIN_DAYS=30 SUF=_nov python3 backtest/make_timelines.py
+      - name: Exit rules on December and November (soccer + NHL, same sizing)
+        run: |
+          S="CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 ONLY=soccer,nhl"
+          for m in model hold losses_only profits_only; do
+            env TAG=ex_dec_$m EXIT_MODE=$m $S python3 backtest/run_backtest.py
+            env TAG=ex_nov_$m EXIT_MODE=$m SUF=_nov WIN_START=2026-11-01 $S python3 backtest/run_backtest.py
+          done
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: backtest/cache, key: "bt-cache-v1-ex-${{ github.run_id }}"}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add backtest/results_ex_*.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "exit rule results" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
