@@ -1,0 +1,332 @@
+game_id,date,home_name,away_name,res
+soc_401879246,2026-11-01,Liverpool,Arsenal,A
+soc_401878762,2026-11-02,Newcastle United,Everton,A
+soc_401879242,2026-11-06,Everton,Coventry City,H
+soc_401878758,2026-11-07,Leeds United,Tottenham Hotspur,H
+soc_401878760,2026-11-07,Arsenal,Hull City,H
+soc_401879241,2026-11-07,Fulham,Newcastle United,D
+soc_401878757,2026-11-07,Nottingham Forest,Manchester City,H
+soc_401879244,2026-11-08,Brighton & Hove Albion,Brentford,H
+soc_401879243,2026-11-08,Crystal Palace,Liverpool,A
+soc_401878759,2026-11-08,Ipswich Town,AFC Bournemouth,A
+soc_401879239,2026-11-08,Sunderland,Chelsea,H
+soc_401879240,2026-11-08,Manchester United,Aston Villa,D
+soc_401879233,2026-11-21,Manchester City,Fulham,D
+soc_401879238,2026-11-21,AFC Bournemouth,Nottingham Forest,H
+soc_401878756,2026-11-21,Aston Villa,Sunderland,D
+soc_401879236,2026-11-21,Chelsea,Leeds United,A
+soc_401879235,2026-11-21,Coventry City,Crystal Palace,H
+soc_401878754,2026-11-21,Tottenham Hotspur,Ipswich Town,H
+soc_401879232,2026-11-21,Newcastle United,Arsenal,D
+soc_401879234,2026-11-22,Hull City,Brighton & Hove Albion,H
+soc_401878755,2026-11-22,Liverpool,Manchester United,H
+soc_401879237,2026-11-23,Brentford,Everton,H
+soc_401879225,2026-11-27,Nottingham Forest,Chelsea,H
+soc_401879227,2026-11-28,Leeds United,Coventry City,H
+soc_401879226,2026-11-28,Manchester United,Brentford,A
+soc_401878752,2026-11-28,Ipswich Town,Aston Villa,D
+soc_401879229,2026-11-29,Everton,Liverpool,D
+soc_401879231,2026-11-29,Brighton & Hove Albion,Newcastle United,A
+soc_401879230,2026-11-29,Crystal Palace,Hull City,A
+soc_401879228,2026-11-29,Fulham,AFC Bournemouth,A
+soc_401879224,2026-11-29,Sunderland,Tottenham Hotspur,A
+soc_401878753,2026-11-29,Arsenal,Manchester City,D
+soc_401882821,2026-11-01,Getafe,Sevilla,H
+soc_401882819,2026-11-01,Racing Santander,Real Madrid,A
+soc_401882823,2026-11-01,Elche,Valencia,A
+soc_401882826,2026-11-01,Athletic Club,Real Sociedad,H
+soc_401882824,2026-11-02,Deportivo,Osasuna,H
+soc_401882809,2026-11-06,Sevilla,Alavés,D
+soc_401882812,2026-11-07,Málaga,Racing Santander,A
+soc_401882813,2026-11-07,Espanyol,Deportivo,D
+soc_401882811,2026-11-07,Osasuna,Athletic Club,D
+soc_401882808,2026-11-07,Valencia,Real Madrid,A
+soc_401882814,2026-11-08,Elche,Real Betis,A
+soc_401882810,2026-11-08,Real Sociedad,Rayo Vallecano,H
+soc_401882815,2026-11-08,Celta Vigo,Levante,D
+soc_401882807,2026-11-08,Villarreal,Getafe,H
+soc_401882816,2026-11-08,Atlético Madrid,Barcelona,A
+soc_401882805,2026-11-20,Athletic Club,Espanyol,A
+soc_401882806,2026-11-21,Alavés,Deportivo,H
+soc_401882799,2026-11-21,Rayo Vallecano,Valencia,A
+soc_401882797,2026-11-21,Sevilla,Real Betis,D
+soc_401882798,2026-11-21,Real Madrid,Celta Vigo,H
+soc_401882804,2026-11-22,Barcelona,Villarreal,H
+soc_401882800,2026-11-22,Racing Santander,Real Sociedad,H
+soc_401882801,2026-11-22,Osasuna,Málaga,H
+soc_401882803,2026-11-22,Getafe,Atlético Madrid,A
+soc_401882802,2026-11-23,Levante,Elche,D
+soc_401882791,2026-11-27,Levante,Racing Santander,A
+soc_401882796,2026-11-28,Real Betis,Rayo Vallecano,A
+soc_401882790,2026-11-28,Málaga,Athletic Club,A
+soc_401882793,2026-11-28,Elche,Atlético Madrid,A
+soc_401882789,2026-11-28,Real Madrid,Alavés,A
+soc_401882787,2026-11-29,Valencia,Osasuna,D
+soc_401882794,2026-11-29,Deportivo,Barcelona,A
+soc_401882795,2026-11-29,Celta Vigo,Villarreal,A
+soc_401882788,2026-11-29,Real Sociedad,Sevilla,A
+soc_401882792,2026-11-30,Espanyol,Getafe,D
+soc_401884750,2026-11-01,1. FC Union Berlin,FC Cologne,D
+soc_401884752,2026-11-01,Eintracht Frankfurt,Hamburg SV,H
+soc_401884739,2026-11-06,Hamburg SV,Borussia Mönchengladbach,H
+soc_401884745,2026-11-07,Borussia Dortmund,SV Elversberg,H
+soc_401884740,2026-11-07,Mainz,Bayern Munich,A
+soc_401884744,2026-11-07,RB Leipzig,FC Augsburg,H
+soc_401884737,2026-11-07,SC Paderborn 07,Eintracht Frankfurt,D
+soc_401884743,2026-11-07,VfB Stuttgart,Werder Bremen,A
+soc_401884738,2026-11-08,FC Cologne,Bayer Leverkusen,H
+soc_401884741,2026-11-08,SC Freiburg,1. FC Union Berlin,H
+soc_401884742,2026-11-08,TSG Hoffenheim,Schalke 04,H
+soc_401884736,2026-11-20,Bayern Munich,FC Cologne,D
+soc_401884732,2026-11-21,1. FC Union Berlin,RB Leipzig,A
+soc_401884735,2026-11-21,Bayer Leverkusen,SC Paderborn 07,H
+soc_401884731,2026-11-21,Borussia Mönchengladbach,Borussia Dortmund,H
+soc_401884734,2026-11-21,Eintracht Frankfurt,TSG Hoffenheim,H
+soc_401884728,2026-11-21,SV Elversberg,SC Freiburg,H
+soc_401884729,2026-11-21,Schalke 04,VfB Stuttgart,D
+soc_401884733,2026-11-22,FC Augsburg,Mainz,H
+soc_401884730,2026-11-22,Werder Bremen,Hamburg SV,H
+soc_401884720,2026-11-27,Werder Bremen,Borussia Mönchengladbach,D
+soc_401884721,2026-11-28,FC Cologne,SV Elversberg,H
+soc_401884722,2026-11-28,Hamburg SV,Bayern Munich,D
+soc_401884723,2026-11-28,Mainz,1. FC Union Berlin,H
+soc_401884719,2026-11-28,SC Paderborn 07,Schalke 04,H
+soc_401884726,2026-11-28,VfB Stuttgart,Eintracht Frankfurt,D
+soc_401884724,2026-11-29,SC Freiburg,RB Leipzig,D
+soc_401884725,2026-11-29,TSG Hoffenheim,FC Augsburg,H
+soc_401884727,2026-11-29,Borussia Dortmund,Bayer Leverkusen,H
+soc_401875002,2026-11-01,Como,Venezia,H
+soc_401874782,2026-11-01,Frosinone,Torino,H
+soc_401874983,2026-11-01,Lazio,Cagliari,H
+soc_401874968,2026-11-01,Lecce,Genoa,A
+soc_401874949,2026-11-01,Juventus,Napoli,H
+soc_401874963,2026-11-02,Sassuolo,Fiorentina,A
+soc_401874971,2026-11-02,Atalanta,Parma,A
+soc_401874815,2026-11-06,Venezia,Udinese,H
+soc_401874791,2026-11-07,Cagliari,Frosinone,H
+soc_401874811,2026-11-07,Torino,Lecce,D
+soc_401874974,2026-11-07,Parma,Bologna,A
+soc_401874803,2026-11-07,AS Roma,Sassuolo,H
+soc_401874810,2026-11-08,Napoli,Lazio,D
+soc_401875018,2026-11-08,Genoa,AC Milan,A
+soc_401874800,2026-11-08,Monza,Atalanta,A
+soc_401874808,2026-11-08,Internazionale,Como,H
+soc_401875003,2026-11-08,Fiorentina,Juventus,D
+soc_401875056,2026-11-21,Como,Cagliari,H
+soc_401874981,2026-11-21,Lazio,Lecce,H
+soc_401874967,2026-11-21,Parma,AS Roma,A
+soc_401875067,2026-11-21,Napoli,Torino,H
+soc_401875008,2026-11-22,Juventus,Venezia,H
+soc_401875047,2026-11-22,Bologna,Udinese,D
+soc_401874960,2026-11-22,Sassuolo,Genoa,A
+soc_401874989,2026-11-22,AC Milan,Frosinone,H
+soc_401875001,2026-11-22,Atalanta,Internazionale,D
+soc_401875009,2026-11-23,Monza,Fiorentina,H
+soc_401875004,2026-11-27,Venezia,Bologna,D
+soc_401875081,2026-11-28,Frosinone,Parma,H
+soc_401874826,2026-11-28,Torino,Lazio,A
+soc_401874977,2026-11-28,Internazionale,Genoa,H
+soc_401875031,2026-11-29,Udinese,Fiorentina,H
+soc_401874992,2026-11-29,Sassuolo,Napoli,D
+soc_401874769,2026-11-29,AS Roma,Monza,H
+soc_401874994,2026-11-29,Como,Juventus,H
+soc_401875095,2026-11-30,Lecce,Atalanta,A
+soc_401875019,2026-11-30,Cagliari,AC Milan,A
+soc_401876414,2026-11-01,Strasbourg,AJ Auxerre,H
+soc_401876418,2026-11-01,Lyon,Angers,H
+soc_401876415,2026-11-01,Paris FC,AS Monaco,H
+soc_401876417,2026-11-01,Marseille,Toulouse,H
+soc_401876419,2026-11-02,Lorient,Brest,A
+soc_401876405,2026-11-06,Toulouse,Strasbourg,H
+soc_401876411,2026-11-07,AJ Auxerre,Paris FC,H
+soc_401876407,2026-11-07,Paris Saint-Germain,Troyes,H
+soc_401876406,2026-11-08,Stade Rennais,Lille,A
+soc_401876412,2026-11-08,Angers,Nice,A
+soc_401876410,2026-11-08,Brest,Lyon,H
+soc_401876409,2026-11-08,Le Havre AC,Lorient,A
+soc_401876408,2026-11-08,Le Mans,AS Monaco,D
+soc_401876404,2026-11-08,Lens,Marseille,A
+soc_401876395,2026-11-20,Troyes,Le Havre AC,H
+soc_401876398,2026-11-21,Nice,Paris Saint-Germain,A
+soc_401876399,2026-11-21,AS Monaco,AJ Auxerre,D
+soc_401876403,2026-11-21,Lens,Toulouse,D
+soc_401876402,2026-11-21,Lille,Lyon,A
+soc_401876396,2026-11-21,Strasbourg,Brest,A
+soc_401876397,2026-11-22,Paris FC,Angers,H
+soc_401876401,2026-11-22,Lorient,Stade Rennais,D
+soc_401876400,2026-11-22,Marseille,Le Mans,A
+soc_401876392,2026-11-27,Brest,Paris FC,H
+soc_401876394,2026-11-28,Angers,Lens,A
+soc_401876391,2026-11-28,Le Havre AC,Strasbourg,A
+soc_401876390,2026-11-28,Le Mans,Lille,H
+soc_401876388,2026-11-28,Nice,Troyes,H
+soc_401876387,2026-11-28,Paris Saint-Germain,Lorient,H
+soc_401876393,2026-11-29,AJ Auxerre,Marseille,H
+soc_401876386,2026-11-29,Toulouse,Stade Rennais,H
+soc_401876389,2026-11-29,Lyon,AS Monaco,A
+soc_401875560,2026-11-01,PEC Zwolle,ADO Den Haag,H
+soc_401875559,2026-11-01,Excelsior,FC Twente,A
+soc_401875558,2026-11-01,Telstar,FC Utrecht,H
+soc_401875557,2026-11-01,FC Groningen,Sparta Rotterdam,A
+soc_401875556,2026-11-06,Willem II,PEC Zwolle,D
+soc_401875555,2026-11-07,Fortuna Sittard,Telstar,D
+soc_401875552,2026-11-07,ADO Den Haag,Sparta Rotterdam,H
+soc_401875554,2026-11-07,Excelsior,Go Ahead Eagles,A
+soc_401875551,2026-11-08,Heerenveen,Feyenoord Rotterdam,H
+soc_401875550,2026-11-08,FC Twente,Ajax Amsterdam,D
+soc_401875548,2026-11-08,AZ Alkmaar,FC Groningen,A
+soc_401875553,2026-11-08,SC Cambuur,PSV Eindhoven,A
+soc_401875549,2026-11-08,FC Utrecht,NEC Nijmegen,A
+soc_401875541,2026-11-21,NEC Nijmegen,PSV Eindhoven,H
+soc_401875544,2026-11-21,FC Utrecht,SC Cambuur,A
+soc_401875543,2026-11-21,Feyenoord Rotterdam,Excelsior,A
+soc_401875546,2026-11-21,FC Groningen,Heerenveen,A
+soc_401875539,2026-11-21,Telstar,PEC Zwolle,A
+soc_401875545,2026-11-22,FC Twente,Willem II,H
+soc_401875547,2026-11-22,Ajax Amsterdam,ADO Den Haag,A
+soc_401875540,2026-11-22,Sparta Rotterdam,AZ Alkmaar,A
+soc_401875542,2026-11-22,Go Ahead Eagles,Fortuna Sittard,A
+soc_401875536,2026-11-27,FC Groningen,Willem II,D
+soc_401875537,2026-11-28,Excelsior,Telstar,H
+soc_401875531,2026-11-28,PSV Eindhoven,Go Ahead Eagles,H
+soc_401875530,2026-11-28,SC Cambuur,Sparta Rotterdam,D
+soc_401875538,2026-11-29,ADO Den Haag,FC Utrecht,A
+soc_401875535,2026-11-29,Feyenoord Rotterdam,Ajax Amsterdam,D
+soc_401875534,2026-11-29,Fortuna Sittard,Heerenveen,A
+soc_401875532,2026-11-29,PEC Zwolle,AZ Alkmaar,D
+soc_401875533,2026-11-29,NEC Nijmegen,FC Twente,H
+soc_401885410,2026-11-01,Arouca,C.D. Nacional,H
+soc_401885411,2026-11-01,Académico de Viseu,Rio Ave,H
+soc_401885406,2026-11-01,Maritimo,Santa Clara,A
+soc_401885409,2026-11-01,Braga,FC Famalicao,H
+soc_401885403,2026-11-02,Benfica,Alverca,H
+soc_401885407,2026-11-02,Gil Vicente,Vitória de Guimaraes,D
+soc_401885399,2026-11-06,FC Famalicao,Arouca,H
+soc_401885402,2026-11-07,Alverca,Casa Pia,D
+soc_401885395,2026-11-07,Sporting CP,Moreirense,A
+soc_401885398,2026-11-08,C.D. Nacional,Académico de Viseu,A
+soc_401885396,2026-11-08,Santa Clara,Gil Vicente,A
+soc_401885394,2026-11-08,Vitória de Guimaraes,FC Porto,A
+soc_401885401,2026-11-08,Estrela,Benfica,A
+soc_401885397,2026-11-08,Rio Ave,Braga,A
+soc_401885389,2026-11-27,Maritimo,C.D. Nacional,A
+soc_401885392,2026-11-28,Arouca,Rio Ave,D
+soc_401885388,2026-11-28,Moreirense,Santa Clara,A
+soc_401885393,2026-11-28,Académico de Viseu,Alverca,A
+soc_401885385,2026-11-28,Vitória de Guimaraes,Estrela,D
+soc_401885390,2026-11-29,Gil Vicente,Estoril,H
+soc_401885387,2026-11-29,FC Porto,Sporting CP,H
+soc_401885386,2026-11-30,Benfica,FC Famalicao,H
+soc_401885391,2026-11-30,Casa Pia,Braga,D
+soc_401888374,2026-11-01,Amed SFK,Eyupspor,H
+soc_401888261,2026-11-01,Istanbul Basaksehir,Samsunspor,H
+soc_401888263,2026-11-01,Trabzonspor,Gaziantep FK,H
+soc_401888262,2026-11-01,Kasimpasa,Besiktas,H
+soc_401888260,2026-11-02,Genclerbirligi,Alanyaspor,H
+soc_401888256,2026-11-06,Gaziantep FK,Kasimpasa,H
+soc_401888255,2026-11-07,Eyupspor,Kocaelispor,H
+soc_401888250,2026-11-07,Samsunspor,Konyaspor,H
+soc_401888371,2026-11-07,Galatasaray,Amed SFK,H
+soc_401888252,2026-11-07,Goztepe,Istanbul Basaksehir,H
+soc_401888253,2026-11-08,Caykur Rizespor,Erzurum BB,H
+soc_401888372,2026-11-08,Çorum FK,Fenerbahce,H
+soc_401888254,2026-11-08,Alanyaspor,Trabzonspor,H
+soc_401888251,2026-11-08,Besiktas,Genclerbirligi,H
+soc_401888247,2026-11-21,Genclerbirligi,Gaziantep FK,H
+soc_401888369,2026-11-21,Amed SFK,Caykur Rizespor,H
+soc_401888245,2026-11-21,Galatasaray,Samsunspor,H
+soc_401888244,2026-11-21,Kocaelispor,Fenerbahce,H
+soc_401888243,2026-11-22,Erzurum BB,Goztepe,H
+soc_401888248,2026-11-22,Kasimpasa,Alanyaspor,H
+soc_401888246,2026-11-22,Konyaspor,Besiktas,H
+soc_401888249,2026-11-22,Trabzonspor,Eyupspor,H
+soc_401888370,2026-11-23,Istanbul Basaksehir,Çorum FK,H
+soc_401888241,2026-11-27,Alanyaspor,Konyaspor,H
+soc_401888240,2026-11-27,Caykur Rizespor,Kasimpasa,H
+soc_401888236,2026-11-28,Samsunspor,Genclerbirligi,H
+soc_401888368,2026-11-28,Gaziantep FK,Amed SFK,H
+soc_401888367,2026-11-29,Çorum FK,Kocaelispor,H
+soc_401888242,2026-11-29,Eyupspor,Istanbul Basaksehir,H
+soc_401888238,2026-11-29,Fenerbahce,Erzurum BB,H
+soc_401888239,2026-11-30,Goztepe,Trabzonspor,H
+soc_401888237,2026-11-30,Besiktas,Galatasaray,H
+soc_401878349,2026-11-01,Falkirk,Celtic,H
+soc_401878342,2026-11-07,Dundee United,Motherwell,H
+soc_401878341,2026-11-07,St Johnstone,Dundee,H
+soc_401878344,2026-11-07,Aberdeen,Hibernian,H
+soc_401878340,2026-11-07,St Mirren,Rangers,H
+soc_401878339,2026-11-08,Heart of Midlothian,Falkirk,H
+soc_401878343,2026-11-08,Celtic,Kilmarnock,H
+soc_401878338,2026-11-21,Celtic,St Mirren,H
+soc_401878336,2026-11-21,Falkirk,St Johnstone,H
+soc_401878335,2026-11-21,Hibernian,Dundee United,H
+soc_401878334,2026-11-21,Kilmarnock,Aberdeen,H
+soc_401878337,2026-11-21,Dundee,Heart of Midlothian,H
+soc_401878333,2026-11-21,Motherwell,Rangers,H
+soc_401878348,2026-11-24,Hibernian,Dundee,H
+soc_401878345,2026-11-24,Rangers,Aberdeen,H
+soc_401878332,2026-11-28,Aberdeen,Dundee,H
+soc_401878331,2026-11-28,Dundee United,St Johnstone,H
+soc_401878328,2026-11-28,Rangers,Falkirk,H
+soc_401878327,2026-11-28,St Mirren,Kilmarnock,H
+soc_401878329,2026-11-28,Motherwell,Hibernian,H
+soc_401878330,2026-11-29,Heart of Midlothian,Celtic,H
+soc_401878959,2026-11-01,Cercle Brugge KSV,Antwerp,H
+soc_401878952,2026-11-01,Sint-Truidense,Oud-Heverlee Leuven,H
+soc_401878954,2026-11-01,Lommel SK,KAA Gent,H
+soc_401878955,2026-11-01,Royal Charleroi SC,RAAL La Louvière,H
+soc_401878967,2026-11-04,KV Kortrijk,KV Mechelen,H
+soc_401878951,2026-11-06,Standard Liege,Waasland-Beveren,H
+soc_401878947,2026-11-07,KVC Westerlo,Royal Charleroi SC,H
+soc_401878949,2026-11-07,Oud-Heverlee Leuven,KV Mechelen,H
+soc_401878950,2026-11-07,Antwerp,Lommel SK,H
+soc_401878948,2026-11-07,RAAL La Louvière,Cercle Brugge KSV,H
+soc_401878946,2026-11-08,Club Brugge,Anderlecht,H
+soc_401878945,2026-11-08,KAA Gent,KV Kortrijk,H
+soc_401878943,2026-11-08,Union St.-Gilloise,Racing Genk,H
+soc_401878944,2026-11-08,Sint-Truidense,Zulte-Waregem,H
+soc_401878937,2026-11-20,Cercle Brugge KSV,KVC Westerlo,H
+soc_401878940,2026-11-21,Royal Charleroi SC,Sint-Truidense,H
+soc_401878939,2026-11-21,Racing Genk,RAAL La Louvière,H
+soc_401878935,2026-11-21,KV Mechelen,Club Brugge,H
+soc_401878938,2026-11-21,Zulte-Waregem,Antwerp,H
+soc_401878942,2026-11-22,Waasland-Beveren,KAA Gent,H
+soc_401878936,2026-11-22,KV Kortrijk,Union St.-Gilloise,H
+soc_401878941,2026-11-22,Anderlecht,Oud-Heverlee Leuven,H
+soc_401878934,2026-11-22,Lommel SK,Standard Liege,H
+soc_401878930,2026-11-27,Oud-Heverlee Leuven,KV Kortrijk,H
+soc_401878929,2026-11-28,KVC Westerlo,RAAL La Louvière,H
+soc_401878932,2026-11-28,Cercle Brugge KSV,KV Mechelen,H
+soc_401878931,2026-11-28,Lommel SK,Zulte-Waregem,H
+soc_401878933,2026-11-28,Royal Charleroi SC,Waasland-Beveren,D
+soc_401878926,2026-11-29,Sint-Truidense,Racing Genk,H
+soc_401878928,2026-11-29,Antwerp,Anderlecht,H
+soc_401878927,2026-11-29,Standard Liege,Club Brugge,H
+soc_401878925,2026-11-29,Union St.-Gilloise,KAA Gent,H
+soc_401896737,2026-11-01,Levadiakos,Aris,H
+soc_401896735,2026-11-01,Panetolikos,OFI Crete,H
+soc_401896734,2026-11-01,PAOK,Asteras Tripoli,H
+soc_401896736,2026-11-01,Panathinaikos,AEK Athens,H
+soc_401896739,2026-11-02,Atromitos,Volos NFC,H
+soc_401896813,2026-11-02,Kalamata,Iraklis,H
+soc_401896731,2026-11-07,Volos NFC,Kifisia,H
+soc_401896732,2026-11-07,Aris,Panetolikos,H
+soc_401896733,2026-11-08,AEK Athens,Levadiakos,H
+soc_401896812,2026-11-08,Asteras Tripoli,Kalamata,H
+soc_401896811,2026-11-08,Iraklis,Panathinaikos,H
+soc_401896729,2026-11-08,OFI Crete,Atromitos,D
+soc_401896730,2026-11-08,Olympiacos,PAOK,H
+soc_401896810,2026-11-21,Kalamata,AEK Athens,H
+soc_401896727,2026-11-22,Levadiakos,Atromitos,H
+soc_401896725,2026-11-22,Panetolikos,Volos NFC,H
+soc_401896726,2026-11-22,Panathinaikos,OFI Crete,H
+soc_401896809,2026-11-22,Olympiacos,Iraklis,H
+soc_401896724,2026-11-22,PAOK,Kifisia,H
+soc_401896728,2026-11-23,Asteras Tripoli,Aris,H
+soc_401896807,2026-11-28,Iraklis,Panetolikos,H
+soc_401896723,2026-11-28,Volos NFC,Asteras Tripoli,D
+soc_401896808,2026-11-28,Kifisia,Kalamata,H
+soc_401896719,2026-11-29,Atromitos,Panathinaikos,H
+soc_401896722,2026-11-29,OFI Crete,Levadiakos,H
+soc_401896720,2026-11-29,Aris,Olympiacos,H
+soc_401896721,2026-11-29,AEK Athens,PAOK,H
