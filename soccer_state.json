@@ -1,5 +1,5 @@
 {
- "bank": 40.23,
+ "bank": 36.56,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -124,16 +124,93 @@
    "settles_on": "A",
    "t": "2026-12-20T10:31:34+00:00",
    "ticker": "KXBUNDESLIGAGAME-26DEC20UNITSG-TSG"
-  }
- ],
- "open": {
-  "KXLALIGAGAME-26DEC20ALAELC-ALA": {
+  },
+  {
+   "ask": 0.27,
+   "bid_at_entry": 0.26,
+   "cut_streak": 0,
+   "exit": "settle",
+   "fair": 0.4342,
+   "fee": 0.02,
+   "final": "3-0",
+   "game": "tur.1:401888215",
+   "kind": "no",
+   "label": "NO Besiktas",
+   "minute": 0,
+   "n": 8,
+   "phase": "pregame",
+   "pnl": -2.32,
+   "result": "LOSS",
+   "settles_on": "H",
+   "t": "2026-12-20T10:01:34+00:00",
+   "ticker": "KXSUPERLIGGAME-26DEC20BESRIZ-BES"
+  },
+  {
+   "anchored_fair": 0.7319,
+   "ask": 0.6799999999999999,
+   "bid_at_entry": 0.67,
+   "cut_reason": "state changed: entered at 1-0 reds 0, now 1-1 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "1-0",
+   "exit": "sold @0.67 min 33",
+   "fair": 0.782,
+   "fee": 0.02,
+   "final": "1-1",
+   "game": "bel.1:401878908",
+   "hold_pnl": -1.4,
+   "hold_result": "LOSS",
+   "kick": "2026-12-20T17:30Z",
+   "kind": "yes",
+   "label": "Union St.-Gilloise YES",
+   "lineup": {
+    "away": {
+     "chg": 1,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Hugo Vetlesen",
+      "Freddie Potts"
+     ],
+     "prev_form": "4-2-3-1"
+    },
+    "home": {
+     "chg": 3,
+     "form": "3-4-2-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Raul Florucz",
+      "Nohim Chibani"
+     ],
+     "prev_form": "3-4-2-1"
+    }
+   },
+   "minute": 10,
+   "n": 2,
+   "phase": "live",
+   "pnl": -0.1,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-20T17:42:01+00:00",
+   "thesis": "WIN live Union St.-Gilloise YES: model 78% vs ask 0.68, market mid 0.68; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXBELGIANPLGAME-26DEC20USGBRU-USG",
+   "tier": "WIN"
+  },
+  {
    "anchored_fair": 0.548,
    "ask": 0.47,
    "bid_at_entry": 0.46,
    "cut_streak": 0,
+   "exit": "settle",
    "fair": 0.6284,
    "fee": 0.02,
+   "final": "2-0",
    "game": "esp.1:401882766",
    "kick": "2026-12-20T17:30Z",
    "kind": "no",
@@ -141,31 +218,122 @@
    "minute": 0,
    "n": 3,
    "phase": "pregame",
+   "pnl": -1.47,
+   "result": "LOSS",
    "settles_on": "H",
    "t": "2026-12-20T16:20:09+00:00",
    "ticker": "KXLALIGAGAME-26DEC20ALAELC-ALA"
   },
-  "KXSUPERLIGGAME-26DEC20BESRIZ-BES": {
-   "ask": 0.27,
-   "bid_at_entry": 0.26,
+  {
+   "anchored_fair": 0.9146,
+   "ask": 0.88,
+   "bid_at_entry": 0.87,
    "cut_streak": 0,
-   "fair": 0.4342,
-   "fee": 0.02,
-   "game": "tur.1:401888215",
+   "entry_reds": 0,
+   "entry_score": "2-1",
+   "exit": "settle",
+   "fair": 0.9425,
+   "fee": 0.01,
+   "final": "2-2",
+   "game": "bel.1:401878908",
+   "kick": "2026-12-20T17:30Z",
    "kind": "no",
-   "label": "NO Besiktas",
-   "minute": 0,
-   "n": 8,
-   "phase": "pregame",
+   "label": "NO Club Brugge",
+   "lineup": {
+    "away": {
+     "chg": 1,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Hugo Vetlesen",
+      "Freddie Potts"
+     ],
+     "prev_form": "4-2-3-1"
+    },
+    "home": {
+     "chg": 3,
+     "form": "3-4-2-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Raul Florucz",
+      "Nohim Chibani"
+     ],
+     "prev_form": "3-4-2-1"
+    }
+   },
+   "minute": 36,
+   "n": 2,
+   "phase": "live",
+   "pnl": 0.22,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "WIN",
+   "settles_on": "A",
+   "t": "2026-12-20T18:08:01+00:00",
+   "thesis": "NOT-LOSE live NO Club Brugge: model 94% vs ask 0.88, market mid 0.88; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXBELGIANPLGAME-26DEC20USGBRU-BRU",
+   "tier": "NOT-LOSE"
+  }
+ ],
+ "cut_watch": [],
+ "open": {
+  "KXSERIEAGAME-26DEC20ATANAP-ATA": {
+   "anchored_fair": 0.7535,
+   "ask": 0.64,
+   "bid_at_entry": 0.63,
+   "cut_streak": 0,
+   "entry_reds": 1,
+   "entry_score": "1-1",
+   "fair": 0.843,
+   "fee": 0.02,
+   "game": "ita.1:401874777",
+   "kick": "2026-12-20T19:45Z",
+   "kind": "no",
+   "label": "NO Atalanta",
+   "lineup": {
+    "away": {
+     "chg": 4,
+     "form": "3-4-2-1",
+     "fshift": false,
+     "miss": 3,
+     "missing": [
+      "Frank Anguissa",
+      "Amir Rrahmani",
+      "Sam Beukema"
+     ],
+     "prev_form": "3-4-2-1"
+    },
+    "home": {
+     "chg": 0,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 0,
+     "missing": [],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 41,
+   "n": 2,
+   "phase": "live",
+   "reds_entry": [
+    1,
+    0
+   ],
    "settles_on": "H",
-   "t": "2026-12-20T10:01:34+00:00",
-   "ticker": "KXSUPERLIGGAME-26DEC20BESRIZ-BES"
+   "t": "2026-12-20T20:26:01+00:00",
+   "thesis": "VALUE live NO Atalanta: model 84% vs ask 0.64, market mid 0.64; ratings through 2026-12-16; reds 1/0",
+   "ticker": "KXSERIEAGAME-26DEC20ATANAP-ATA",
+   "tier": "VALUE"
   }
  },
- "samples": 4598,
+ "samples": 5225,
  "seen": {
   "bel.1:401878907": {
-   "lastlog": 1797786829.6771555,
+   "lastlog": 1797797293.291261,
    "streak": {
     "Draw YES": 0,
     "KAA Gent YES": 0,
@@ -176,11 +344,11 @@
    }
   },
   "bel.1:401878908": {
-   "lastlog": 1797786829.67631,
+   "lastlog": 1797794593.0194256,
    "streak": {
     "Club Brugge YES": 0,
     "Draw YES": 0,
-    "NO Club Brugge": 0,
+    "NO Club Brugge": 2,
     "NO Draw": 0,
     "NO Union St.-Gilloise": 0,
     "Union St.-Gilloise YES": 0
@@ -231,7 +399,7 @@
    }
   },
   "eng.1:401879204": {
-   "lastlog": 1797786828.6304753,
+   "lastlog": 1797790992.5432801,
    "streak": {
     "Arsenal YES": 0,
     "Draw YES": 0,
@@ -253,7 +421,7 @@
    }
   },
   "esp.1:401882761": {
-   "lastlog": 1797786828.7157254,
+   "lastlog": 1797795012.3691247,
    "streak": {
     "Draw YES": 0,
     "Getafe YES": 0,
@@ -275,18 +443,18 @@
    }
   },
   "esp.1:401882766": {
-   "lastlog": 1797786828.7149222,
+   "lastlog": 1797794532.389232,
    "streak": {
     "Alav\u00e9s YES": 0,
     "Draw YES": 0,
     "Elche YES": 0,
-    "NO Alav\u00e9s": 2,
+    "NO Alav\u00e9s": 0,
     "NO Draw": 0,
     "NO Elche": 0
    }
   },
   "ger.1:401884694": {
-   "lastlog": 1797786828.8555486,
+   "lastlog": 1797790992.6578903,
    "streak": {
     "1. FC Union Berlin YES": 0,
     "Draw YES": 0,
@@ -308,11 +476,11 @@
    }
   },
   "ita.1:401874777": {
-   "lastlog": 1797786828.963081,
+   "lastlog": 1797799511.402925,
    "streak": {
     "Atalanta YES": 0,
     "Draw YES": 0,
-    "NO Atalanta": 0,
+    "NO Atalanta": 2,
     "NO Draw": 0,
     "NO Napoli": 0,
     "Napoli YES": 0
@@ -341,7 +509,7 @@
    }
   },
   "ita.1:401875045": {
-   "lastlog": 1797786828.9622924,
+   "lastlog": 1797792672.6116138,
    "streak": {
     "Draw YES": 0,
     "Genoa YES": 0,
@@ -374,7 +542,7 @@
    }
   },
   "ned.1:401875505": {
-   "lastlog": 1797786829.2622957,
+   "lastlog": 1797799511.5900898,
    "streak": {
     "Draw YES": 0,
     "NO Draw": 0,
@@ -440,7 +608,7 @@
    }
   },
   "tur.1:401888215": {
-   "lastlog": 1797786829.4601033,
+   "lastlog": 1797789074.2259243,
    "streak": {
     "Besiktas YES": 0,
     "Caykur Rizespor YES": 0,
