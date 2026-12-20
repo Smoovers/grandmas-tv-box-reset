@@ -156,6 +156,11 @@ def run(minutes):
                 if rh is None or ra is None: continue          # unknown team: no rating, no pick
                 d = (rh + H - ra) / 400; l1, l2 = math.exp(a1 + c * d), math.exp(a2 - c * d)
                 minute = 0 if stt == "pre" else minute_of(e["status"]); ph, pd_, pa = probs(l1, l2, minute, hs, as_)
+                reds = 0                                        # red cards (incl. second yellows) change the game state; the model assumes 11 v 11, so no NEW entries once one appears
+                try:
+                    for d_ in (e.get("competitions") or [{}])[0].get("details", []) or []:
+                        if d_.get("redCard") or "red" in str((d_.get("type") or {}).get("text", "")).lower(): reds += 1
+                except Exception: pass
                 mk = S.match_game({"commence_time": e["date"], "home_team": hn, "away_team": an, "probs": {"Draw": 1}}, kev)
                 if not mk: continue
                 phase = "pregame" if stt == "pre" else "live"; nlive += stt == "in"; npre += stt == "pre"
@@ -169,11 +174,11 @@ def run(minutes):
                         S.create_issue(f"SOCCER ARB (paper): {hn} v {an} all 3 YES = {cost3:.3f}", f"Buying Home+Draw+Away YES costs {cost3:.3f} incl. fees and pays $1.00. Check depth before believing it. PAPER ONLY.")
                 seen = state["seen"].setdefault(gid, {"streak": {}, "lastlog": 0})
                 if poll == 1 and nlive + npre <= 2: print("  sample market keys:", sorted(k for k in list(mk.values())[0].keys() if "size" in k or "liq" in k or "bid" in k or "ask" in k))
-                print(f"  {phase.upper()} {an} {as_}-{hs} {hn} {minute}': model H/D/A {ph:.0%}/{pd_:.0%}/{pa:.0%}")
+                print(f"  {phase.upper()} {an} {as_}-{hs} {hn} {minute}' reds={reds}: model H/D/A {ph:.0%}/{pd_:.0%}/{pa:.0%}")
                 if time.time() - seen["lastlog"] >= 60:
                     seen["lastlog"] = time.time(); state["samples"] += 1
                     with open(LOG_F, "a") as f:
-                        f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=gid, ph=phase, min=minute, sc=f"{hs}-{as_}",
+                        f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=gid, ph=phase, min=minute, reds=reds, sc=f"{hs}-{as_}",
                             sides=[[l, round(p_, 4), a, b, (round(anchored(p_, (a + b) / 2), 4) if a is not None and b is not None else None)] for l, p_, a, b, _, _, _ in rows],
                             overround=(round(sum(yes_asks), 4) if len(yes_asks) == 3 and all(a_ is not None for a_ in yes_asks) else None),
                             depth={m_["ticker"][-6:]: {k_: v_ for k_, v_ in m_.items() if "size" in k_ or "liquidity" in k_ or k_ in ("volume_24h_fp", "open_interest_fp")} for m_ in mk.values()})) + "\n")
@@ -192,7 +197,7 @@ def run(minutes):
                             state["closed"].append(p); del state["open"][tk]; state["bank"] = round(state["bank"] + pnl, 2)
                             print(f"  >>> CUT LOSS {label} sold {bid:.2f} (paid {p['ask']:.2f}) {pnl:+.2f}")
                         continue
-                    ok = MIN_ASK <= ask <= MAX_ASK and (ask - bid) <= MAX_SPREAD and not held and (stt == "in" or kick - now <= timedelta(minutes=PRE_ENTRY_MIN))
+                    ok = reds == 0 and MIN_ASK <= ask <= MAX_ASK and (ask - bid) <= MAX_SPREAD and not held and (stt == "in" or kick - now <= timedelta(minutes=PRE_ENTRY_MIN))
                     e_ = S.edge(fair, ask) if ok else -1
                     seen["streak"][label] = seen["streak"].get(label, 0) + 1 if e_ >= MIN_EDGE else 0
                     if seen["streak"][label] >= PERSIST and not any(c_["ticker"] == tk and c_["label"] == label for c_ in state["closed"]):
