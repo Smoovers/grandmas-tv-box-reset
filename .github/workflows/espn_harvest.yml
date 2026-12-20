@@ -1,0 +1,35 @@
+name: espn_harvest
+on:
+  workflow_dispatch:
+    inputs:
+      start: {default: "2025-08-01"}
+      end: {default: ""}
+      slugs: {default: "eng.1,esp.1,ger.1,ita.1,fra.1,ned.1,por.1,tur.1,sco.1,bel.1,gre.1"}
+      sample: {default: "0"}
+permissions:
+  contents: write
+concurrency:
+  group: espn_harvest
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: Harvest ESPN soccer matches (no odds)
+        env:
+          START: ${{ github.event.inputs.start }}
+          END: ${{ github.event.inputs.end }}
+          SLUGS: ${{ github.event.inputs.slugs }}
+          SAMPLE: ${{ github.event.inputs.sample }}
+        run: python3 -u wp/espn_harvest.py 2>&1 | tee data/espn/last_run.txt
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/espn 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "espn harvest" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
