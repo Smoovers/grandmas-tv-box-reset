@@ -18,7 +18,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - run: pip install -q numpy scipy
+      - run: pip install -q numpy scipy pandas
+      - name: Refresh team ratings with the latest results (football-data.co.uk) so the bot never runs on stale knowledge
+        continue-on-error: true
+        run: |
+          python3 backtest/fd_full.py && python3 wp/refresh_ratings.py
       - name: Soccer forward test (paper only, real bid/ask)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

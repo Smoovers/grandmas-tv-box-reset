@@ -26,7 +26,7 @@ def key_for(sl, name, create):
     if create: k = f"{sl}|{name}"; elo[k] = 1450.0; t[n0] = k; keys.setdefault(sl, t); return k, 0.0
     return None, 0.0
 D = pd.read_csv("data/fd_full.csv.gz", low_memory=False, usecols=lambda c: c in ("Div", "\u00ef\u00bb\u00bfDiv", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG")); D["Div"] = D["Div"].fillna(D.get("\u00ef\u00bb\u00bfDiv")); D["Date"] = pd.to_datetime(D.Date, errors="coerce")
-D = D[D.Div.isin(SLUG) & (D.Date >= "2026-07-01")].dropna(subset=["FTHG", "FTAG", "Date"]).sort_values("Date"); print("matches to replay:", len(D), "latest", D.Date.max().date())
+D = D[D.Div.isin(SLUG) & (D.Date > pd.Timestamp(M.get("refreshed_through", "2026-07-01")))].dropna(subset=["FTHG", "FTAG", "Date"]).sort_values("Date"); print("matches to replay:", len(D), "latest", D.Date.max().date())
 new, low, touched = set(), set(), set()
 for r in D.itertuples():
     sl = SLUG[r.Div]; hk, hc = key_for(sl, r.HomeTeam, True); ak, ac = key_for(sl, r.AwayTeam, True)
