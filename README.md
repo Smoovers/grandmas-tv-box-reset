@@ -1,4 +1,22 @@
-# kalshi-scanner
+# Claude Prediction Market Lab (Kalshi) - PAPER / READ-ONLY
+
+This repo is the designated home for everything Claude builds and tests on prediction markets. Nothing here places orders. Alerts come as GitHub issues.
+
+## Where things are
+| Area | Folder / file | What it is |
+|---|---|---|
+| Research log (every fail and fix) | `docs/EXPERIMENT_LOG.md` | Dated results, honest verdicts, bugs |
+| Twitter-guide knowledge | `docs/KNOWLEDGE_twitter_guides.md` | Lessons from the screenshot guides, status DONE/TEST/SKIP |
+| Soccer | `wp/` (`live_soccer.py`, `indep_*`, `espn_harvest.py`, `tm_*`), `data/` | Live paper forward test, independent models, ESPN/Transfermarkt/football-data |
+| NFL / NBA / NHL / MLB live | `wp/live.py`, `backtest/` | Win-probability engine, replay engine |
+| BTC 15-minute | `btc/` (`backtest.py`, `live.py`, `ta_test.py`) | 100k-config backtest, chart-reading test, live paper alerter |
+| Pregame scanner | `scanner.py`, `board.md` | Sportsbook-comparison scanner and standing board |
+| Workflows | `.github/workflows/` | Everything runs on GitHub Actions |
+
+## Rules this lab follows
+Paper only. Keys only as repo secrets, read-only. Held-out data decides, never in-sample. Log everything, good and bad. Real-money rules: pregame, singles, position cap, about 5% sizing.
+
+## Original scanner readme
 
 Read-only scanner for NFL, NBA, NHL and soccer (EPL, La Liga, Serie A, Bundesliga, Ligue 1, UCL, UEL) game winners, including soccer draws. Compares Kalshi prices with de-vigged sportsbook lines and opens a GitHub issue (phone notification) when a contract clears your rules. It never trades and never uses a Kalshi key.
 
