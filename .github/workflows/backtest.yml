@@ -17,14 +17,11 @@ jobs:
         run: python3 backtest/make_timelines.py
       - name: Replay at several bet sizes
         run: |
-          TAG=s2 CAP_FRAC=0.02 KELLY_FRAC=0.25 OPEN_FRAC=0.20 STOP_FRAC=0.05 python3 backtest/run_backtest.py
+          TAG=g12 MAX_GAP_US=0.12 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
+          TAG=g10 MAX_GAP_US=0.10 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
+          TAG=g12nonfl MAX_GAP_US=0.12 SKIP=nfl CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
+          TAG=g12h4 MAX_GAP_US=0.12 EXIT_HYST=0.04 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
           TAG=s5 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
-          TAG=s10 CAP_FRAC=0.10 KELLY_FRAC=0.50 OPEN_FRAC=0.60 STOP_FRAC=0.15 python3 backtest/run_backtest.py
-          TAG=rule SURE_EDGE=0.15 SURE_FRAC=0.6 UNSURE_FRAC=0.1 OPEN_FRAC=1.0 STOP_FRAC=0.5 python3 backtest/run_backtest.py
-          TAG=rule_allin ALLIN_BELOW=20 SURE_EDGE=0.15 SURE_FRAC=0.6 UNSURE_FRAC=0.1 OPEN_FRAC=1.0 STOP_FRAC=0.5 python3 backtest/run_backtest.py
-          TAG=sh50 SHRINK_US=0.5 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
-          TAG=sh50h4 SHRINK_US=0.5 EXIT_HYST=0.04 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
-          TAG=s20 CAP_FRAC=0.20 KELLY_FRAC=1.00 OPEN_FRAC=1.00 STOP_FRAC=0.30 python3 backtest/run_backtest.py
       - uses: actions/cache/save@v4
         if: always()
         with: {path: backtest/cache, key: "bt-cache-v1-${{ github.run_id }}"}
