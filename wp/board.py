@@ -52,5 +52,5 @@ games={}
 for r in rows: games.setdefault((r["sport"],r["game"],r["kick"]),[]).append(r)
 for (sp_,gm,kick),rs in sorted(games.items(),key=lambda kv:kv[0][2]):
     out.append(f"**{sp_}: {gm}** ({kick.astimezone(PT):%a %I:%M %p} PT)")
-    for r in sorted(rs,key=lambda r:-r["edge"])[:4]: out.append(f"- {r['what']} {r['side']}: ask {r['ask']:.2f}, fair {r['fair']:.1%}, edge {r['edge']*100:+.1f} pts")
+    for r in sorted(rs,key=lambda r:-r["edge"]): out.append(f"- {r['what']} {r['side']}: ask {r['ask']:.2f}, fair {r['fair']:.1%}, edge {r['edge']*100:+.1f} pts")
 txt="\n".join(out); print(txt); open("board.md","w").write(txt); print("credits_left",state.get("credits_left"))
