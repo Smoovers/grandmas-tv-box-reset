@@ -130,6 +130,13 @@ def load():
 
 def settle(state, gid, hs, as_):
     res = "H" if hs > as_ else "A" if as_ > hs else "D"
+    for w in list(state.get("cut_watch", [])):                  # counterfactual: what would HOLDING have done?
+        if w["game"] != gid: continue
+        yes_won = w["settles_on"] == res; win = yes_won if w["kind"] == "yes" else not yes_won
+        hold = ((1.0 - w["ask"] - w["fee"]) if win else -(w["ask"] + w["fee"])) * w["n"]
+        for c_ in state["closed"]:
+            if c_["ticker"] == w["ticker"] and c_.get("exit", "").startswith("sold") and "hold_pnl" not in c_: c_["hold_pnl"] = round(hold, 2); c_["hold_result"] = "WIN" if win else "LOSS"
+        state["cut_watch"].remove(w); print(f"  COUNTERFACTUAL {w['label']}: held would be {hold:+.2f}")
     for tk, p in list(state["open"].items()):
         if p["game"] != gid: continue
         yes_won = p["settles_on"] == res
@@ -154,7 +161,7 @@ def run(minutes):
                 stt = e["status"]["type"].get("state"); gid = f"{slug}:{e['id']}"
                 hs, as_ = int(cs["home"].get("score") or 0), int(cs["away"].get("score") or 0)
                 if stt == "post":
-                    if any(p["game"] == gid for p in state["open"].values()): settle(state, gid, hs, as_)
+                    if any(p["game"] == gid for p in list(state["open"].values()) + state.get("cut_watch", [])): settle(state, gid, hs, as_)
                     continue
                 kick = S.parse_time(e["date"])
                 if stt == "pre" and not (timedelta(0) < kick - now <= timedelta(hours=PRE_HOURS)): continue
@@ -200,7 +207,7 @@ def run(minutes):
                         if bid < p["ask"] and net >= fair - EXIT_HYST:
                             pnl = (net - p["ask"] - p["fee"]) * p["n"]
                             p.update(result="CUT", pnl=round(pnl, 2), exit=f"sold @{bid:.2f} min {minute}", final=f"{hs}-{as_}")
-                            state["closed"].append(p); del state["open"][tk]; state["bank"] = round(state["bank"] + pnl, 2)
+                            state["closed"].append(p); state.setdefault("cut_watch", []).append(dict(p)); del state["open"][tk]; state["bank"] = round(state["bank"] + pnl, 2)
                             print(f"  >>> CUT LOSS {label} sold {bid:.2f} (paid {p['ask']:.2f}) {pnl:+.2f}")
                         continue
                     ok = reds == 0 and MIN_ASK <= ask <= MAX_ASK and (ask - bid) <= MAX_SPREAD and not held and (stt == "in" or kick - now <= timedelta(minutes=PRE_ENTRY_MIN))
