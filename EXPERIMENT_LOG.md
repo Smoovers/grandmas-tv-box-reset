@@ -64,3 +64,10 @@ Form, goal-diff form, home/away split, head-to-head, rest days added nothing bey
 
 ## Honest status
 Best realistic result so far is roughly break-even to modest. Nothing is near the target. I will keep adding rows here for every run, including failures.
+
+## Sun Dec 20 (12:05 AM PT) - soccer forward test built
+- New: wp/live_soccer.py + live_soccer.yml. Prices all six sides (Home/Away/Draw YES and NO) with the Elo-Poisson model, compares with Kalshi's REAL bid/ask (not last trade + 1c). Paper only. Entry needs 12-pt edge held 2 polls, ask 10-90c, spread <= 6c. Exits only to cut losses. Every pick labelled pregame or live. Logs every sample to soccer_log.jsonl.
+- Smoke test (6 min): ran clean, saw 5 pregame games. Problem: Kalshi 429 rate limits from scanning ~60 soccer series every poll.
+- Fix: scan all series once, then only series with games in the next 3 days, paced requests.
+- Full run launched 12:05 AM PT (175 min). Second run scheduled ~2:55 AM PT to cover the live European morning games.
+- Known weak spot: ratings are from May (no data since), so the model can be wrong on teams that changed since. MAX_DISAGREE 30 pts guards against the worst of it.
