@@ -12,7 +12,7 @@ import numpy as np
 from scipy.special import ndtr, stdtr
 import scanner as S
 
-DAYS = int(os.environ.get("DAYS", "33")); N_CONFIGS = int(os.environ.get("N_CONFIGS", "20000")); SEED = int(os.environ.get("SEED", "7"))
+DAYS = int(os.environ.get("DAYS", "33")); N_CONFIGS = int(os.environ.get("N_CONFIGS", "100000")); SEED = int(os.environ.get("SEED", "7"))
 CACHE = os.path.join(HERE, "cache"); os.makedirs(CACHE, exist_ok=True)
 NOW = datetime.now(timezone.utc)
 
@@ -132,6 +132,15 @@ def run_cfg(A, idx, c):
     cost = np.where(useY, ya[r, first], np.where(useN, na[r, first], 0)); fe = fee(cost)
     win = np.where(useY, y == 1, y == 0)
     pnl = np.where(has, np.where(win, 1 - cost - fe, -cost - fe), 0.0); risk = np.where(has, cost + fe, 0.0)
+    tk, sp = c.get("take"), c.get("stop")
+    if (tk is not None or sp is not None) and has.any():            # active exit: sell at the observed bid on a later minute (take profit / cut loss)
+        bp = np.where(useY[:, None], yb, 1 - ya); later = mins > first[:, None]; c0 = cost[:, None]
+        trig = np.zeros_like(later)
+        if tk is not None: trig |= (bp >= c0 + tk)
+        if sp is not None: trig |= (bp <= c0 - sp)
+        trig &= later & np.isfinite(bp) & has[:, None]
+        ex = trig.any(axis=1); k = np.argmax(trig, axis=1); sell = np.where(ex, bp[r, k], 0.0)
+        pnl = np.where(ex, sell - fee(sell) - cost - fe, pnl)
     pside = np.where(useY, f[r, first], 1 - f[r, first])
     return pnl, risk, has, pside, cost + fe
 
@@ -147,7 +156,8 @@ def main():
     for _ in range(N_CONFIGS):
         lo = int(rng.integers(1, 11)); hi = int(rng.integers(lo, 14))
         cfgs.append(dict(m_lo=lo, m_hi=hi, thr=float(rng.uniform(0.02, 0.25)), kvol=float(rng.uniform(0.6, 1.6)), extra=float(rng.choice([0, 0.33, 0.5, 1.0])),
-                         df=[None, 3, 4, 6, 10][int(rng.integers(0, 5))], plo=float(rng.uniform(0.05, 0.35)), phi=float(rng.uniform(0.65, 0.95)), side=str(rng.choice(["both", "yes", "no"]))))
+                         df=[None, 3, 4, 6, 10][int(rng.integers(0, 5))], plo=float(rng.uniform(0.05, 0.35)), phi=float(rng.uniform(0.65, 0.95)), side=str(rng.choice(["both", "yes", "no"])),
+                         take=[None, 0.05, 0.08, 0.12, 0.2, 0.3][int(rng.integers(0, 6))], stop=[None, 0.08, 0.12, 0.2, 0.3][int(rng.integers(0, 5))]))
     res = []
     for i, c in enumerate(cfgs):
         p, r, h = run_cfg(A, tr, c)[:3]; pv, rv, hv = run_cfg(A, va, c)[:3]; pt, rt, ht = run_cfg(A, te, c)[:3]
