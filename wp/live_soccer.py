@@ -198,7 +198,7 @@ def run(minutes):
                 htid, atid = str(cs["home"]["team"].get("id")), str(cs["away"]["team"].get("id"))
                 try:
                     for d_ in (e.get("competitions") or [{}])[0].get("details", []) or []:
-                        if d_.get("redCard") or "red" in str((d_.get("type") or {}).get("text", "")).lower():
+                        if d_.get("redCard") is True or str((d_.get("type") or {}).get("text", "")).strip().lower() in ("red card", "second yellow card"):
                             if str((d_.get("team") or {}).get("id")) == htid: rh_ += 1
                             elif str((d_.get("team") or {}).get("id")) == atid: ra_ += 1
                 except Exception: pass
@@ -208,7 +208,7 @@ def run(minutes):
                 reds = 0                                        # red cards (incl. second yellows) change the game state; the model assumes 11 v 11, so no NEW entries once one appears
                 try:
                     for d_ in (e.get("competitions") or [{}])[0].get("details", []) or []:
-                        if d_.get("redCard") or "red" in str((d_.get("type") or {}).get("text", "")).lower(): reds += 1
+                        if d_.get("redCard") is True or str((d_.get("type") or {}).get("text", "")).strip().lower() in ("red card", "second yellow card"): reds += 1
                 except Exception: pass
                 reds = max(reds, rh_ + ra_)
                 mk = S.match_game({"commence_time": e["date"], "home_team": hn, "away_team": an, "probs": {"Draw": 1}}, kev)
