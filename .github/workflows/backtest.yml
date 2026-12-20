@@ -15,7 +15,12 @@ jobs:
         with: {path: backtest/cache, key: bt-cache-v1-none, restore-keys: bt-cache-v1-}
       - name: Build NHL + soccer timelines from ESPN
         run: python3 backtest/make_timelines.py
-      - run: python3 backtest/run_backtest.py
+      - name: Replay at several bet sizes
+        run: |
+          TAG=s2 CAP_FRAC=0.02 KELLY_FRAC=0.25 OPEN_FRAC=0.20 STOP_FRAC=0.05 python3 backtest/run_backtest.py
+          TAG=s5 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
+          TAG=s10 CAP_FRAC=0.10 KELLY_FRAC=0.50 OPEN_FRAC=0.60 STOP_FRAC=0.15 python3 backtest/run_backtest.py
+          TAG=s20 CAP_FRAC=0.20 KELLY_FRAC=1.00 OPEN_FRAC=1.00 STOP_FRAC=0.30 python3 backtest/run_backtest.py
       - uses: actions/cache/save@v4
         if: always()
         with: {path: backtest/cache, key: "bt-cache-v1-${{ github.run_id }}"}
@@ -23,7 +28,7 @@ jobs:
         if: always()
         run: |
           git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
-          git add backtest/results.json backtest/nhl_games.csv backtest/nhl_timeline.csv backtest/soccer_games.csv backtest/soccer_timeline.csv 2>/dev/null || true
+          git add backtest/results_*.json backtest/nhl_games.csv backtest/nhl_timeline.csv backtest/soccer_games.csv backtest/soccer_timeline.csv 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "backtest results" -q
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
