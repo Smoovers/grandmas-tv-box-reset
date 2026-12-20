@@ -105,3 +105,10 @@ Read: best gain -0.0037 on 1,380 test games, which is inside noise (standard err
 - Null across the 19,958 configs with enough trades: only 8.3% positive on test, median -15.1% (exits and limit entries cost extra fees/spread; most are worse than plain hold). So the search space is mostly losing.
 - Why I do NOT believe it yet: 100,000 configs means about 1,650 configs look positive on test by luck alone (8.3% of 19,958); the winner rests on 20 trades (a bootstrap interval of +5% to +197% is wide, and it only resamples those 20); the Brier gate still FAILS (model worse than Kalshi's mid at every minute: BSS -5.7% at minute 12), so the entry signal is not a better probability than the market; there is also a plausible mechanical reason (my model overstates tails near the close, so it systematically likes NO late).
 - What would make it credible: it must keep working on data that did not exist when it was chosen. Plan: forward-test exactly this rule in btc_live (paper) until 100+ trades, and run a walk-forward (rolling re-selection) backtest.
+
+## Sun Dec 20, ~4:00 AM PT - BTC 15m "read the chart" test (technical analysis) - FAILED to beat Kalshi
+Features (Coinbase 1-min): momentum 1/5/15/30m, RSI, breakout vs 30m high/low, mean reversion, vol-regime ratio, acceleration, plus fair-value z. Train first 70% of windows (2,189 per minute), test last 30% (939). Brier on test (lower better), difference vs Kalshi mid:
+- minute 3: mid 0.2073; mid+TA +0.0015 (worse); TA only +0.0042; fair-z +0.0043
+- minute 6: mid 0.1715; mid+TA +0.0019; TA only +0.0157; fair-z +0.0044
+- minute 9: mid 0.1378; mid+TA +0.0012; TA only +0.0287; fair-z +0.0046
+Every combination is worse than Kalshi's own price out of time. Fitted TA coefficients are small and flip sign between minutes (m15: -0.32/-0.27/-0.09). Conclusion: 1-minute-chart patterns on Coinbase do not predict the 15m outcome beyond what Kalshi already prices in. Not tested: order book / trade flow, funding/perp data, cross-exchange lead-lag at sub-minute resolution, scheduled-event times.
