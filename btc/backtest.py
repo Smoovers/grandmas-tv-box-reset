@@ -130,6 +130,13 @@ def run_cfg(A, idx, c):
     first = np.argmax((okY | okN), axis=1); has = (okY | okN).any(axis=1); r = np.arange(len(idx))
     useY = has & (sc[r, first] >= scN[r, first]); useN = has & ~useY
     cost = np.where(useY, ya[r, first], np.where(useN, na[r, first], 0)); fe = fee(cost)
+    lo = c.get("lim_off")
+    if lo:                                          # LIMIT entry: rest a bid lo below the ask; filled only if a later minute's observed ask falls to it; maker fee = 25% of taker (conservative)
+        ap = np.where(useY[:, None], ya, na); L = cost - lo
+        wnd = (mins > first[:, None]) & (mins <= first[:, None] + c["lim_wait"]); hit = wnd & np.isfinite(ap) & (ap <= L[:, None]) & has[:, None]
+        filled = hit.any(axis=1); fk = np.argmax(hit, axis=1)
+        has = has & filled; first = np.where(filled, fk, first); cost = np.where(filled, L, 0.0); fe = 0.25 * fee(cost)
+        useY = useY & has; useN = useN & has
     win = np.where(useY, y == 1, y == 0)
     pnl = np.where(has, np.where(win, 1 - cost - fe, -cost - fe), 0.0); risk = np.where(has, cost + fe, 0.0)
     tk, sp = c.get("take"), c.get("stop")
@@ -157,7 +164,8 @@ def main():
         lo = int(rng.integers(1, 11)); hi = int(rng.integers(lo, 14))
         cfgs.append(dict(m_lo=lo, m_hi=hi, thr=float(rng.uniform(0.02, 0.25)), kvol=float(rng.uniform(0.6, 1.6)), extra=float(rng.choice([0, 0.33, 0.5, 1.0])),
                          df=[None, 3, 4, 6, 10][int(rng.integers(0, 5))], plo=float(rng.uniform(0.05, 0.35)), phi=float(rng.uniform(0.65, 0.95)), side=str(rng.choice(["both", "yes", "no"])),
-                         take=[None, 0.05, 0.08, 0.12, 0.2, 0.3][int(rng.integers(0, 6))], stop=[None, 0.08, 0.12, 0.2, 0.3][int(rng.integers(0, 5))]))
+                         take=[None, 0.05, 0.08, 0.12, 0.2, 0.3][int(rng.integers(0, 6))], stop=[None, 0.08, 0.12, 0.2, 0.3][int(rng.integers(0, 5))],
+                         lim_off=[None, None, None, 0.02, 0.03, 0.05, 0.08][int(rng.integers(0, 7))], lim_wait=int(rng.integers(1, 4))))
     res = []
     for i, c in enumerate(cfgs):
         p, r, h = run_cfg(A, tr, c)[:3]; pv, rv, hv = run_cfg(A, va, c)[:3]; pt, rt, ht = run_cfg(A, te, c)[:3]
