@@ -1,4 +1,4 @@
-# Kalshi board  (Sat Dec 19 11:37 PM PT)
+# Kalshi board  (Sat Dec 19 11:39 PM PT)
 
 Games compared: 67 in next 40h. Fair value = median de-vigged sportsbook price. Edge = fair - ask - fee. Bankroll used for sizing: $47.
 
@@ -92,24 +92,17 @@ Not financial advice. Check the live ask before trading.
 - FC Vaduz NO: ask 0.74, fair 72.9%, edge -3.1 pts
 - Draw NO: ask 0.79, fair 77.5%, edge -3.5 pts
 **turkey_super_league: Gazişehir Gaziantep @ Samsunspor** (Sun 05:00 AM PT)
-- Gazişehir Gaziantep YES: ask 0.27, fair 27.3%, edge -1.7 pts
-- Samsunspor NO: ask 0.54, fair 53.9%, edge -2.1 pts
-- Draw YES: ask 0.27, fair 26.5%, edge -2.5 pts
+- Samsunspor NO: ask 0.54, fair 54.0%, edge -2.0 pts
+- Gazişehir Gaziantep YES: ask 0.28, fair 27.5%, edge -2.5 pts
 - Draw NO: ask 0.74, fair 73.5%, edge -2.5 pts
-- Samsunspor YES: ask 0.47, fair 46.1%, edge -2.9 pts
-- Gazişehir Gaziantep NO: ask 0.74, fair 72.7%, edge -3.3 pts
+- Draw YES: ask 0.27, fair 26.5%, edge -2.5 pts
+- Gazişehir Gaziantep NO: ask 0.73, fair 72.5%, edge -2.5 pts
+- Samsunspor YES: ask 0.47, fair 46.0%, edge -3.0 pts
 **NHL: Ottawa Senators @ Chicago Blackhawks** (Sun 05:10 AM PT)
 - Chicago Blackhawks YES: ask 0.29, fair 28.9%, edge -2.1 pts
 - Ottawa Senators NO: ask 0.29, fair 28.9%, edge -2.1 pts
 - Ottawa Senators YES: ask 0.72, fair 71.1%, edge -2.9 pts
 - Chicago Blackhawks NO: ask 0.73, fair 71.1%, edge -3.9 pts
-**netherlands_eredivisie: FC Twente Enschede @ Feyenoord** (Sun 05:30 AM PT)
-- FC Twente Enschede YES: ask 0.30, fair 30.6%, edge -1.4 pts
-- Feyenoord NO: ask 0.54, fair 54.5%, edge -1.5 pts
-- Draw YES: ask 0.24, fair 24.0%, edge -2.0 pts
-- Draw NO: ask 0.77, fair 76.0%, edge -3.0 pts
-- Feyenoord YES: ask 0.47, fair 45.5%, edge -3.5 pts
-- FC Twente Enschede NO: ask 0.71, fair 69.4%, edge -3.6 pts
 **netherlands_eredivisie: Groningen @ SC Cambuur** (Sun 05:30 AM PT)
 - SC Cambuur NO: ask 0.64, fair 64.3%, edge -1.7 pts
 - Draw YES: ask 0.25, fair 25.3%, edge -1.7 pts
@@ -117,6 +110,13 @@ Not financial advice. Check the live ask before trading.
 - Groningen YES: ask 0.40, fair 39.0%, edge -3.0 pts
 - Draw NO: ask 0.76, fair 74.7%, edge -3.3 pts
 - SC Cambuur YES: ask 0.37, fair 35.7%, edge -3.3 pts
+**netherlands_eredivisie: FC Twente Enschede @ Feyenoord** (Sun 05:30 AM PT)
+- Draw YES: ask 0.24, fair 23.8%, edge -2.2 pts
+- FC Twente Enschede YES: ask 0.30, fair 29.6%, edge -2.4 pts
+- Feyenoord YES: ask 0.47, fair 46.6%, edge -2.4 pts
+- Feyenoord NO: ask 0.54, fair 53.4%, edge -2.6 pts
+- FC Twente Enschede NO: ask 0.71, fair 70.4%, edge -2.6 pts
+- Draw NO: ask 0.77, fair 76.2%, edge -2.8 pts
 **epl: Ipswich Town @ Brighton and Hove Albion** (Sun 06:00 AM PT)
 - Ipswich Town YES: ask 0.10, fair 10.5%, edge -0.5 pts
 - Brighton and Hove Albion NO: ask 0.26, fair 27.2%, edge -0.8 pts
@@ -274,10 +274,10 @@ Not financial advice. Check the live ask before trading.
 - New Orleans Saints YES: ask 0.28, fair 27.1%, edge -3.0 pts
 - Tampa Bay Buccaneers NO: ask 0.28, fair 27.0%, edge -3.0 pts
 **NFL: Baltimore Ravens @ Pittsburgh Steelers** (Sun 10:00 AM PT)
+- Baltimore Ravens YES: ask 0.43, fair 42.9%, edge -2.1 pts
 - Pittsburgh Steelers NO: ask 0.43, fair 42.9%, edge -2.1 pts
 - Pittsburgh Steelers YES: ask 0.58, fair 57.1%, edge -2.9 pts
 - Baltimore Ravens NO: ask 0.58, fair 57.1%, edge -2.9 pts
-- Baltimore Ravens YES: ask 0.44, fair 42.9%, edge -3.1 pts
 **NFL: Cleveland Browns @ New York Giants** (Sun 10:00 AM PT)
 - New York Giants YES: ask 0.59, fair 58.7%, edge -2.3 pts
 - Cleveland Browns NO: ask 0.59, fair 58.7%, edge -2.3 pts
@@ -290,10 +290,10 @@ Not financial advice. Check the live ask before trading.
 - Philadelphia Flyers YES: ask 0.52, fair 50.0%, edge -4.0 pts
 **belgium_first_div: Gent @ Westerlo** (Sun 10:15 AM PT)
 - Gent YES: ask 0.41, fair 41.6%, edge -1.4 pts
-- Westerlo YES: ask 0.32, fair 32.0%, edge -2.0 pts
 - Draw NO: ask 0.74, fair 73.6%, edge -2.4 pts
 - Draw YES: ask 0.27, fair 26.4%, edge -2.6 pts
 - Westerlo NO: ask 0.69, fair 68.0%, edge -3.0 pts
+- Westerlo YES: ask 0.33, fair 32.0%, edge -3.0 pts
 - Gent NO: ask 0.60, fair 58.4%, edge -3.6 pts
 **netherlands_eredivisie: FC Zwolle @ PSV Eindhoven** (Sun 11:00 AM PT)
 - PSV Eindhoven NO: ask 0.13, fair 14.9%, edge +0.9 pts
