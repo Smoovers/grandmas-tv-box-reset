@@ -1,0 +1,63 @@
+{
+ "bank": 47.0,
+ "closed": [],
+ "open": {},
+ "samples": 8,
+ "seen": {
+  "bel.1:401878910": {
+   "lastlog": 1797753835.2911227,
+   "streak": {
+    "Anderlecht YES": 0,
+    "Draw YES": 0,
+    "NO Anderlecht": 0,
+    "NO Draw": 0,
+    "NO Standard Liege": 0,
+    "Standard Liege YES": 0
+   }
+  },
+  "esp.1:401882759": {
+   "lastlog": 1797753834.9522147,
+   "streak": {
+    "Draw YES": 0,
+    "M\u00e1laga YES": 0,
+    "NO Draw": 0,
+    "NO M\u00e1laga": 0,
+    "NO Rayo Vallecano": 0,
+    "Rayo Vallecano YES": 0
+   }
+  },
+  "ned.1:401875504": {
+   "lastlog": 1797753894.7806988,
+   "streak": {
+    "Draw YES": 0,
+    "FC Groningen YES": 0,
+    "NO Draw": 0,
+    "NO FC Groningen": 0,
+    "NO SC Cambuur": 0,
+    "SC Cambuur YES": 0
+   }
+  },
+  "ned.1:401875506": {
+   "lastlog": 1797753894.7776105,
+   "streak": {
+    "ADO Den Haag YES": 0,
+    "Draw YES": 0,
+    "NEC Nijmegen YES": 0,
+    "NO ADO Den Haag": 0,
+    "NO Draw": 0,
+    "NO NEC Nijmegen": 0
+   }
+  },
+  "tur.1:401888214": {
+   "lastlog": 1797753894.8782778,
+   "streak": {
+    "Draw YES": 0,
+    "Gaziantep FK YES": 0,
+    "NO Draw": 0,
+    "NO Gaziantep FK": 0,
+    "NO Samsunspor": 0,
+    "Samsunspor YES": 0
+   }
+  }
+ }
+}
