@@ -1,4 +1,4 @@
-# Kalshi board  (Sat Dec 19 11:35 PM PT)
+# Kalshi board  (Sat Dec 19 11:37 PM PT)
 
 Games compared: 67 in next 40h. Fair value = median de-vigged sportsbook price. Edge = fair - ask - fee. Bankroll used for sizing: $47.
 
@@ -23,8 +23,8 @@ Not financial advice. Check the live ask before trading.
 - greece_super_league: best -0.6 pts across 12 sides
 - NHL: best -1.0 pts across 36 sides
 - belgium_first_div: best -1.2 pts across 18 sides
-- switzerland_superleague: best -1.3 pts across 12 sides
 - italy_serie_a: best -1.3 pts across 30 sides
+- switzerland_superleague: best -1.3 pts across 12 sides
 - germany_bundesliga: best -1.4 pts across 12 sides
 
 ## Odds games with no Kalshi market
@@ -47,146 +47,202 @@ Not financial advice. Check the live ask before trading.
 - Çorum FK NO: ask 0.64, fair 63.8%, edge -2.2 pts
 - Draw YES: ask 0.29, fair 28.7%, edge -2.3 pts
 - Draw NO: ask 0.72, fair 71.3%, edge -2.7 pts
+- Çorum FK YES: ask 0.37, fair 36.2%, edge -2.8 pts
+- Genclerbirligi SK NO: ask 0.66, fair 64.9%, edge -3.1 pts
 **netherlands_eredivisie: ADO Den Haag @ NEC Nijmegen** (Sun 03:15 AM PT)
-- ADO Den Haag YES: ask 0.16, fair 16.5%, edge -0.5 pts
+- ADO Den Haag YES: ask 0.16, fair 16.4%, edge -0.6 pts
 - NEC Nijmegen NO: ask 0.35, fair 36.2%, edge -0.8 pts
-- Draw YES: ask 0.20, fair 19.7%, edge -2.3 pts
-- ADO Den Haag NO: ask 0.85, fair 83.5%, edge -2.5 pts
+- Draw YES: ask 0.20, fair 19.8%, edge -2.2 pts
+- ADO Den Haag NO: ask 0.85, fair 83.6%, edge -2.4 pts
+- Draw NO: ask 0.81, fair 80.2%, edge -2.8 pts
+- NEC Nijmegen YES: ask 0.66, fair 63.8%, edge -4.2 pts
 **italy_serie_a: Bologna @ Fiorentina** (Sun 03:30 AM PT)
 - Fiorentina NO: ask 0.55, fair 55.7%, edge -1.3 pts
 - Bologna YES: ask 0.27, fair 27.5%, edge -1.5 pts
 - Draw NO: ask 0.72, fair 71.8%, edge -2.2 pts
 - Draw YES: ask 0.29, fair 28.2%, edge -2.8 pts
+- Bologna NO: ask 0.74, fair 72.5%, edge -3.5 pts
+- Fiorentina YES: ask 0.46, fair 44.3%, edge -3.7 pts
 **spl: Celtic @ Aberdeen** (Sun 04:00 AM PT)
 - Aberdeen YES: ask 0.15, fair 16.1%, edge +0.1 pts
 - Celtic NO: ask 0.34, fair 35.8%, edge -0.2 pts
 - Draw YES: ask 0.19, fair 19.7%, edge -1.3 pts
 - Aberdeen NO: ask 0.86, fair 83.9%, edge -3.1 pts
+- Draw NO: ask 0.82, fair 80.3%, edge -3.7 pts
+- Celtic YES: ask 0.67, fair 64.2%, edge -4.8 pts
 **belgium_first_div: Anderlecht @ Standard Liege** (Sun 04:30 AM PT)
 - Anderlecht NO: ask 0.54, fair 54.8%, edge -1.2 pts
 - Standard Liege YES: ask 0.28, fair 28.2%, edge -1.8 pts
 - Draw YES: ask 0.27, fair 26.6%, edge -2.4 pts
 - Draw NO: ask 0.74, fair 73.4%, edge -2.6 pts
+- Standard Liege NO: ask 0.73, fair 71.8%, edge -3.2 pts
+- Anderlecht YES: ask 0.47, fair 45.2%, edge -3.8 pts
 **spain_la_liga: Málaga @ Rayo Vallecano** (Sun 05:00 AM PT)
 - Málaga YES: ask 0.15, fair 15.9%, edge -0.1 pts
 - Rayo Vallecano NO: ask 0.36, fair 37.2%, edge -0.8 pts
 - Draw YES: ask 0.21, fair 21.3%, edge -1.7 pts
 - Málaga NO: ask 0.86, fair 84.1%, edge -2.9 pts
+- Draw NO: ask 0.80, fair 78.7%, edge -3.3 pts
+- Rayo Vallecano YES: ask 0.65, fair 62.8%, edge -4.2 pts
 **switzerland_superleague: FC Lugano @ FC Vaduz** (Sun 05:00 AM PT)
 - Draw YES: ask 0.22, fair 22.5%, edge -1.5 pts
 - FC Vaduz YES: ask 0.27, fair 27.1%, edge -1.9 pts
 - FC Lugano NO: ask 0.50, fair 49.6%, edge -2.4 pts
 - FC Lugano YES: ask 0.51, fair 50.4%, edge -2.6 pts
+- FC Vaduz NO: ask 0.74, fair 72.9%, edge -3.1 pts
+- Draw NO: ask 0.79, fair 77.5%, edge -3.5 pts
 **turkey_super_league: Gazişehir Gaziantep @ Samsunspor** (Sun 05:00 AM PT)
 - Gazişehir Gaziantep YES: ask 0.27, fair 27.3%, edge -1.7 pts
-- Samsunspor NO: ask 0.54, fair 53.8%, edge -2.2 pts
+- Samsunspor NO: ask 0.54, fair 53.9%, edge -2.1 pts
 - Draw YES: ask 0.27, fair 26.5%, edge -2.5 pts
 - Draw NO: ask 0.74, fair 73.5%, edge -2.5 pts
+- Samsunspor YES: ask 0.47, fair 46.1%, edge -2.9 pts
+- Gazişehir Gaziantep NO: ask 0.74, fair 72.7%, edge -3.3 pts
 **NHL: Ottawa Senators @ Chicago Blackhawks** (Sun 05:10 AM PT)
 - Chicago Blackhawks YES: ask 0.29, fair 28.9%, edge -2.1 pts
 - Ottawa Senators NO: ask 0.29, fair 28.9%, edge -2.1 pts
 - Ottawa Senators YES: ask 0.72, fair 71.1%, edge -2.9 pts
 - Chicago Blackhawks NO: ask 0.73, fair 71.1%, edge -3.9 pts
 **netherlands_eredivisie: FC Twente Enschede @ Feyenoord** (Sun 05:30 AM PT)
-- Feyenoord NO: ask 0.54, fair 54.9%, edge -1.1 pts
+- FC Twente Enschede YES: ask 0.30, fair 30.6%, edge -1.4 pts
+- Feyenoord NO: ask 0.54, fair 54.5%, edge -1.5 pts
 - Draw YES: ask 0.24, fair 24.0%, edge -2.0 pts
-- FC Twente Enschede YES: ask 0.31, fair 30.9%, edge -2.2 pts
-- FC Twente Enschede NO: ask 0.70, fair 69.2%, edge -2.8 pts
+- Draw NO: ask 0.77, fair 76.0%, edge -3.0 pts
+- Feyenoord YES: ask 0.47, fair 45.5%, edge -3.5 pts
+- FC Twente Enschede NO: ask 0.71, fair 69.4%, edge -3.6 pts
 **netherlands_eredivisie: Groningen @ SC Cambuur** (Sun 05:30 AM PT)
 - SC Cambuur NO: ask 0.64, fair 64.3%, edge -1.7 pts
 - Draw YES: ask 0.25, fair 25.3%, edge -1.7 pts
 - Groningen NO: ask 0.61, fair 61.0%, edge -2.0 pts
 - Groningen YES: ask 0.40, fair 39.0%, edge -3.0 pts
+- Draw NO: ask 0.76, fair 74.7%, edge -3.3 pts
+- SC Cambuur YES: ask 0.37, fair 35.7%, edge -3.3 pts
 **epl: Ipswich Town @ Brighton and Hove Albion** (Sun 06:00 AM PT)
 - Ipswich Town YES: ask 0.10, fair 10.5%, edge -0.5 pts
 - Brighton and Hove Albion NO: ask 0.26, fair 27.2%, edge -0.8 pts
 - Draw YES: ask 0.17, fair 16.7%, edge -1.3 pts
 - Draw NO: ask 0.84, fair 83.3%, edge -1.7 pts
+- Ipswich Town NO: ask 0.91, fair 89.5%, edge -2.5 pts
+- Brighton and Hove Albion YES: ask 0.75, fair 72.8%, edge -4.2 pts
 **epl: Everton @ Nottingham Forest** (Sun 06:00 AM PT)
 - Nottingham Forest NO: ask 0.56, fair 57.3%, edge -0.7 pts
 - Everton YES: ask 0.28, fair 28.1%, edge -1.9 pts
 - Draw NO: ask 0.71, fair 70.8%, edge -2.2 pts
 - Draw YES: ask 0.30, fair 29.2%, edge -2.8 pts
+- Everton NO: ask 0.73, fair 71.9%, edge -3.1 pts
+- Nottingham Forest YES: ask 0.45, fair 42.7%, edge -4.3 pts
 **italy_serie_a: Cagliari @ Torino** (Sun 06:00 AM PT)
 - Cagliari YES: ask 0.24, fair 24.6%, edge -1.4 pts
 - Torino NO: ask 0.54, fair 54.1%, edge -1.9 pts
 - Draw NO: ask 0.71, fair 70.5%, edge -2.5 pts
 - Draw YES: ask 0.30, fair 29.5%, edge -2.5 pts
+- Torino YES: ask 0.47, fair 45.9%, edge -3.1 pts
+- Cagliari NO: ask 0.77, fair 75.4%, edge -3.6 pts
 **italy_serie_a: Monza @ Venezia** (Sun 06:00 AM PT)
 - Venezia NO: ask 0.60, fair 60.1%, edge -1.9 pts
 - Monza YES: ask 0.32, fair 31.7%, edge -2.3 pts
 - Draw NO: ask 0.72, fair 71.6%, edge -2.4 pts
 - Draw YES: ask 0.29, fair 28.4%, edge -2.6 pts
+- Monza NO: ask 0.69, fair 68.3%, edge -2.7 pts
+- Venezia YES: ask 0.41, fair 39.9%, edge -3.1 pts
 **epl: Crystal Palace @ Sunderland** (Sun 06:00 AM PT)
 - Sunderland NO: ask 0.61, fair 61.1%, edge -1.9 pts
 - Crystal Palace YES: ask 0.32, fair 31.7%, edge -2.3 pts
 - Draw NO: ask 0.71, fair 70.6%, edge -2.4 pts
 - Draw YES: ask 0.30, fair 29.4%, edge -2.6 pts
+- Crystal Palace NO: ask 0.69, fair 68.3%, edge -2.7 pts
+- Sunderland YES: ask 0.40, fair 38.9%, edge -3.1 pts
 **germany_bundesliga: VfB Stuttgart @ SC Freiburg** (Sun 06:30 AM PT)
 - SC Freiburg NO: ask 0.52, fair 52.6%, edge -1.4 pts
 - Draw YES: ask 0.26, fair 25.9%, edge -2.2 pts
 - VfB Stuttgart YES: ask 0.27, fair 26.7%, edge -2.3 pts
 - VfB Stuttgart NO: ask 0.74, fair 73.3%, edge -2.7 pts
+- Draw NO: ask 0.75, fair 74.2%, edge -2.8 pts
+- SC Freiburg YES: ask 0.49, fair 47.4%, edge -3.6 pts
 **spain_la_liga: Atlético Madrid @ Celta Vigo** (Sun 07:15 AM PT)
 - Celta Vigo YES: ask 0.24, fair 25.0%, edge -1.0 pts
 - Atlético Madrid NO: ask 0.53, fair 53.8%, edge -1.2 pts
 - Draw YES: ask 0.29, fair 28.8%, edge -2.2 pts
 - Draw NO: ask 0.72, fair 71.2%, edge -2.8 pts
-**switzerland_superleague: FC Sion @ FC Thun** (Sun 07:30 AM PT)
-- FC Sion NO: ask 0.51, fair 51.7%, edge -1.3 pts
-- FC Thun YES: ask 0.29, fair 29.2%, edge -1.8 pts
-- Draw YES: ask 0.23, fair 22.5%, edge -2.5 pts
-- Draw NO: ask 0.78, fair 77.5%, edge -2.5 pts
+- Atlético Madrid YES: ask 0.48, fair 46.2%, edge -3.8 pts
+- Celta Vigo NO: ask 0.77, fair 75.0%, edge -4.0 pts
 **portugal_primeira_liga: Moreirense FC @ Nacional** (Sun 07:30 AM PT)
 - Moreirense FC YES: ask 0.30, fair 30.7%, edge -1.3 pts
 - Nacional NO: ask 0.62, fair 62.2%, edge -1.8 pts
 - Draw YES: ask 0.32, fair 31.5%, edge -2.5 pts
 - Draw NO: ask 0.69, fair 68.5%, edge -2.5 pts
+- Nacional YES: ask 0.39, fair 37.8%, edge -3.2 pts
+- Moreirense FC NO: ask 0.71, fair 69.3%, edge -3.7 pts
+**switzerland_superleague: FC Sion @ FC Thun** (Sun 07:30 AM PT)
+- FC Sion NO: ask 0.51, fair 51.7%, edge -1.3 pts
+- FC Thun YES: ask 0.29, fair 29.1%, edge -1.8 pts
+- Draw YES: ask 0.23, fair 22.5%, edge -2.5 pts
+- Draw NO: ask 0.78, fair 77.5%, edge -2.5 pts
+- FC Thun NO: ask 0.72, fair 70.9%, edge -3.1 pts
+- FC Sion YES: ask 0.50, fair 48.3%, edge -3.7 pts
 **turkey_super_league: Çaykur Rizespor @ Besiktas JK** (Sun 08:00 AM PT)
 - Çaykur Rizespor YES: ask 0.12, fair 13.6%, edge +0.6 pts
 - Besiktas JK NO: ask 0.29, fair 30.8%, edge -0.2 pts
 - Draw YES: ask 0.17, fair 17.2%, edge -0.8 pts
 - Draw NO: ask 0.84, fair 82.8%, edge -2.2 pts
+- Çaykur Rizespor NO: ask 0.89, fair 86.4%, edge -3.6 pts
+- Besiktas JK YES: ask 0.72, fair 69.2%, edge -4.8 pts
 **epl: Manchester United @ Arsenal** (Sun 08:30 AM PT)
 - Manchester United YES: ask 0.13, fair 13.2%, edge -0.8 pts
 - Draw NO: ask 0.83, fair 82.2%, edge -1.8 pts
 - Arsenal NO: ask 0.31, fair 31.1%, edge -1.9 pts
 - Draw YES: ask 0.18, fair 17.8%, edge -2.2 pts
+- Manchester United NO: ask 0.88, fair 86.8%, edge -2.2 pts
+- Arsenal YES: ask 0.71, fair 68.9%, edge -4.1 pts
 **germany_bundesliga: TSG Hoffenheim @ Union Berlin** (Sun 08:30 AM PT)
 - TSG Hoffenheim NO: ask 0.46, fair 46.6%, edge -1.4 pts
 - Draw YES: ask 0.22, fair 22.5%, edge -1.5 pts
 - Union Berlin YES: ask 0.24, fair 24.1%, edge -1.9 pts
 - Union Berlin NO: ask 0.77, fair 75.9%, edge -3.1 pts
+- Draw NO: ask 0.79, fair 77.5%, edge -3.5 pts
+- TSG Hoffenheim YES: ask 0.55, fair 53.4%, edge -3.6 pts
 **greece_super_league: Kalamata FC @ OFI Crete** (Sun 08:30 AM PT)
 - OFI Crete NO: ask 0.48, fair 48.4%, edge -1.6 pts
 - Kalamata FC YES: ask 0.21, fair 21.0%, edge -2.0 pts
 - Draw NO: ask 0.73, fair 72.6%, edge -2.4 pts
 - Draw YES: ask 0.28, fair 27.4%, edge -2.6 pts
+- Kalamata FC NO: ask 0.80, fair 79.0%, edge -3.0 pts
+- OFI Crete YES: ask 0.53, fair 51.6%, edge -3.4 pts
 **italy_serie_a: Udinese @ Genoa** (Sun 09:00 AM PT)
 - Genoa NO: ask 0.57, fair 57.5%, edge -1.5 pts
 - Udinese YES: ask 0.27, fair 26.8%, edge -2.2 pts
 - Draw YES: ask 0.31, fair 30.7%, edge -2.3 pts
 - Draw NO: ask 0.70, fair 69.3%, edge -2.7 pts
+- Udinese NO: ask 0.74, fair 73.2%, edge -2.8 pts
+- Genoa YES: ask 0.44, fair 42.5%, edge -3.5 pts
 **greece_super_league: AEK Athens @ Aris Thessaloniki** (Sun 09:30 AM PT)
 - AEK Athens NO: ask 0.48, fair 49.4%, edge -0.6 pts
 - Aris Thessaloniki YES: ask 0.21, fair 21.9%, edge -1.1 pts
 - Draw NO: ask 0.73, fair 72.5%, edge -2.5 pts
 - Draw YES: ask 0.28, fair 27.5%, edge -2.5 pts
+- Aris Thessaloniki NO: ask 0.80, fair 78.1%, edge -3.9 pts
+- AEK Athens YES: ask 0.53, fair 50.6%, edge -4.4 pts
 **belgium_first_div: Club Brugge @ Union Saint-Gilloise** (Sun 09:30 AM PT)
-- Union Saint-Gilloise NO: ask 0.59, fair 59.6%, edge -1.4 pts
+- Union Saint-Gilloise NO: ask 0.59, fair 59.5%, edge -1.5 pts
 - Club Brugge YES: ask 0.34, fair 34.4%, edge -1.6 pts
-- Draw YES: ask 0.25, fair 25.1%, edge -1.9 pts
-- Draw NO: ask 0.76, fair 74.9%, edge -3.1 pts
+- Draw YES: ask 0.25, fair 25.1%, edge -1.8 pts
+- Draw NO: ask 0.76, fair 74.8%, edge -3.2 pts
+- Club Brugge NO: ask 0.67, fair 65.6%, edge -3.4 pts
+- Union Saint-Gilloise YES: ask 0.42, fair 40.5%, edge -3.5 pts
 **spain_la_liga: Elche CF @ Alavés** (Sun 09:30 AM PT)
 - Alavés NO: ask 0.47, fair 47.2%, edge -1.8 pts
 - Elche CF YES: ask 0.21, fair 21.0%, edge -2.0 pts
 - Draw NO: ask 0.74, fair 73.8%, edge -2.2 pts
 - Draw YES: ask 0.27, fair 26.2%, edge -2.8 pts
+- Elche CF NO: ask 0.80, fair 79.0%, edge -3.0 pts
+- Alavés YES: ask 0.54, fair 52.8%, edge -3.2 pts
 **spain_la_liga: Levante @ Getafe** (Sun 09:30 AM PT)
 - Getafe NO: ask 0.61, fair 61.1%, edge -1.9 pts
 - Levante YES: ask 0.31, fair 31.0%, edge -2.0 pts
 - Draw NO: ask 0.70, fair 69.8%, edge -2.2 pts
 - Draw YES: ask 0.31, fair 30.2%, edge -2.8 pts
+- Levante NO: ask 0.70, fair 69.0%, edge -3.0 pts
+- Getafe YES: ask 0.40, fair 38.9%, edge -3.1 pts
 **NFL: Miami Dolphins @ Green Bay Packers** (Sun 10:00 AM PT)
 - Green Bay Packers NO: ask 0.12, fair 13.3%, edge +0.3 pts
 - Miami Dolphins YES: ask 0.12, fair 13.3%, edge +0.3 pts
@@ -194,7 +250,7 @@ Not financial advice. Check the live ask before trading.
 - Miami Dolphins NO: ask 0.89, fair 86.7%, edge -3.3 pts
 **NFL: Atlanta Falcons @ Washington Commanders** (Sun 10:00 AM PT)
 - Washington Commanders NO: ask 0.30, fair 31.1%, edge -0.9 pts
-- Atlanta Falcons YES: ask 0.31, fair 31.1%, edge -1.9 pts
+- Atlanta Falcons YES: ask 0.30, fair 31.1%, edge -0.9 pts
 - Atlanta Falcons NO: ask 0.71, fair 68.9%, edge -4.1 pts
 - Washington Commanders YES: ask 0.71, fair 68.9%, edge -4.1 pts
 **NFL: Cincinnati Bengals @ Carolina Panthers** (Sun 10:00 AM PT)
@@ -234,18 +290,22 @@ Not financial advice. Check the live ask before trading.
 - Philadelphia Flyers YES: ask 0.52, fair 50.0%, edge -4.0 pts
 **belgium_first_div: Gent @ Westerlo** (Sun 10:15 AM PT)
 - Gent YES: ask 0.41, fair 41.6%, edge -1.4 pts
+- Westerlo YES: ask 0.32, fair 32.0%, edge -2.0 pts
 - Draw NO: ask 0.74, fair 73.6%, edge -2.4 pts
 - Draw YES: ask 0.27, fair 26.4%, edge -2.6 pts
 - Westerlo NO: ask 0.69, fair 68.0%, edge -3.0 pts
+- Gent NO: ask 0.60, fair 58.4%, edge -3.6 pts
 **netherlands_eredivisie: FC Zwolle @ PSV Eindhoven** (Sun 11:00 AM PT)
 - PSV Eindhoven NO: ask 0.13, fair 14.9%, edge +0.9 pts
 - Draw YES: ask 0.08, fair 9.1%, edge +0.1 pts
 - PSV Eindhoven YES: ask 0.88, fair 85.1%, edge -3.9 pts
 **italy_serie_a: Napoli @ Atalanta BC** (Sun 11:45 AM PT)
-- Atalanta BC NO: ask 0.62, fair 61.7%, edge -2.3 pts
-- Draw NO: ask 0.75, fair 74.7%, edge -2.3 pts
+- Draw NO: ask 0.75, fair 74.8%, edge -2.2 pts
+- Atalanta BC NO: ask 0.62, fair 61.6%, edge -2.4 pts
 - Napoli NO: ask 0.64, fair 63.6%, edge -2.4 pts
 - Napoli YES: ask 0.37, fair 36.4%, edge -2.6 pts
+- Atalanta BC YES: ask 0.39, fair 38.4%, edge -2.6 pts
+- Draw YES: ask 0.26, fair 25.2%, edge -2.8 pts
 **spain_la_liga: Real Madrid @ Deportivo La Coruña** (Sun 12:00 PM PT)
 - Real Madrid NO: ask 0.18, fair 20.1%, edge +0.1 pts
 - Draw YES: ask 0.13, fair 12.8%, edge -1.3 pts
@@ -361,18 +421,26 @@ Not financial advice. Check the live ask before trading.
 - Trabzonspor NO: ask 0.36, fair 37.0%, edge -1.0 pts
 - Draw YES: ask 0.21, fair 21.0%, edge -2.0 pts
 - Kocaelispor NO: ask 0.86, fair 84.0%, edge -3.0 pts
+- Draw NO: ask 0.80, fair 79.0%, edge -3.0 pts
+- Trabzonspor YES: ask 0.66, fair 63.0%, edge -5.0 pts
 **spain_la_liga: Real Betis @ Athletic Bilbao** (Mon 12:00 PM PT)
 - Athletic Bilbao NO: ask 0.49, fair 50.1%, edge -0.9 pts
 - Real Betis YES: ask 0.25, fair 25.2%, edge -1.8 pts
 - Draw YES: ask 0.25, fair 24.9%, edge -2.1 pts
 - Draw NO: ask 0.76, fair 75.1%, edge -2.9 pts
+- Real Betis NO: ask 0.76, fair 74.8%, edge -3.2 pts
+- Athletic Bilbao YES: ask 0.52, fair 49.9%, edge -4.1 pts
 **epl: Aston Villa @ Chelsea** (Mon 12:00 PM PT)
 - Draw YES: ask 0.25, fair 24.9%, edge -2.1 pts
 - Aston Villa YES: ask 0.29, fair 28.8%, edge -2.2 pts
 - Chelsea NO: ask 0.54, fair 53.8%, edge -2.3 pts
 - Chelsea YES: ask 0.47, fair 46.2%, edge -2.7 pts
+- Aston Villa NO: ask 0.72, fair 71.2%, edge -2.8 pts
+- Draw NO: ask 0.76, fair 75.1%, edge -2.9 pts
 **portugal_primeira_liga: FC Porto @ Famalicão** (Mon 12:45 PM PT)
 - FC Porto NO: ask 0.32, fair 34.6%, edge +0.6 pts
 - Famalicão YES: ask 0.13, fair 13.6%, edge -0.4 pts
 - Draw YES: ask 0.20, fair 21.0%, edge -1.0 pts
 - Famalicão NO: ask 0.89, fair 86.4%, edge -3.6 pts
+- Draw NO: ask 0.81, fair 79.0%, edge -4.0 pts
+- FC Porto YES: ask 0.69, fair 65.5%, edge -5.5 pts
