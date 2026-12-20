@@ -1,0 +1,135 @@
+game_id,date,home_name,away_name,res
+nhl_401892831,2026-12-02,Detroit Red Wings,Calgary Flames,A
+nhl_401892833,2026-12-02,New York Islanders,Florida Panthers,A
+nhl_401892834,2026-12-02,Washington Capitals,Vancouver Canucks,H
+nhl_401892832,2026-12-02,New Jersey Devils,San Jose Sharks,H
+nhl_401892835,2026-12-02,Boston Bruins,Colorado Avalanche,A
+nhl_401892836,2026-12-02,Edmonton Oilers,Buffalo Sabres,H
+nhl_401892837,2026-12-02,Seattle Kraken,Dallas Stars,A
+nhl_401892838,2026-12-02,Anaheim Ducks,Minnesota Wild,A
+nhl_401892839,2026-12-02,Los Angeles Kings,Vegas Golden Knights,H
+nhl_401892840,2026-12-03,Montreal Canadiens,Tampa Bay Lightning,A
+nhl_401892841,2026-12-03,St. Louis Blues,Pittsburgh Penguins,A
+nhl_401892842,2026-12-03,Utah Mammoth,Winnipeg Jets,H
+nhl_401892843,2026-12-04,Toronto Maple Leafs,Florida Panthers,A
+nhl_401892844,2026-12-04,Ottawa Senators,New Jersey Devils,A
+nhl_401892845,2026-12-04,Detroit Red Wings,Colorado Avalanche,A
+nhl_401892846,2026-12-04,New York Rangers,San Jose Sharks,H
+nhl_401892848,2026-12-04,Carolina Hurricanes,Columbus Blue Jackets,A
+nhl_401892847,2026-12-04,Philadelphia Flyers,New York Islanders,A
+nhl_401892849,2026-12-04,Nashville Predators,Chicago Blackhawks,H
+nhl_401892850,2026-12-04,Calgary Flames,Buffalo Sabres,A
+nhl_401892851,2026-12-04,Edmonton Oilers,Washington Capitals,H
+nhl_401892852,2026-12-04,Seattle Kraken,Dallas Stars,H
+nhl_401892853,2026-12-04,Vegas Golden Knights,Utah Mammoth,H
+nhl_401892854,2026-12-04,Los Angeles Kings,Minnesota Wild,A
+nhl_401892855,2026-12-05,New York Islanders,San Jose Sharks,A
+nhl_401892856,2026-12-05,St. Louis Blues,Chicago Blackhawks,H
+nhl_401892857,2026-12-05,Vancouver Canucks,Buffalo Sabres,A
+nhl_401892858,2026-12-05,Anaheim Ducks,Seattle Kraken,H
+nhl_401892859,2026-12-05,Boston Bruins,Detroit Red Wings,H
+nhl_401892860,2026-12-05,Montreal Canadiens,Florida Panthers,H
+nhl_401892861,2026-12-05,Nashville Predators,Columbus Blue Jackets,A
+nhl_401892862,2026-12-05,Pittsburgh Penguins,New Jersey Devils,A
+nhl_401892863,2026-12-05,Calgary Flames,Washington Capitals,A
+nhl_401892864,2026-12-06,Ottawa Senators,Tampa Bay Lightning,H
+nhl_401892865,2026-12-06,New York Rangers,Colorado Avalanche,A
+nhl_401892866,2026-12-06,Carolina Hurricanes,Toronto Maple Leafs,H
+nhl_401892867,2026-12-06,Vegas Golden Knights,Winnipeg Jets,H
+nhl_401892868,2026-12-06,Minnesota Wild,Philadelphia Flyers,H
+nhl_401892869,2026-12-06,Los Angeles Kings,Utah Mammoth,H
+nhl_401892870,2026-12-06,Vancouver Canucks,Dallas Stars,A
+nhl_401892871,2026-12-06,Pittsburgh Penguins,San Jose Sharks,H
+nhl_401892872,2026-12-06,St. Louis Blues,Nashville Predators,H
+nhl_401892873,2026-12-07,Montreal Canadiens,Ottawa Senators,A
+nhl_401892874,2026-12-07,Chicago Blackhawks,Edmonton Oilers,A
+nhl_401892875,2026-12-07,Anaheim Ducks,Winnipeg Jets,H
+nhl_401892876,2026-12-07,Seattle Kraken,Buffalo Sabres,H
+nhl_401892877,2026-12-07,New York Islanders,Colorado Avalanche,A
+nhl_401892878,2026-12-08,Tampa Bay Lightning,Columbus Blue Jackets,A
+nhl_401892879,2026-12-08,New York Rangers,New Jersey Devils,A
+nhl_401892880,2026-12-08,Vancouver Canucks,Washington Capitals,A
+nhl_401892881,2026-12-09,Montreal Canadiens,Vegas Golden Knights,A
+nhl_401892882,2026-12-09,Ottawa Senators,Anaheim Ducks,H
+nhl_401892883,2026-12-09,Florida Panthers,Boston Bruins,H
+nhl_401892885,2026-12-09,Carolina Hurricanes,New York Rangers,H
+nhl_401892887,2026-12-09,Winnipeg Jets,Philadelphia Flyers,H
+nhl_401892884,2026-12-09,Pittsburgh Penguins,Chicago Blackhawks,H
+nhl_401892886,2026-12-09,St. Louis Blues,Colorado Avalanche,H
+nhl_401892888,2026-12-09,Calgary Flames,Nashville Predators,H
+nhl_401892889,2026-12-09,Minnesota Wild,Edmonton Oilers,A
+nhl_401892890,2026-12-09,San Jose Sharks,Seattle Kraken,H
+nhl_401892891,2026-12-10,New Jersey Devils,Detroit Red Wings,H
+nhl_401892892,2026-12-10,Dallas Stars,Toronto Maple Leafs,H
+nhl_401892893,2026-12-10,Los Angeles Kings,San Jose Sharks,H
+nhl_401892894,2026-12-11,Buffalo Sabres,Edmonton Oilers,A
+nhl_401892895,2026-12-11,Montreal Canadiens,Anaheim Ducks,A
+nhl_401892896,2026-12-11,Ottawa Senators,Vegas Golden Knights,H
+nhl_401892897,2026-12-11,Tampa Bay Lightning,Boston Bruins,A
+nhl_401892898,2026-12-11,Florida Panthers,Pittsburgh Penguins,H
+nhl_401892899,2026-12-11,New York Islanders,Calgary Flames,A
+nhl_401892900,2026-12-11,Columbus Blue Jackets,Minnesota Wild,H
+nhl_401892901,2026-12-11,Winnipeg Jets,Chicago Blackhawks,H
+nhl_401892902,2026-12-11,Utah Mammoth,St. Louis Blues,H
+nhl_401892903,2026-12-11,Vancouver Canucks,Nashville Predators,A
+nhl_401892904,2026-12-11,Seattle Kraken,Washington Capitals,A
+nhl_401892905,2026-12-12,Detroit Red Wings,New York Rangers,A
+nhl_401892906,2026-12-12,Philadelphia Flyers,Calgary Flames,H
+nhl_401892907,2026-12-12,Carolina Hurricanes,New York Islanders,H
+nhl_401892908,2026-12-12,San Jose Sharks,Los Angeles Kings,H
+nhl_401892909,2026-12-12,Boston Bruins,New Jersey Devils,A
+nhl_401892910,2026-12-12,Columbus Blue Jackets,Montreal Canadiens,A
+nhl_401892911,2026-12-12,Tampa Bay Lightning,Pittsburgh Penguins,A
+nhl_401892912,2026-12-12,Minnesota Wild,Winnipeg Jets,H
+nhl_401892913,2026-12-13,Buffalo Sabres,Anaheim Ducks,H
+nhl_401892914,2026-12-13,Toronto Maple Leafs,Vegas Golden Knights,H
+nhl_401892915,2026-12-13,Ottawa Senators,Edmonton Oilers,A
+nhl_401892916,2026-12-13,Detroit Red Wings,Florida Panthers,A
+nhl_401892917,2026-12-13,Chicago Blackhawks,Utah Mammoth,A
+nhl_401892918,2026-12-13,Dallas Stars,St. Louis Blues,H
+nhl_401892919,2026-12-13,Colorado Avalanche,Washington Capitals,A
+nhl_401892920,2026-12-13,Los Angeles Kings,Vancouver Canucks,A
+nhl_401892921,2026-12-13,Seattle Kraken,Nashville Predators,A
+nhl_401892922,2026-12-13,Carolina Hurricanes,Boston Bruins,H
+nhl_401892923,2026-12-13,New York Rangers,Columbus Blue Jackets,H
+nhl_401892924,2026-12-14,Toronto Maple Leafs,Anaheim Ducks,A
+nhl_401892925,2026-12-14,St. Louis Blues,Tampa Bay Lightning,A
+nhl_401892926,2026-12-14,Ottawa Senators,Buffalo Sabres,A
+nhl_401892927,2026-12-15,Philadelphia Flyers,Florida Panthers,H
+nhl_401892928,2026-12-15,Montreal Canadiens,Edmonton Oilers,H
+nhl_401892929,2026-12-15,Colorado Avalanche,Utah Mammoth,A
+nhl_401892930,2026-12-15,San Jose Sharks,Vancouver Canucks,H
+nhl_401892931,2026-12-16,Boston Bruins,Florida Panthers,H
+nhl_401892932,2026-12-16,Buffalo Sabres,Calgary Flames,H
+nhl_401892934,2026-12-16,New Jersey Devils,New York Rangers,A
+nhl_401892935,2026-12-16,Pittsburgh Penguins,Tampa Bay Lightning,H
+nhl_401892936,2026-12-16,Columbus Blue Jackets,Carolina Hurricanes,A
+nhl_401892933,2026-12-16,Detroit Red Wings,Los Angeles Kings,H
+nhl_401892937,2026-12-16,St. Louis Blues,Winnipeg Jets,A
+nhl_401892938,2026-12-16,Nashville Predators,Seattle Kraken,A
+nhl_401892939,2026-12-16,Minnesota Wild,Toronto Maple Leafs,H
+nhl_401892940,2026-12-16,Utah Mammoth,New York Islanders,A
+nhl_401892941,2026-12-16,Dallas Stars,Washington Capitals,A
+nhl_401892942,2026-12-17,Philadelphia Flyers,New York Rangers,H
+nhl_401892943,2026-12-17,Colorado Avalanche,New York Islanders,H
+nhl_401892944,2026-12-17,Anaheim Ducks,Vancouver Canucks,H
+nhl_401892945,2026-12-17,Vegas Golden Knights,San Jose Sharks,A
+nhl_401892946,2026-12-18,Boston Bruins,St. Louis Blues,A
+nhl_401892947,2026-12-18,Tampa Bay Lightning,Calgary Flames,H
+nhl_401892949,2026-12-18,Pittsburgh Penguins,Los Angeles Kings,A
+nhl_401892950,2026-12-18,Washington Capitals,Detroit Red Wings,A
+nhl_401892951,2026-12-18,Columbus Blue Jackets,Seattle Kraken,H
+nhl_401892948,2026-12-18,New Jersey Devils,Toronto Maple Leafs,H
+nhl_401892952,2026-12-18,Edmonton Oilers,Dallas Stars,H
+nhl_401892953,2026-12-18,Utah Mammoth,Carolina Hurricanes,H
+nhl_401891810,2026-12-18,Ottawa Senators,Chicago Blackhawks,A
+nhl_401892955,2026-12-19,New York Rangers,Nashville Predators,A
+nhl_401892956,2026-12-19,Philadelphia Flyers,Detroit Red Wings,H
+nhl_401892957,2026-12-19,Pittsburgh Penguins,Seattle Kraken,H
+nhl_401892954,2026-12-19,Buffalo Sabres,Montreal Canadiens,H
+nhl_401892958,2026-12-19,Minnesota Wild,Anaheim Ducks,H
+nhl_401892959,2026-12-19,Colorado Avalanche,Carolina Hurricanes,A
+nhl_401892960,2026-12-19,Vegas Golden Knights,New York Islanders,A
+nhl_401892961,2026-12-19,New Jersey Devils,Boston Bruins,H
+nhl_401892962,2026-12-19,Florida Panthers,Calgary Flames,H
+nhl_401892963,2026-12-19,Edmonton Oilers,Utah Mammoth,H
