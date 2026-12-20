@@ -11,7 +11,7 @@ def kget(u):
     import urllib.error
     for i in range(8):
         try:
-            time.sleep(0.35); return S.get_json(u)
+            time.sleep(0.22); return S.get_json(u)
         except urllib.error.HTTPError as e:
             if e.code==429: time.sleep(2+3*i); continue
             raise
@@ -87,7 +87,7 @@ def main():
     for t,gid in events:
         g,mh,ma,th,ta,hw=info[gid]; line=tl[gid]
         # settle finished games
-        if t>ends[gid]+timedelta(seconds=STEP) and gid not in settled_games:
+        if t>=ends[gid] and gid not in settled_games:
             settled_games.add(gid)
             for p in [p for p in open_pos if p["gid"]==gid]:
                 won=(p["side"]=="home" and hw=="H") or (p["side"]=="away" and hw=="A"); pnl=p["n"]*((1-p["ask"]) if won else -p["ask"])-p["fee"]*p["n"]
