@@ -1,0 +1,98 @@
+settled markets: 3128
+coinbase minutes: 47763
+  candles 0 / 3128
+  candles 300 / 3128
+  candles 600 / 3128
+  candles 900 / 3128
+  candles 1200 / 3128
+  candles 1500 / 3128
+  candles 1800 / 3128
+  candles 2100 / 3128
+  candles 2400 / 3128
+  candles 2700 / 3128
+  candles 3000 / 3128
+windows 3128
+m 8 YES 0.05-0.15  first60 n= 225 win 0.093 cost 0.096 holdROI -0.120 scalp -2.99c | last40 n= 127 win 0.063 cost 0.093 holdROI -0.386 scalp -3.27c
+m 8 YES 0.15-0.30  first60 n= 283 win 0.198 cost 0.215 holdROI -0.150 scalp -5.36c | last40 n= 179 win 0.134 cost 0.213 holdROI -0.420 scalp -5.15c
+m 8 YES 0.30-0.50  first60 n= 327 win 0.379 cost 0.394 holdROI -0.083 scalp -5.36c | last40 n= 247 win 0.413 cost 0.396 holdROI -0.007 scalp -4.7c
+m 8 YES 0.50-0.70  first60 n= 328 win 0.579 cost 0.593 holdROI -0.055 scalp -4.92c | last40 n= 220 win 0.541 cost 0.597 holdROI -0.123 scalp -6.1c
+m 8 YES 0.70-0.85  first60 n= 250 win 0.768 cost 0.766 holdROI -0.022 scalp -4.12c | last40 n= 192 win 0.745 cost 0.766 holdROI -0.051 scalp -3.93c
+m 8 YES 0.85-0.93  first60 n= 151 win 0.881 cost 0.889 holdROI -0.020 scalp -2.4c | last40 n= 124 win 0.903 cost 0.889 holdROI +0.005 scalp -1.9c
+m 8 YES 0.93-0.99  first60 n= 170 win 0.953 cost 0.961 holdROI -0.019 scalp -2.04c | last40 n= 100 win 0.980 cost 0.961 holdROI +0.009 scalp -1.85c
+m 8 NO  0.05-0.15  first60 n= 175 win 0.114 cost 0.091 holdROI +0.128 scalp -2.7c | last40 n= 135 win 0.081 cost 0.095 holdROI -0.223 scalp -3.01c
+m 8 NO  0.15-0.30  first60 n= 249 win 0.221 cost 0.223 holdROI -0.082 scalp -4.8c | last40 n= 190 win 0.216 cost 0.222 holdROI -0.101 scalp -4.68c
+m 8 NO  0.30-0.50  first60 n= 333 win 0.396 cost 0.397 holdROI -0.050 scalp -4.58c | last40 n= 232 win 0.444 cost 0.394 holdROI +0.073 scalp -4.28c
+m 8 NO  0.50-0.70  first60 n= 321 win 0.598 cost 0.596 holdROI -0.029 scalp -4.87c | last40 n= 240 win 0.579 cost 0.598 holdROI -0.063 scalp -5.32c
+m 8 NO  0.70-0.85  first60 n= 282 win 0.770 cost 0.775 holdROI -0.030 scalp -3.42c | last40 n= 174 win 0.822 cost 0.775 holdROI +0.036 scalp -3.56c
+m 8 NO  0.85-0.93  first60 n= 203 win 0.901 cost 0.890 holdROI +0.002 scalp -2.29c | last40 n= 128 win 0.922 cost 0.893 holdROI +0.021 scalp -1.76c
+m 8 NO  0.93-0.99  first60 n= 181 win 0.967 cost 0.961 holdROI -0.004 scalp -1.39c | last40 n=  81 win 0.975 cost 0.962 holdROI +0.003 scalp -1.57c
+m 9 YES 0.05-0.15  first60 n= 229 win 0.096 cost 0.092 holdROI -0.058 scalp -3.3c | last40 n= 134 win 0.075 cost 0.096 holdROI -0.299 scalp -4.3c
+m 9 YES 0.15-0.30  first60 n= 267 win 0.187 cost 0.219 holdROI -0.210 scalp -5.37c | last40 n= 177 win 0.164 cost 0.220 holdROI -0.312 scalp -5.58c
+m 9 YES 0.30-0.50  first60 n= 287 win 0.334 cost 0.398 holdROI -0.199 scalp -6.48c | last40 n= 203 win 0.409 cost 0.397 holdROI -0.019 scalp -6.09c
+m 9 YES 0.50-0.70  first60 n= 276 win 0.656 cost 0.601 holdROI +0.056 scalp -4.69c | last40 n= 188 win 0.574 cost 0.592 holdROI -0.061 scalp -3.78c
+m 9 YES 0.70-0.85  first60 n= 237 win 0.759 cost 0.773 holdROI -0.041 scalp -4.37c | last40 n= 173 win 0.717 cost 0.773 holdROI -0.096 scalp -5.13c
+m 9 YES 0.85-0.93  first60 n= 152 win 0.875 cost 0.889 holdROI -0.027 scalp -1.91c | last40 n= 125 win 0.864 cost 0.889 holdROI -0.039 scalp -3.57c
+m 9 YES 0.93-0.99  first60 n= 201 win 0.970 cost 0.964 holdROI -0.004 scalp -2.02c | last40 n= 132 win 0.977 cost 0.964 holdROI +0.004 scalp -1.67c
+m 9 NO  0.05-0.15  first60 n= 179 win 0.101 cost 0.092 holdROI -0.014 scalp -2.94c | last40 n= 140 win 0.121 cost 0.093 holdROI +0.177 scalp -1.79c
+m 9 NO  0.15-0.30  first60 n= 240 win 0.225 cost 0.217 holdROI -0.041 scalp -4.26c | last40 n= 187 win 0.251 cost 0.219 holdROI +0.060 scalp -3.6c
+m 9 NO  0.30-0.50  first60 n= 289 win 0.336 cost 0.393 holdROI -0.187 scalp -5.2c | last40 n= 182 win 0.401 cost 0.400 holdROI -0.046 scalp -6.55c
+m 9 NO  0.50-0.70  first60 n= 276 win 0.630 cost 0.596 holdROI +0.023 scalp -3.64c | last40 n= 205 win 0.580 cost 0.595 holdROI -0.056 scalp -3.72c
+m 9 NO  0.70-0.85  first60 n= 255 win 0.808 cost 0.771 holdROI +0.023 scalp -3.31c | last40 n= 171 win 0.819 cost 0.772 holdROI +0.036 scalp -2.88c
+m 9 NO  0.85-0.93  first60 n= 200 win 0.870 cost 0.891 holdROI -0.034 scalp -1.35c | last40 n= 124 win 0.911 cost 0.890 holdROI +0.013 scalp -0.9c
+m 9 NO  0.93-0.99  first60 n= 240 win 0.967 cost 0.964 holdROI -0.008 scalp -2.03c | last40 n= 122 win 0.951 cost 0.963 holdROI -0.023 scalp -1.74c
+m10 YES 0.05-0.15  first60 n= 232 win 0.095 cost 0.093 holdROI -0.082 scalp -2.31c | last40 n= 137 win 0.095 cost 0.095 holdROI -0.093 scalp -1.9c
+m10 YES 0.15-0.30  first60 n= 253 win 0.213 cost 0.217 holdROI -0.089 scalp -3.85c | last40 n= 161 win 0.155 cost 0.217 holdROI -0.339 scalp -4.48c
+m10 YES 0.30-0.50  first60 n= 222 win 0.405 cost 0.389 holdROI -0.009 scalp -4.27c | last40 n= 158 win 0.418 cost 0.387 holdROI +0.026 scalp -4.66c
+m10 YES 0.50-0.70  first60 n= 241 win 0.589 cost 0.594 holdROI -0.040 scalp -4.63c | last40 n= 181 win 0.558 cost 0.600 holdROI -0.099 scalp -5.31c
+m10 YES 0.70-0.85  first60 n= 196 win 0.750 cost 0.770 holdROI -0.050 scalp -4.38c | last40 n= 153 win 0.778 cost 0.776 holdROI -0.022 scalp -5.19c
+m10 YES 0.85-0.93  first60 n= 182 win 0.852 cost 0.887 holdROI -0.051 scalp -2.93c | last40 n= 116 win 0.845 cost 0.892 holdROI -0.064 scalp -3.84c
+m10 YES 0.93-0.99  first60 n= 211 win 0.976 cost 0.966 holdROI +0.000 scalp -2.03c | last40 n= 138 win 0.971 cost 0.965 holdROI -0.004 scalp -3.04c
+m10 NO  0.05-0.15  first60 n= 186 win 0.129 cost 0.096 holdROI +0.221 scalp -2.63c | last40 n= 133 win 0.120 cost 0.095 holdROI +0.143 scalp -1.65c
+m10 NO  0.15-0.30  first60 n= 218 win 0.225 cost 0.215 holdROI -0.035 scalp -3.66c | last40 n= 157 win 0.210 cost 0.218 holdROI -0.111 scalp -2.98c
+m10 NO  0.30-0.50  first60 n= 232 win 0.384 cost 0.393 holdROI -0.071 scalp -4.8c | last40 n= 178 win 0.421 cost 0.393 holdROI +0.020 scalp -4.3c
+m10 NO  0.50-0.70  first60 n= 233 win 0.575 cost 0.597 holdROI -0.068 scalp -6.05c | last40 n= 159 win 0.553 cost 0.602 holdROI -0.110 scalp -5.29c
+m10 NO  0.70-0.85  first60 n= 230 win 0.765 cost 0.774 holdROI -0.034 scalp -4.36c | last40 n= 157 win 0.834 cost 0.776 holdROI +0.051 scalp -4.02c
+m10 NO  0.85-0.93  first60 n= 213 win 0.878 cost 0.891 holdROI -0.025 scalp -3.07c | last40 n= 122 win 0.877 cost 0.892 holdROI -0.028 scalp -3.5c
+m10 NO  0.93-0.99  first60 n= 260 win 0.965 cost 0.966 holdROI -0.011 scalp -2.53c | last40 n= 157 win 0.975 cost 0.967 holdROI -0.003 scalp -2.22c
+m11 YES 0.05-0.15  first60 n= 224 win 0.098 cost 0.095 holdROI -0.061 scalp -3.59c | last40 n= 139 win 0.065 cost 0.088 holdROI -0.341 scalp -3.13c
+m11 YES 0.15-0.30  first60 n= 208 win 0.216 cost 0.217 holdROI -0.079 scalp -5.56c | last40 n= 146 win 0.192 cost 0.215 holdROI -0.176 scalp -6.23c
+m11 YES 0.30-0.50  first60 n= 190 win 0.447 cost 0.395 holdROI +0.078 scalp -3.18c | last40 n= 139 win 0.360 cost 0.394 holdROI -0.132 scalp -3.36c
+m11 YES 0.50-0.70  first60 n= 185 win 0.551 cost 0.593 holdROI -0.100 scalp -5.52c | last40 n= 152 win 0.586 cost 0.594 holdROI -0.046 scalp -2.02c
+m11 YES 0.70-0.85  first60 n= 192 win 0.729 cost 0.775 holdROI -0.081 scalp -7.02c | last40 n= 124 win 0.774 cost 0.773 holdROI -0.022 scalp -5.07c
+m11 YES 0.85-0.93  first60 n= 154 win 0.890 cost 0.890 holdROI -0.012 scalp -2.2c | last40 n= 107 win 0.841 cost 0.890 holdROI -0.065 scalp -1.97c
+m11 YES 0.93-0.99  first60 n= 231 win 0.970 cost 0.965 holdROI -0.005 scalp -1.76c | last40 n= 159 win 0.981 cost 0.964 holdROI +0.008 scalp -1.58c
+m11 NO  0.05-0.15  first60 n= 189 win 0.095 cost 0.093 holdROI -0.078 scalp -3.03c | last40 n= 135 win 0.096 cost 0.092 holdROI -0.056 scalp -3.02c
+m11 NO  0.15-0.30  first60 n= 198 win 0.232 cost 0.216 holdROI -0.007 scalp -1.79c | last40 n= 125 win 0.208 cost 0.215 holdROI -0.105 scalp -3.63c
+m11 NO  0.30-0.50  first60 n= 185 win 0.427 cost 0.395 holdROI +0.030 scalp -4.31c | last40 n= 153 win 0.418 cost 0.393 holdROI +0.012 scalp -6.86c
+m11 NO  0.50-0.70  first60 n= 194 win 0.546 cost 0.595 holdROI -0.112 scalp -5.43c | last40 n= 138 win 0.609 cost 0.590 holdROI -0.003 scalp -5.36c
+m11 NO  0.70-0.85  first60 n= 197 win 0.761 cost 0.777 holdROI -0.042 scalp -3.41c | last40 n= 135 win 0.770 cost 0.770 holdROI -0.024 scalp -3.48c
+m11 NO  0.85-0.93  first60 n= 195 win 0.892 cost 0.893 holdROI -0.011 scalp -1.11c | last40 n= 119 win 0.924 cost 0.890 holdROI +0.027 scalp -1.65c
+m11 NO  0.93-0.99  first60 n= 265 win 0.974 cost 0.966 holdROI -0.003 scalp -1.49c | last40 n= 169 win 0.959 cost 0.966 holdROI -0.018 scalp -2.0c
+m12 YES 0.05-0.15  first60 n= 197 win 0.071 cost 0.090 holdROI -0.288 scalp -3.2c | last40 n= 120 win 0.075 cost 0.092 holdROI -0.265 scalp -2.85c
+m12 YES 0.15-0.30  first60 n= 166 win 0.217 cost 0.213 holdROI -0.058 scalp -3.26c | last40 n=  96 win 0.198 cost 0.213 holdROI -0.143 scalp -4.69c
+m12 YES 0.30-0.50  first60 n= 132 win 0.409 cost 0.392 holdROI -0.008 scalp -1.82c | last40 n= 119 win 0.328 cost 0.395 holdROI -0.209 scalp -9.95c
+m12 YES 0.50-0.70  first60 n= 167 win 0.581 cost 0.600 holdROI -0.063 scalp -3.65c | last40 n= 108 win 0.620 cost 0.600 holdROI -0.000 scalp -3.48c
+m12 YES 0.70-0.85  first60 n= 147 win 0.762 cost 0.774 holdROI -0.039 scalp -3.78c | last40 n= 119 win 0.697 cost 0.773 holdROI -0.118 scalp -7.58c
+m12 YES 0.85-0.93  first60 n= 138 win 0.899 cost 0.894 holdROI -0.006 scalp -1.98c | last40 n= 100 win 0.900 cost 0.891 holdROI -0.002 scalp -4.37c
+m12 YES 0.93-0.99  first60 n= 221 win 0.977 cost 0.968 holdROI -0.001 scalp -1.8c | last40 n= 149 win 0.973 cost 0.967 holdROI -0.004 scalp -1.9c
+m12 NO  0.05-0.15  first60 n= 162 win 0.068 cost 0.092 holdROI -0.336 scalp -3.13c | last40 n= 112 win 0.080 cost 0.091 holdROI -0.207 scalp -2.89c
+m12 NO  0.15-0.30  first60 n= 155 win 0.226 cost 0.219 holdROI -0.048 scalp -4.17c | last40 n= 125 win 0.264 cost 0.215 holdROI +0.135 scalp -0.21c
+m12 NO  0.30-0.50  first60 n= 164 win 0.415 cost 0.392 holdROI +0.005 scalp -4.85c | last40 n= 116 win 0.397 cost 0.390 holdROI -0.033 scalp -5.37c
+m12 NO  0.50-0.70  first60 n= 130 win 0.585 cost 0.592 holdROI -0.044 scalp -7.44c | last40 n= 108 win 0.657 cost 0.594 holdROI +0.072 scalp 2.1c
+m12 NO  0.70-0.85  first60 n= 154 win 0.753 cost 0.776 holdROI -0.051 scalp -4.38c | last40 n=  94 win 0.777 cost 0.767 holdROI -0.012 scalp -3.38c
+m12 NO  0.85-0.93  first60 n= 164 win 0.890 cost 0.893 holdROI -0.014 scalp -3.31c | last40 n= 103 win 0.864 cost 0.891 holdROI -0.041 scalp -2.76c
+m12 NO  0.93-0.99  first60 n= 295 win 0.959 cost 0.967 holdROI -0.018 scalp -2.34c | last40 n= 171 win 0.971 cost 0.966 holdROI -0.006 scalp -2.34c
+m13 YES 0.05-0.15  first60 n= 129 win 0.101 cost 0.087 holdROI +0.035 scalp -2.61c | last40 n=  98 win 0.092 cost 0.088 holdROI -0.061 scalp -1.94c
+m13 YES 0.15-0.30  first60 n= 106 win 0.208 cost 0.208 holdROI -0.077 scalp -2.33c | last40 n=  87 win 0.218 cost 0.216 holdROI -0.064 scalp -6.41c
+m13 YES 0.30-0.50  first60 n= 120 win 0.358 cost 0.403 holdROI -0.154 scalp -5.76c | last40 n=  80 win 0.362 cost 0.390 holdROI -0.115 scalp -5.31c
+m13 YES 0.50-0.70  first60 n= 112 win 0.527 cost 0.608 holdROI -0.161 scalp -7.25c | last40 n=  76 win 0.539 cost 0.593 holdROI -0.120 scalp -6.11c
+m13 YES 0.70-0.85  first60 n= 114 win 0.772 cost 0.775 holdROI -0.027 scalp -3.17c | last40 n=  78 win 0.744 cost 0.772 holdROI -0.060 scalp -7.0c
+m13 YES 0.85-0.93  first60 n= 100 win 0.880 cost 0.894 holdROI -0.027 scalp -2.21c | last40 n=  83 win 0.916 cost 0.892 holdROI +0.015 scalp -3.9c
+m13 YES 0.93-0.99  first60 n= 197 win 0.990 cost 0.967 holdROI +0.013 scalp -1.78c | last40 n= 133 win 0.970 cost 0.966 holdROI -0.006 scalp -1.04c
+m13 NO  0.05-0.15  first60 n= 133 win 0.098 cost 0.091 holdROI -0.031 scalp -2.17c | last40 n= 104 win 0.096 cost 0.088 holdROI -0.022 scalp 0.29c
+m13 NO  0.15-0.30  first60 n= 107 win 0.206 cost 0.214 holdROI -0.111 scalp -3.92c | last40 n=  85 win 0.212 cost 0.216 holdROI -0.092 scalp -1.9c
+m13 NO  0.30-0.50  first60 n= 124 win 0.435 cost 0.382 holdROI +0.084 scalp -2.75c | last40 n=  75 win 0.400 cost 0.392 holdROI -0.028 scalp -3.28c
+m13 NO  0.50-0.70  first60 n= 112 win 0.643 cost 0.587 holdROI +0.058 scalp -1.72c | last40 n=  78 win 0.641 cost 0.593 holdROI +0.046 scalp -4.18c
+m13 NO  0.70-0.85  first60 n= 103 win 0.748 cost 0.779 holdROI -0.061 scalp -6.71c | last40 n=  83 win 0.783 cost 0.769 holdROI -0.006 scalp 0.79c
+m13 NO  0.85-0.93  first60 n=  93 win 0.882 cost 0.890 holdROI -0.021 scalp -1.64c | last40 n=  72 win 0.833 cost 0.888 holdROI -0.072 scalp -3.02c
+m13 NO  0.93-0.99  first60 n= 258 win 0.957 cost 0.968 holdROI -0.021 scalp -2.23c | last40 n= 150 win 0.953 cost 0.966 holdROI -0.023 scalp -4.51c
