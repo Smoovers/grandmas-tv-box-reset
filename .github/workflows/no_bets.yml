@@ -1,0 +1,41 @@
+name: soccer_no_bets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q scikit-learn==1.9.1 pandas numpy joblib scipy
+      - uses: actions/cache/restore@v4
+        with: {path: backtest/cache, key: bt-cache-v1-none, restore-keys: "bt-cache-v1-"}
+      - name: Build Oct + Nov soccer timelines
+        run: |
+          WIN_START=2026-11-01 WIN_DAYS=30 SUF=_nov python3 backtest/make_timelines.py
+          WIN_START=2026-10-01 WIN_DAYS=31 SUF=_oct python3 backtest/make_timelines.py
+      - name: Soccer YES-only vs YES+NO (home not win, away not win, no draw)
+        run: |
+          S="CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 ONLY=soccer"
+          for w in dec:_:2026-11-28 nov:_nov:2026-11-01 oct:_oct:2026-10-01; do
+            n=${w%%:*}; r=${w#*:}; suf=${r%%:*}; ws=${r#*:}; [ "$suf" = "_" ] && suf=""
+            for m in profits_only hold; do
+              for nb in 0 1; do
+                env TAG=no_${n}_${m}_nb$nb EXIT_MODE=$m NO_BETS=$nb SUF=$suf WIN_START=$ws $S python3 backtest/run_backtest.py || true
+              done
+            done
+          done
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: backtest/cache, key: "bt-cache-v1-no-${{ github.run_id }}"}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add backtest/results_no_*.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "NO-bet results" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
