@@ -112,3 +112,7 @@ Features (Coinbase 1-min): momentum 1/5/15/30m, RSI, breakout vs 30m high/low, m
 - minute 6: mid 0.1715; mid+TA +0.0019; TA only +0.0157; fair-z +0.0044
 - minute 9: mid 0.1378; mid+TA +0.0012; TA only +0.0287; fair-z +0.0046
 Every combination is worse than Kalshi's own price out of time. Fitted TA coefficients are small and flip sign between minutes (m15: -0.32/-0.27/-0.09). Conclusion: 1-minute-chart patterns on Coinbase do not predict the 15m outcome beyond what Kalshi already prices in. Not tested: order book / trade flow, funding/perp data, cross-exchange lead-lag at sub-minute resolution, scheduled-event times.
+
+## Sun Dec 20, ~4:40 AM PT - ESPN model, two seasons (8,411 matches, Aug 2024-Dec 2026; train 5,967, test 2,356 from 2026-03-14)
+Logistic out-of-time log loss: Elo only 0.9872; +goals/shots 0.9797 (-0.0075); +possession/passing 0.9802 (-0.0071); +lineup absences/continuity 0.9781 (-0.0091); +formation/rest/congestion/goal timing 0.9792 (-0.0080). Base rate 1.0684.
+Read: with double the data the extra information is a consistent -0.007 to -0.009, larger than noise (about 0.003) but still small. Caveat: Elo here only has one season of warm-up (starts 1500 in Aug 2024), so part of the gain is just better strength estimates, not new football insight. The yardstick gap to the books (about 0.02) is not closed. Next: seed Elo from the 2018+ Transfermarkt history, add xG and injury news.
