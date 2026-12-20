@@ -1,0 +1,66 @@
+# Experiment log (everything, good and bad)
+
+Fake-money replays on Kalshi sports markets. Paper only. Nothing here places a trade.
+Target set by Jacob: very large ROI on short windows, laddering up (2 wk, 4 wk, 2 mo, 3 mo, 6 mo, 1 yr).
+Rule I follow: a change only counts if it fixes a real error. Anything tuned on a window is retested on a window it never saw.
+
+## Bugs found and fixed
+| # | What went wrong | Effect | Fix |
+|---|---|---|---|
+| 1 | Live engine lost the pregame line once a game started (Seahawks at Eagles) | Fake 36-pt edge, false Eagles 62% alert | Require a pregame line, add 20-pt model/market gap guard, NHL/MLB late-game only |
+| 2 | NBA spread sign inverted | NBA model wrong way round | Retrained with positive = home favored, refit sigma 11.9 |
+| 3 | Replay never settled positions | $100 -> $100 meaningless | Settle remaining at end |
+| 4 | Settlement needed t > end + step, never true | Exposure cap filled after 12 trades, Dec 1-4 only | Settle at t >= end |
+| 5 | Kalshi 429 rate limits | Runs died | Paced requests + retry |
+| 6 | Kelly sizing divided by zero at prices near 99c | Run crashed after 80 min | Skip when cost >= 0.995 |
+| 7 | Every rerun re-downloaded Kalshi history (80 min) | Slow iteration | Cache downloads |
+| 8 | Pregame entries had no live clock | Crash (IndexError) | Use "pregame" label |
+| 9 | Suspected soccer rating leakage | None found: soccer data ends May 2026 | No change needed |
+
+## Results so far (fake $100, soccer/NHL/NFL/NBA as noted)
+### December replay, all four sports, 5% sizing
+- Overall +39%. Soccer +42, NHL +19, NBA -1, NFL -21.
+- Sizes: 2% +14%, 5% +39%, 10% +49%, 20% +21% (worst drop 79%).
+- Jacob's rule (60% when sure, 10% when unsure): -42%, drop 96%. All-in under $20: -91%.
+- Trust Kalshi more in US sports: no improvement. Gap caps (12 pts / 10 pts): NFL/NBA/NHL stayed negative; 10-pt cap removed all US trades.
+- Lesson: Kalshi beats my model on NFL, NBA, NHL (log loss 0.396 vs 0.417 NFL; 0.503 vs 0.515 NBA; 0.360 vs 0.371 NHL). Live trading of those is off.
+
+### Pregame + live (NFL/NBA, December)
+- Live-only $78. Pregame entry on spread-implied line: 0 trades under a 10-pt gap, $80 at 20 pts. No added value; Kalshi pregame already matches the spread.
+
+### Exit rules (soccer + NHL, 5%, YES bets only, no liquidity limit)
+| Rule | Oct | Nov | Dec |
+|---|---|---|---|
+| current model rule | +38 | +8 | +73 |
+| never sell | +60 | +241 | +16 |
+| sell only to cut losses | +50 | +206 | +43 |
+| sell only to take profits | +39 | +58 | +66 |
+All positive in all three months, but with no liquidity limit (optimistic fills).
+
+### NO bets (soccer, no liquidity limit)
+YES-only vs YES+NO improved 4 of 6 cases; December most. No-draw bets won 55 of 58 (95%) - almost certainly stale prices, not real.
+
+### Liquidity-limited sweep (soccer, YES+NO, sell only to cut losses, bets capped at 25% of last 2 minutes of traded volume)
+| Setup | Oct | Nov | Dec | Worst | Drop |
+|---|---|---|---|---|---|
+| base 5% | -27 | -9 | +298 | -27 | 66% |
+| edge 12 pts | -15 | +70 | +91 | -15 | 34% |
+| strict, 10% | -59 | -18 | +102 | -59 | 72% |
+| strict, 15% | -67 | -13 | +139 | -67 | 82% |
+| strict 10%, no liquidity limit | -48 | +102 | +356 | -48 | 65% |
+Finding: no setup profitable in all three months once fills are realistic. Bigger bets made bad months worse.
+
+### Factors test (241k soccer matches, out of time 2023+)
+Form, goal-diff form, home/away split, head-to-head, rest days added nothing beyond the sportsbook price (log loss change within +/-0.0001). Injuries not testable with this data.
+- Sportsbooks slightly under-rate heavy home favorites (about 3-4 pts at 65%+ implied); after fees it is a ~0-3 pt effect.
+
+### Board search (Sat Dec 19, 11:30 PM PT)
+67 games, 6 sides each (home/away/draw YES and NO). Best edge after fees: +0.9 pts (Eredivisie). Nothing over the 4-pt alert line. NEC and Celtic wins were -4.2 and -4.8 pts.
+
+## Open items
+- Soccer live forward test with REAL bid/ask and depth from the order book (not last trade). Paper only.
+- Goals (over/under) and prop pricing: not built.
+- Real sportsbook line history for NFL/NBA pregame backtests: not available.
+
+## Honest status
+Best realistic result so far is roughly break-even to modest. Nothing is near the target. I will keep adding rows here for every run, including failures.
