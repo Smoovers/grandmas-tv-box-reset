@@ -153,7 +153,7 @@ def main():
             if streak[k]>=PERSIST and k not in entered and n>=1 and exposure+n*ask<=OPEN_FRAC*roll and cash>=n*ask+n*S.fee(ask) and day_pnl.get(day,0)>-STOP_FRAC*roll:
                 entered.add(k); cash-=n*ask+n*S.fee(ask) -0  # pay price now; fee tracked in pnl
                 cash+=n*S.fee(ask)  # fee is deducted at settlement in pnl; keep cash simple
-                open_pos.append(dict(gid=gid,side=side,label=g["home_name"] if side=="home" else g["away_name"],sport=g["sport"],ask=round(ask,2),wp=round(ps,3),n=n,fee=S.fee(ask),t=t.isoformat(timespec="seconds"),day=day,sd_clock=w[-1][0].isoformat(timespec="seconds")))
+                open_pos.append(dict(gid=gid,side=side,label=g["home_name"] if side=="home" else g["away_name"],sport=g["sport"],ask=round(ask,2),wp=round(ps,3),n=n,fee=S.fee(ask),t=t.isoformat(timespec="seconds"),day=day,sd_clock=(w[-1][0].isoformat(timespec="seconds") if w else "pregame")))
     # settle anything still open at the end of the replay (all games here are finished)
     for p in list(open_pos):
         hw=info[p["gid"]][5]; won=(p["side"]=="home" and hw=="H") or (p["side"]=="away" and hw=="A"); pnl=p["n"]*((1-p["ask"]) if won else -p["ask"])-p["fee"]*p["n"]
