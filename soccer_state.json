@@ -1,6 +1,70 @@
 {
- "bank": 47.0,
- "closed": [],
+ "bank": 44.27,
+ "closed": [
+  {
+   "anchored_fair": 0.8471,
+   "ask": 0.75,
+   "bid_at_entry": 0.74,
+   "exit": "sold @0.74 min 23",
+   "fair": 0.9131,
+   "fee": 0.02,
+   "final": "0-0",
+   "game": "eng.1:401879198",
+   "kick": "2026-12-20T14:00Z",
+   "kind": "no",
+   "label": "NO Everton",
+   "minute": 22,
+   "n": 3,
+   "phase": "live",
+   "pnl": -0.15,
+   "result": "CUT",
+   "settles_on": "A",
+   "t": "2026-12-20T14:21:46+00:00",
+   "ticker": "KXEPLGAME-26DEC20NFOEVE-EVE"
+  },
+  {
+   "anchored_fair": 0.6854,
+   "ask": 0.61,
+   "bid_at_entry": 0.6,
+   "exit": "sold @0.37 min 55",
+   "fair": 0.756,
+   "fee": 0.02,
+   "final": "1-0",
+   "game": "ned.1:401875504",
+   "kick": "2026-12-20T13:30Z",
+   "kind": "no",
+   "label": "NO SC Cambuur",
+   "minute": 29,
+   "n": 3,
+   "phase": "live",
+   "pnl": -0.84,
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-20T14:00:46+00:00",
+   "ticker": "KXEREDIVISIEGAME-26DEC20CAMGRO-CAM"
+  },
+  {
+   "anchored_fair": 0.6852,
+   "ask": 0.61,
+   "bid_at_entry": 0.6,
+   "exit": "sold @0.06 min 69",
+   "fair": 0.7556,
+   "fee": 0.02,
+   "final": "1-2",
+   "game": "ita.1:401875118",
+   "kick": "2026-12-20T14:00Z",
+   "kind": "yes",
+   "label": "Venezia YES",
+   "minute": 25,
+   "n": 3,
+   "phase": "live",
+   "pnl": -1.74,
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-20T14:25:46+00:00",
+   "ticker": "KXSERIEAGAME-26DEC20VENMON-VEN"
+  }
+ ],
  "open": {
   "KXBUNDESLIGAGAME-26DEC20UNITSG-TSG": {
    "ask": 0.46,
@@ -16,6 +80,23 @@
    "settles_on": "A",
    "t": "2026-12-20T10:31:34+00:00",
    "ticker": "KXBUNDESLIGAGAME-26DEC20UNITSG-TSG"
+  },
+  "KXLALIGAGAME-26DEC20RCCATM-RCC": {
+   "anchored_fair": 0.264,
+   "ask": 0.2,
+   "bid_at_entry": 0.19,
+   "fair": 0.3468,
+   "fee": 0.02,
+   "game": "esp.1:401882764",
+   "kick": "2026-12-20T15:15Z",
+   "kind": "yes",
+   "label": "Celta Vigo YES",
+   "minute": 14,
+   "n": 4,
+   "phase": "live",
+   "settles_on": "H",
+   "t": "2026-12-20T15:28:46+00:00",
+   "ticker": "KXLALIGAGAME-26DEC20RCCATM-RCC"
   },
   "KXSUPERLIGGAME-26DEC20BESRIZ-BES": {
    "ask": 0.27,
@@ -33,10 +114,32 @@
    "ticker": "KXSUPERLIGGAME-26DEC20BESRIZ-BES"
   }
  },
- "samples": 1634,
+ "samples": 4159,
  "seen": {
+  "bel.1:401878907": {
+   "lastlog": 1797782463.1191225,
+   "streak": {
+    "Draw YES": 0,
+    "KAA Gent YES": 0,
+    "KVC Westerlo YES": 0,
+    "NO Draw": 0,
+    "NO KAA Gent": 0,
+    "NO KVC Westerlo": 0
+   }
+  },
+  "bel.1:401878908": {
+   "lastlog": 1797782463.1185153,
+   "streak": {
+    "Club Brugge YES": 0,
+    "Draw YES": 0,
+    "NO Club Brugge": 0,
+    "NO Draw": 0,
+    "NO Union St.-Gilloise": 0,
+    "Union St.-Gilloise YES": 0
+   }
+  },
   "bel.1:401878910": {
-   "lastlog": 1797764327.8090227,
+   "lastlog": 1797776943.4019766,
    "streak": {
     "Anderlecht YES": 0,
     "Draw YES": 0,
@@ -47,7 +150,7 @@
    }
   },
   "eng.1:401878738": {
-   "lastlog": 1797764327.4145763,
+   "lastlog": 1797782221.9670777,
    "streak": {
     "Crystal Palace YES": 0,
     "Draw YES": 0,
@@ -58,7 +161,7 @@
    }
   },
   "eng.1:401878739": {
-   "lastlog": 1797764327.4125156,
+   "lastlog": 1797782041.8416193,
    "streak": {
     "Brighton & Hove Albion YES": 0,
     "Draw YES": 0,
@@ -69,7 +172,7 @@
    }
   },
   "eng.1:401879198": {
-   "lastlog": 1797764327.413589,
+   "lastlog": 1797782282.0685203,
    "streak": {
     "Draw YES": 0,
     "Everton YES": 0,
@@ -80,7 +183,7 @@
    }
   },
   "eng.1:401879204": {
-   "lastlog": 1797764327.4155636,
+   "lastlog": 1797782462.167599,
    "streak": {
     "Arsenal YES": 0,
     "Draw YES": 0,
@@ -91,7 +194,7 @@
    }
   },
   "esp.1:401882759": {
-   "lastlog": 1797764327.4500256,
+   "lastlog": 1797778562.376648,
    "streak": {
     "Draw YES": 0,
     "M\u00e1laga YES": 0,
@@ -101,19 +204,41 @@
     "Rayo Vallecano YES": 0
    }
   },
+  "esp.1:401882761": {
+   "lastlog": 1797782462.268703,
+   "streak": {
+    "Draw YES": 0,
+    "Getafe YES": 0,
+    "Levante YES": 0,
+    "NO Draw": 0,
+    "NO Getafe": 0,
+    "NO Levante": 0
+   }
+  },
   "esp.1:401882764": {
-   "lastlog": 1797764327.4511888,
+   "lastlog": 1797782462.2676098,
    "streak": {
     "Atl\u00e9tico Madrid YES": 0,
-    "Celta Vigo YES": 0,
+    "Celta Vigo YES": 2,
     "Draw YES": 0,
     "NO Atl\u00e9tico Madrid": 0,
     "NO Celta Vigo": 0,
     "NO Draw": 0
    }
   },
+  "esp.1:401882766": {
+   "lastlog": 1797782462.2681959,
+   "streak": {
+    "Alav\u00e9s YES": 0,
+    "Draw YES": 0,
+    "Elche YES": 0,
+    "NO Alav\u00e9s": 0,
+    "NO Draw": 0,
+    "NO Elche": 0
+   }
+  },
   "ger.1:401884694": {
-   "lastlog": 1797764327.478033,
+   "lastlog": 1797782462.3108397,
    "streak": {
     "1. FC Union Berlin YES": 0,
     "Draw YES": 0,
@@ -124,7 +249,7 @@
    }
   },
   "ger.1:401884697": {
-   "lastlog": 1797764327.4770534,
+   "lastlog": 1797782462.3101425,
    "streak": {
     "Draw YES": 0,
     "NO Draw": 0,
@@ -134,8 +259,19 @@
     "VfB Stuttgart YES": 0
    }
   },
+  "ita.1:401874777": {
+   "lastlog": 1797782462.360579,
+   "streak": {
+    "Atalanta YES": 0,
+    "Draw YES": 0,
+    "NO Atalanta": 0,
+    "NO Draw": 0,
+    "NO Napoli": 0,
+    "Napoli YES": 0
+   }
+  },
   "ita.1:401874785": {
-   "lastlog": 1797764327.5316055,
+   "lastlog": 1797782162.0096784,
    "streak": {
     "Cagliari YES": 0,
     "Draw YES": 0,
@@ -146,7 +282,7 @@
    }
   },
   "ita.1:401874836": {
-   "lastlog": 1797764327.5307114,
+   "lastlog": 1797773228.626797,
    "streak": {
     "Bologna YES": 0,
     "Draw YES": 0,
@@ -156,8 +292,19 @@
     "NO Fiorentina": 0
    }
   },
+  "ita.1:401875045": {
+   "lastlog": 1797782462.3599477,
+   "streak": {
+    "Draw YES": 0,
+    "Genoa YES": 0,
+    "NO Draw": 0,
+    "NO Genoa": 0,
+    "NO Udinese": 0,
+    "Udinese YES": 0
+   }
+  },
   "ita.1:401875118": {
-   "lastlog": 1797764327.5324788,
+   "lastlog": 1797781982.1032023,
    "streak": {
     "Draw YES": 0,
     "Monza YES": 0,
@@ -168,7 +315,7 @@
    }
   },
   "ned.1:401875504": {
-   "lastlog": 1797764327.6473901,
+   "lastlog": 1797780362.5648553,
    "streak": {
     "Draw YES": 0,
     "FC Groningen YES": 0,
@@ -178,8 +325,19 @@
     "SC Cambuur YES": 0
    }
   },
+  "ned.1:401875505": {
+   "lastlog": 1797782462.7774453,
+   "streak": {
+    "Draw YES": 0,
+    "NO Draw": 0,
+    "NO PEC Zwolle": 0,
+    "NO PSV Eindhoven": 0,
+    "PEC Zwolle YES": 0,
+    "PSV Eindhoven YES": 0
+   }
+  },
   "ned.1:401875506": {
-   "lastlog": 1797764327.6434278,
+   "lastlog": 1797772143.4043782,
    "streak": {
     "ADO Den Haag YES": 0,
     "Draw YES": 0,
@@ -190,7 +348,7 @@
    }
   },
   "por.1:401885361": {
-   "lastlog": 1797764327.6843572,
+   "lastlog": 1797782462.8363562,
    "streak": {
     "C.D. Nacional YES": 0,
     "Draw YES": 0,
@@ -201,7 +359,7 @@
    }
   },
   "sco.1:401878304": {
-   "lastlog": 1797764327.7586646,
+   "lastlog": 1797782463.060564,
    "streak": {
     "Draw YES": 0,
     "Heart of Midlothian YES": 0,
@@ -212,7 +370,7 @@
    }
   },
   "sco.1:401878308": {
-   "lastlog": 1797764327.7558382,
+   "lastlog": 1797774603.8245394,
    "streak": {
     "Aberdeen YES": 0,
     "Celtic YES": 0,
@@ -223,7 +381,7 @@
    }
   },
   "tur.1:401888214": {
-   "lastlog": 1797764327.715637,
+   "lastlog": 1797778502.5467954,
    "streak": {
     "Draw YES": 0,
     "Gaziantep FK YES": 0,
@@ -234,7 +392,7 @@
    }
   },
   "tur.1:401888215": {
-   "lastlog": 1797764327.7174373,
+   "lastlog": 1797782342.7123902,
    "streak": {
     "Besiktas YES": 0,
     "Caykur Rizespor YES": 0,
