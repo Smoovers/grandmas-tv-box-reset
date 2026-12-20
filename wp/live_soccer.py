@@ -156,7 +156,8 @@ def run(minutes):
                     seen["lastlog"] = time.time(); state["samples"] += 1
                     with open(LOG_F, "a") as f:
                         f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=gid, ph=phase, min=minute, sc=f"{hs}-{as_}",
-                            sides=[[l, round(p_, 4), a, b] for l, p_, a, b, _, _, _ in rows])) + "\n")
+                            sides=[[l, round(p_, 4), a, b] for l, p_, a, b, _, _, _ in rows],
+                            depth={m_["ticker"][-6:]: {k_: v_ for k_, v_ in m_.items() if "size" in k_ or "liquidity" in k_ or k_ in ("volume_24h_fp", "open_interest_fp")} for m_ in mk.values()})) + "\n")
                 held = [p for p in state["open"].values() if p["game"] == gid]
                 for label, fair, ask, bid, tk, kind, code in rows:
                     if ask is None or bid is None: continue
