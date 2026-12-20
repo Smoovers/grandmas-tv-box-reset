@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys
 import scanner as S
 BASE="https://api.elections.kalshi.com/trade-api/v2"
 BANK0=100.0
-TAG=os.environ.get('TAG','base'); CAP_FRAC=float(os.environ.get('CAP_FRAC','0.02')); KELLY_FRAC=float(os.environ.get('KELLY_FRAC','0.25')); OPEN_FRAC=float(os.environ.get('OPEN_FRAC','0.20')); STOP_FRAC=float(os.environ.get('STOP_FRAC','0.05'))
+TAG=os.environ.get('TAG','base'); CAP_FRAC=float(os.environ.get('CAP_FRAC','0.02')); KELLY_FRAC=float(os.environ.get('KELLY_FRAC','0.25')); OPEN_FRAC=float(os.environ.get('OPEN_FRAC','0.20')); STOP_FRAC=float(os.environ.get('STOP_FRAC','0.05')); SURE_EDGE=float(os.environ.get('SURE_EDGE','0')); SURE_FRAC=float(os.environ.get('SURE_FRAC','0.6')); UNSURE_FRAC=float(os.environ.get('UNSURE_FRAC','0.1'))
 MIN_EDGE=0.08; MIN_ASK,MAX_ASK=0.10,0.90; PERSIST=2; MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
 NAMES={"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LA":"Los Angeles Rams","LAC":"Los Angeles Chargers","LV":"Las Vegas Raiders","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SEA":"Seattle Seahawks","SF":"San Francisco 49ers","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
 def kget(u):
@@ -135,7 +135,7 @@ def main():
             k=(gid,side); streak[k]=streak.get(k,0)+1 if e>=MIN_EDGE else 0
             exposure=sum(p["n"]*p["ask"] for p in open_pos)
             cost=ask+S.fee(ask); kelly=max((ps-cost)/(1-cost),0.0) if cost<0.995 else 0.0                       # full-Kelly fraction of bankroll
-            roll=BANK0+sum(q["pnl"] for q in trades_log); stake=min(CAP_FRAC*roll, KELLY_FRAC*kelly*roll); n=int(stake//ask)
+            roll=BANK0+sum(q["pnl"] for q in trades_log); stake=(min(CAP_FRAC*roll, KELLY_FRAC*kelly*roll) if SURE_EDGE<=0 else ((SURE_FRAC if e>=SURE_EDGE else UNSURE_FRAC)*roll)); n=int(stake//ask)
             if streak[k]>=PERSIST and k not in entered and n>=1 and exposure+n*ask<=OPEN_FRAC*roll and cash>=n*ask+n*S.fee(ask) and day_pnl.get(day,0)>-STOP_FRAC*roll:
                 entered.add(k); cash-=n*ask+n*S.fee(ask) -0  # pay price now; fee tracked in pnl
                 cash+=n*S.fee(ask)  # fee is deducted at settlement in pnl; keep cash simple
@@ -154,7 +154,7 @@ def main():
              games_replayed=len(sched),same_entries_held_to_end_pnl=hold_total,exits={k:dict(n=v[0],pnl_exit=round(v[1],2),pnl_if_held=round(v[2],2)) for k,v in by_reason.items()},by_sport={k:dict(games=sum(1 for x in sched if x[0]['sport']==k),trades=sum(1 for p in trades_log if p['sport']==k),pnl=round(sum(p['pnl'] for p in trades_log if p['sport']==k),2),logloss_model=round(v[0]/v[2],4),logloss_market=round(v[1]/v[2],4)) for k,v in sp_ll.items()},samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
     eq=BANK0; pk=BANK0; dd=0.0
     for p_ in sorted(trades_log,key=lambda z:z["t"]): eq+=p_["pnl"]; pk=max(pk,eq); dd=max(dd,(pk-eq)/pk)
-    out.update(tag=TAG,cap_frac=CAP_FRAC,kelly_frac=KELLY_FRAC,open_frac=OPEN_FRAC,stop_frac=STOP_FRAC,max_drawdown=round(dd,3))
+    out.update(tag=TAG,cap_frac=CAP_FRAC,kelly_frac=KELLY_FRAC,open_frac=OPEN_FRAC,stop_frac=STOP_FRAC,max_drawdown=round(dd,3),sure_edge=SURE_EDGE)
     json.dump(out,open(os.path.join(HERE,"results_"+TAG+".json"),"w"),indent=1)
     print(json.dumps({k:v for k,v in out.items() if k!="trade_list"},indent=1))
     for p in trades_log: print(f"  {p['t'][:16]} {p['label']:24s} ask {p['ask']:.2f} model {p['wp']:.0%} x{p['n']} -> {p['result']} {p['pnl']:+.2f}  [{p['gid']}]")
