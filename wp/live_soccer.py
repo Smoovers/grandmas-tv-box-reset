@@ -196,7 +196,8 @@ def run(minutes):
                     e_ = S.edge(fair, ask) if ok else -1
                     seen["streak"][label] = seen["streak"].get(label, 0) + 1 if e_ >= MIN_EDGE else 0
                     if seen["streak"][label] >= PERSIST and not any(c_["ticker"] == tk and c_["label"] == label for c_ in state["closed"]):
-                        stake = STAKE_FRAC * state["bank"]; n = max(int(stake // (ask + S.fee(ask))), 1)
+                        cost_ = ask + S.fee(ask); kf = min(0.25 * 0.6 * max(fair - cost_, 0.0) / (1 - cost_), STAKE_FRAC)    # quarter Kelly on a 0.6-haircut edge, capped at 5%
+                        stake = kf * state["bank"]; n = max(int(stake // cost_), 1)
                         settles_on = code
                         pos = dict(ticker=tk, game=gid, label=label, kind=kind, ask=ask, bid_at_entry=bid, fair=round(fair, 4), n=n, fee=S.fee(ask),
                                    phase=phase, minute=minute, t=now.isoformat(timespec="seconds"), settles_on=settles_on,
