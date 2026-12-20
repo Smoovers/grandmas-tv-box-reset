@@ -54,6 +54,12 @@ def rating(lg, name):
     return elo[t[m[0]]] if m else None
 
 
+def best_ob(ob, side):
+    o = ob.get("orderbook_fp") or ob.get("orderbook") or {}; a = o.get(side) or o.get(side + "_dollars")
+    try: return max(float(x[0]) for x in a) if a else None
+    except Exception: return None
+
+
 def probs(l1, l2, minute, g1, g2):
     m = int(min(max(minute, 0), 90)); f = 1.0 if m <= 0 else 1 - F[m - 1]; k = np.arange(13)
     M2 = np.outer(poisson.pmf(k, l1 * f), poisson.pmf(k, l2 * f)); d = (g1 - g2) + k[:, None] - k[None, :]
@@ -201,6 +207,13 @@ def run(minutes):
                     e_ = S.edge(fair, ask) if ok else -1
                     seen["streak"][label] = seen["streak"].get(label, 0) + 1 if e_ >= MIN_EDGE else 0
                     if seen["streak"][label] >= PERSIST and not any(c_["ticker"] == tk and c_["label"] == label for c_ in state["closed"]):
+                        try:                                                                    # REST quotes can be stale: re-price on the real orderbook before entering
+                            ob = S.get_json(S.KALSHI + f"/markets/{tk}/orderbook"); oyb, onb = best_ob(ob, "yes"), best_ob(ob, "no")
+                        except Exception: oyb = onb = None
+                        if oyb is None or onb is None: continue
+                        ask_o, bid_o = ((1 - onb), oyb) if kind == "yes" else ((1 - oyb), onb)
+                        if S.edge(fair, ask_o) < MIN_EDGE or ask_o > MAX_ASK: seen["streak"][label] = 0; print(f"  skip {label}: orderbook ask {ask_o:.2f} vs REST {ask:.2f}"); continue
+                        ask, bid = ask_o, bid_o
                         cost_ = ask + S.fee(ask); kf = min(0.25 * 0.6 * max(fair - cost_, 0.0) / (1 - cost_), STAKE_FRAC)    # quarter Kelly on a 0.6-haircut edge, capped at 5%
                         stake = kf * state["bank"]; n = max(int(stake // cost_), 1)
                         settles_on = code

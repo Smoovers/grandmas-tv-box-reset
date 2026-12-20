@@ -10,6 +10,10 @@ import scanner as S
 LOG = os.path.join(ROOT, "btc_rule_log.jsonl"); ST = os.path.join(ROOT, "btc_rule_state.json")
 def fee(p): return math.ceil(0.07 * p * (1 - p) * 100 - 1e-9) / 100
 RULES = {"A": dict(minute=10, lo=0.05, hi=0.15), "B": dict(minute=9, lo=0.70, hi=0.85)}
+def best(ob, side):
+    o = ob.get("orderbook_fp") or ob.get("orderbook") or {}; a = o.get(side) or o.get(side + "_dollars")
+    try: return max(float(x[0]) for x in a) if a else None
+    except Exception: return None
 def run(minutes):
     st = json.load(open(ST)) if os.path.exists(ST) else {"open": {}, "closed": [], "snap": {}}; end = time.time() + minutes * 60
     while time.time() < end:
@@ -23,8 +27,12 @@ def run(minutes):
             if ya is None or yb is None or not (8 <= mi <= 13): continue
             key = f"{tk}|{mi}"
             if key in st["snap"]: continue
-            st["snap"][key] = 1; na = round(1 - yb, 2)
-            with open(LOG, "a") as f: f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), tk=tk, min=mi, ya=ya, yb=yb, na=na)) + "\n")
+            st["snap"][key] = 1; na_rest = round(1 - yb, 2)
+            try: ob = S.get_json(S.KALSHI + f"/markets/{tk}/orderbook"); oyb, onb = best(ob, "yes"), best(ob, "no")
+            except Exception: oyb = onb = None
+            if oyb is None or onb is None: continue
+            na = round(1 - oyb, 2); ya_o = round(1 - onb, 2)          # REAL NO ask = 1 - best yes bid (REST quotes proved stale: see EXPERIMENT_LOG)
+            with open(LOG, "a") as f: f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), tk=tk, min=mi, ya_rest=ya, yb_rest=yb, na_rest=na_rest, ya=ya_o, yb=oyb, na=na)) + "\n")
             for rn, r in RULES.items():
                 if mi == r["minute"] and r["lo"] <= na < r["hi"] and f"{rn}|{tk}" not in st["open"]:
                     st["open"][f"{rn}|{tk}"] = dict(rule=rn, tk=tk, min=mi, cost=na, fee=fee(na), t=now.isoformat(timespec="seconds"), close=m["close_time"]); print("PAPER", rn, tk, na)
