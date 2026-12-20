@@ -1,0 +1,27 @@
+name: data_pull
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: data_pull
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q pandas numpy
+      - name: football-data.co.uk full columns
+        run: mkdir -p data && python3 -u backtest/fd_full.py 2>&1 | tee data/fd_full_log.txt
+      - name: Transfermarkt open data
+        run: python3 -u wp/tm_prep.py 2>&1 | tee data/tm_log.txt
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/fd_full.csv.gz data/fd_full_log.txt data/tm data/tm_log.txt 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "data pull" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
