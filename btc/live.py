@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, ROOT)
 import scanner as S
 from statistics import NormalDist
-P = dict(kvol=1.0, extra=0.33, thr=0.10, m_lo=3, m_hi=11, plo=0.15, phi=0.85, persist=2)
+P = dict(kvol=1.0, extra=0.33, thr=0.15, m_lo=3, m_hi=11, plo=0.15, phi=0.85, persist=3, max_per_hour=4)
 pf = os.path.join(HERE, "params.json")
 if os.path.exists(pf): P.update(json.load(open(pf)))
 POLL = 15; STATE_F = os.path.join(ROOT, "btc_state.json"); LOG_F = os.path.join(ROOT, "btc_log.jsonl"); ND = NormalDist()
@@ -64,7 +64,8 @@ def run(minutes):
             for side, fv, ask, bid in (("YES", fair, ya, yb), ("NO", 1 - fair, 1 - yb, 1 - ya)):
                 key = mk + side; e = fv - ask - fee(ask) if (ok and P["plo"] <= ask <= P["phi"] and (ask - bid) <= 0.06) else -1
                 st["seen"][key] = st["seen"].get(key, 0) + 1 if e >= P["thr"] else 0
-                if st["seen"][key] >= P["persist"]:
+                recent = [x for x in list(st["open"].values()) + st["closed"] if (now - S.parse_time(x["t"])).total_seconds() < 3600]
+                if st["seen"][key] >= P["persist"] and len(recent) < P["max_per_hour"]:
                     cost = ask + fee(ask); kf = min(0.25 * 0.6 * max(fv - cost, 0) / (1 - cost), 0.05); n = max(int(kf * st["bank"] // cost), 1)
                     st["open"][mk] = dict(ticker=mk, side=side, ask=ask, fee=fee(ask), n=n, fair=round(fv, 4), t=now.isoformat(timespec="seconds"), K=K, S=S_)
                     S.create_issue(f"BTC15 ENTRY (paper): BUY {side} @ {ask:.2f} ({mk[-8:]})",

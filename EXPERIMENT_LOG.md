@@ -76,3 +76,11 @@ Best realistic result so far is roughly break-even to modest. Nothing is near th
 - Full list with status in KNOWLEDGE.md.
 - First forward-test pick (issue #2, NO Besiktas, 6h before kickoff, model 16 pts off market) shows the weakness: no lineups, stale May ratings. Added: pregame picks only within 75 min of kickoff; anchored fair (log-odds shrink toward market) logged on every sample and pick; 3-outcome YES arb check; markout/CLV report (wp/report_soccer.py); print of all Kalshi soccer series.
 - These take effect on the 2:55 AM run. The first run (started 12:05 AM) uses the old rules.
+
+## Sun Dec 20, 2:30 AM PT - BTC 15-minute added (Jacob asleep, running unattended)
+- Kalshi KXBTC15M: 15-minute window, YES if the 60s average of CF Benchmarks BRTI at the close >= the 60s average at the open (strike = floor_strike). Market is open during the window. Candlesticks give real 1-minute yes bid/ask. History reaches back about 30 days (~3,000 windows), NOT 20,000 real windows. Coinbase, Kraken, Bitstamp, Binance.US 1-minute prices are reachable from Actions.
+- btc/backtest.py: fair P(Up) = Phi(ln(S/K) / (vol x sqrt(minutes left + extra))), 20,000 random strategy configs, picked on the first 60%, chosen on the next 20%, reported ONLY on the last 20% (never used to choose); 20,000 bootstrap resamples; quarter-Kelly $100 replay and a 20,000-path one-week bootstrap of the $100 start. 20,000 = configs and resamples, not 20,000 independent windows.
+- 1-day smoke test: my model lost to Kalshi's mid on Brier at every minute (BSS -14% to -36%). Live smoke test shows the same pattern near the close: model 5-15% Up while Kalshi trades 2-6%. Hypotheses: BRTI vs Coinbase basis, fat tails overstated, averaging window. Full 33-day run decides.
+- btc/live.py (paper only, GitHub alerts): entry only on 15+ pt edge held 3 polls, max 4 per hour until the backtest picks parameters. Quarter Kelly (0.6 edge haircut, 5% cap).
+- Soccer sizing changed to quarter Kelly too.
+- Honest note on "$100 to $10,000 in a week": that is 100x in 672 windows, about 0.7% average log growth every window, while the fee at 50c is ~3.5% of the stake per trade. The successes people post are the survivors; the blown-up ones are not posted. The backtest will show the real distribution (p_ge_10000).
