@@ -1,43 +1,85 @@
 {
- "windows": 96,
- "train": 57,
- "val": 19,
- "test": 20,
- "configs": 300,
+ "windows": 3128,
+ "train": 1876,
+ "val": 626,
+ "test": 626,
+ "configs": 20000,
  "span": [
-  "2026-12-19T10:15:00+00:00",
+  "2026-11-17T10:15:00+00:00",
   "2026-12-20T10:00:00+00:00"
  ],
  "null": {
-  "configs_with_enough_trades": 0,
-  "frac_positive_test": null,
-  "median_test_roi": null,
-  "p90_test_roi": null
+  "configs_with_enough_trades": 4952,
+  "frac_positive_test": 0.4155896607431341,
+  "median_test_roi": -0.02054565624781407,
+  "p90_test_roi": 0.12069340897897426
+ },
+ "chosen": {
+  "cfg": {
+   "m_lo": 2,
+   "m_hi": 3,
+   "thr": 0.0998481872365581,
+   "kvol": 1.4769199171625407,
+   "extra": 0.5,
+   "df": null,
+   "plo": 0.12807704046978025,
+   "phi": 0.6724730055812955,
+   "side": "both"
+  },
+  "train_roi": 0.17736422331940752,
+  "train_trades": 110,
+  "val_roi": 0.60427807486631,
+  "val_trades": 17,
+  "test_roi": -0.14407988587731813,
+  "test_trades": 27,
+  "boot20000": {
+   "p05": -0.6197718631178707,
+   "median": -0.15492957746478872,
+   "p95": 0.4446227929373996,
+   "p_roi_gt_0": 0.32195
+  }
+ },
+ "quarter_kelly_test_replay": {
+  "start": 100.0,
+  "end": 96.0861099119998,
+  "trades": 27,
+  "test_days": 6.59375
+ },
+ "one_week_100_bootstrap": {
+  "trades_per_week": 29,
+  "p05": 62.98948291527587,
+  "p25": 79.37962569973985,
+  "median": 94.617596967597,
+  "p75": 113.37323751954064,
+  "p95": 149.99882046512909,
+  "p_ge_1000": 0.0,
+  "p_ge_10000": 0.0,
+  "p_below_50": 0.00285
  },
  "brier_gate_all_windows": {
   "minute3": {
-   "n": 96,
-   "brier_model": 0.24194597013322774,
-   "brier_kalshi": 0.21159945052083332,
-   "bss": -0.14341492635117503
+   "n": 3128,
+   "brier_model": 0.21677854167104338,
+   "brier_kalshi": 0.21491661564897696,
+   "bss": -0.008663481027020747
   },
   "minute6": {
-   "n": 96,
-   "brier_model": 0.21106191200132543,
-   "brier_kalshi": 0.17402571874999997,
-   "bss": -0.2128202286268417
+   "n": 3128,
+   "brier_model": 0.1832204408977054,
+   "brier_kalshi": 0.18043537276214833,
+   "bss": -0.015435266893196076
   },
   "minute9": {
-   "n": 96,
-   "brier_model": 0.17228713276551513,
-   "brier_kalshi": 0.132248,
-   "bss": -0.30275794541705836
+   "n": 3128,
+   "brier_model": 0.14567282056927744,
+   "brier_kalshi": 0.14181958152173912,
+   "bss": -0.02717000717526208
   },
   "minute12": {
-   "n": 96,
-   "brier_model": 0.14047658818134648,
-   "brier_kalshi": 0.10357216927083335,
-   "bss": -0.35631597918945657
+   "n": 3128,
+   "brier_model": 0.09676705186595556,
+   "brier_kalshi": 0.09153881393861892,
+   "bss": -0.057114984369826205
   }
  },
  "note": "BSS>0 means model beats Kalshi mid. Test ROI is per $ risked, flat 1 contract, taker fills at displayed quote (depth not modelled)."
