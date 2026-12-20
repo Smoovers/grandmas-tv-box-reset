@@ -43,6 +43,7 @@ def get(u):
 
 
 import knowledge as K
+DC_RHO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dc_model.json")))["rho"]
 M = json.load(open(os.path.join(HERE, "soccer_model.json")))
 a1, a2, c, H, F, elo = M["a1"], M["a2"], M["c"], M["H"], M["F"], M["elo"]
 TEAMS = {}
@@ -81,7 +82,12 @@ def best_ob(ob, side):
 
 def probs(l1, l2, minute, g1, g2):
     m = int(min(max(minute, 0), 90)); f = 1.0 if m <= 0 else 1 - F[m - 1]; k = np.arange(13)
-    M2 = np.outer(poisson.pmf(k, l1 * f), poisson.pmf(k, l2 * f)); d = (g1 - g2) + k[:, None] - k[None, :]
+    L1, L2 = l1 * f, l2 * f; M2 = np.outer(poisson.pmf(k, L1), poisson.pmf(k, L2)); d = (g1 - g2) + k[:, None] - k[None, :]
+    for fi in (0, 1):                                    # Dixon-Coles: lift 0-0 / 1-1, trim 1-0 / 0-1, on the FINAL score (rho fitted on 36k games, out-of-time gain)
+        for fj in (0, 1):
+            i, j = fi - g1, fj - g2
+            if i >= 0 and j >= 0: M2[i, j] *= max({(0, 0): 1 - L1 * L2 * DC_RHO, (0, 1): 1 + L1 * DC_RHO, (1, 0): 1 + L2 * DC_RHO, (1, 1): 1 - DC_RHO}[(fi, fj)], 1e-6)
+    M2 = M2 / M2.sum()
     return float(M2[d > 0].sum()), float(M2[d == 0].sum()), float(M2[d < 0].sum())
 
 
@@ -251,7 +257,7 @@ def run(minutes):
                     li_fav = None if code == "D" else ((lih if code == "H" else lia) if kind == "yes" else (lih if code == "H" else lia))
                     lineups_ok = (stt == "in") or (lih is not None and lia is not None)                 # pregame tier calls wait for the real lineups
                     tier = K.tier_of(kind, code, fair, mid, reds, li_fav) if (ok and lineups_ok) else None
-                    need = MIN_EDGE + (0.04 if reds else 0.0)                                           # with a red card the model is less certain: ask for more
+                    need = MIN_EDGE + (0.04 if reds else 0.0) + (0.04 if code == "D" else 0.0)       # draw sides: the market prices draws better than a goals model; need extra edge                                           # with a red card the model is less certain: ask for more
                     qual = (e_ >= need and ask <= MAX_VALUE_ASK) or (tier is not None and e_ >= 0.015)    # value pick, or a knowledge-tier call priced at/under fair
                     seen["streak"][label] = seen["streak"].get(label, 0) + 1 if qual else 0
                     if seen["streak"][label] >= PERSIST and not any(c_["ticker"] == tk and c_["label"] == label for c_ in state["closed"]):
