@@ -131,6 +131,7 @@
    "anchored_fair": 0.548,
    "ask": 0.47,
    "bid_at_entry": 0.46,
+   "cut_streak": 0,
    "fair": 0.6284,
    "fee": 0.02,
    "game": "esp.1:401882766",
@@ -147,6 +148,7 @@
   "KXSUPERLIGGAME-26DEC20BESRIZ-BES": {
    "ask": 0.27,
    "bid_at_entry": 0.26,
+   "cut_streak": 0,
    "fair": 0.4342,
    "fee": 0.02,
    "game": "tur.1:401888215",
@@ -160,10 +162,10 @@
    "ticker": "KXSUPERLIGGAME-26DEC20BESRIZ-BES"
   }
  },
- "samples": 4565,
+ "samples": 4598,
  "seen": {
   "bel.1:401878907": {
-   "lastlog": 1797786501.5590248,
+   "lastlog": 1797786829.6771555,
    "streak": {
     "Draw YES": 0,
     "KAA Gent YES": 0,
@@ -174,7 +176,7 @@
    }
   },
   "bel.1:401878908": {
-   "lastlog": 1797786501.5580833,
+   "lastlog": 1797786829.67631,
    "streak": {
     "Club Brugge YES": 0,
     "Draw YES": 0,
@@ -229,7 +231,7 @@
    }
   },
   "eng.1:401879204": {
-   "lastlog": 1797786501.1672895,
+   "lastlog": 1797786828.6304753,
    "streak": {
     "Arsenal YES": 0,
     "Draw YES": 0,
@@ -251,7 +253,7 @@
    }
   },
   "esp.1:401882761": {
-   "lastlog": 1797786501.2018363,
+   "lastlog": 1797786828.7157254,
    "streak": {
     "Draw YES": 0,
     "Getafe YES": 0,
@@ -273,7 +275,7 @@
    }
   },
   "esp.1:401882766": {
-   "lastlog": 1797786501.2009304,
+   "lastlog": 1797786828.7149222,
    "streak": {
     "Alav\u00e9s YES": 0,
     "Draw YES": 0,
@@ -284,7 +286,7 @@
    }
   },
   "ger.1:401884694": {
-   "lastlog": 1797786501.2366745,
+   "lastlog": 1797786828.8555486,
    "streak": {
     "1. FC Union Berlin YES": 0,
     "Draw YES": 0,
@@ -306,7 +308,7 @@
    }
   },
   "ita.1:401874777": {
-   "lastlog": 1797786501.2781081,
+   "lastlog": 1797786828.963081,
    "streak": {
     "Atalanta YES": 0,
     "Draw YES": 0,
@@ -339,7 +341,7 @@
    }
   },
   "ita.1:401875045": {
-   "lastlog": 1797786501.27722,
+   "lastlog": 1797786828.9622924,
    "streak": {
     "Draw YES": 0,
     "Genoa YES": 0,
@@ -372,7 +374,7 @@
    }
   },
   "ned.1:401875505": {
-   "lastlog": 1797786501.379357,
+   "lastlog": 1797786829.2622957,
    "streak": {
     "Draw YES": 0,
     "NO Draw": 0,
@@ -394,7 +396,7 @@
    }
   },
   "por.1:401885361": {
-   "lastlog": 1797786501.4250371,
+   "lastlog": 1797786829.3295345,
    "streak": {
     "C.D. Nacional YES": 0,
     "Draw YES": 0,
@@ -438,7 +440,7 @@
    }
   },
   "tur.1:401888215": {
-   "lastlog": 1797786501.4652076,
+   "lastlog": 1797786829.4601033,
    "streak": {
     "Besiktas YES": 0,
     "Caykur Rizespor YES": 0,
