@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys
 import scanner as S
 BASE="https://api.elections.kalshi.com/trade-api/v2"
 BANK0=100.0
-TAG=os.environ.get('TAG','base'); CAP_FRAC=float(os.environ.get('CAP_FRAC','0.02')); KELLY_FRAC=float(os.environ.get('KELLY_FRAC','0.25')); OPEN_FRAC=float(os.environ.get('OPEN_FRAC','0.20')); STOP_FRAC=float(os.environ.get('STOP_FRAC','0.05')); SURE_EDGE=float(os.environ.get('SURE_EDGE','0')); SURE_FRAC=float(os.environ.get('SURE_FRAC','0.6')); UNSURE_FRAC=float(os.environ.get('UNSURE_FRAC','0.1')); ALLIN_BELOW=float(os.environ.get('ALLIN_BELOW','0')); SHRINK_US=float(os.environ.get('SHRINK_US','1.0')); EXIT_HYST=float(os.environ.get('EXIT_HYST','0.01')); MAX_GAP_US=float(os.environ.get('MAX_GAP_US','0.20')); SKIP=set(filter(None,os.environ.get('SKIP','').split(',')))
+TAG=os.environ.get('TAG','base'); SUF=os.environ.get('SUF',''); WIN_START=os.environ.get('WIN_START','2026-11-28'); ONLY=set(filter(None,os.environ.get('ONLY','').split(','))); CAP_FRAC=float(os.environ.get('CAP_FRAC','0.02')); KELLY_FRAC=float(os.environ.get('KELLY_FRAC','0.25')); OPEN_FRAC=float(os.environ.get('OPEN_FRAC','0.20')); STOP_FRAC=float(os.environ.get('STOP_FRAC','0.05')); SURE_EDGE=float(os.environ.get('SURE_EDGE','0')); SURE_FRAC=float(os.environ.get('SURE_FRAC','0.6')); UNSURE_FRAC=float(os.environ.get('UNSURE_FRAC','0.1')); ALLIN_BELOW=float(os.environ.get('ALLIN_BELOW','0')); SHRINK_US=float(os.environ.get('SHRINK_US','1.0')); EXIT_HYST=float(os.environ.get('EXIT_HYST','0.01')); MAX_GAP_US=float(os.environ.get('MAX_GAP_US','0.20')); SKIP=set(filter(None,os.environ.get('SKIP','').split(',')))
 MIN_EDGE=0.08; MIN_ASK,MAX_ASK=0.10,0.90; PERSIST=2; MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
 NAMES={"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LA":"Los Angeles Rams","LAC":"Los Angeles Chargers","LV":"Las Vegas Raiders","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SEA":"Seattle Seahawks","SF":"San Francisco 49ers","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
 def kget(u):
@@ -27,9 +27,9 @@ def _cached(name,fn):
     v=fn()
     with gzip.open(f,"wt") as h: _json.dump(v,h)
     return v
-def settled(series): return _cached('st_'+series,lambda:_settled_raw(series))
+def settled(series): return _cached('st_'+WIN_START+'_'+series,lambda:_settled_raw(series))
 def _settled_raw(series):
-    out=[]; cur=None; mn=int(datetime(2026,11,28,tzinfo=timezone.utc).timestamp())
+    out=[]; cur=None; mn=int((datetime.strptime(WIN_START,'%Y-%m-%d')-timedelta(days=3)).replace(tzinfo=timezone.utc).timestamp())
     for _ in range(40):
         u=f"{BASE}/markets?series_ticker={series}&status=settled&limit=1000&min_close_ts={mn}"+(f"&cursor={cur}" if cur else "")
         j=kget(u); out+=j.get("markets",[]); cur=j.get("cursor")
@@ -60,7 +60,8 @@ def main():
     sched=[]; tl={}; bank=BANK0; cash=BANK0; trades_log=[]; open_pos=[]; day_pnl={}; ll_m=ll_k=n_s=0.0
     CFG=[("nfl",["KXNFLGAME"]),("nba",["KXNBAGAME"]),("nhl",["KXNHLGAME"]),("soccer",["KXEPLGAME","KXLALIGAGAME","KXBUNDESLIGAGAME","KXSERIEAGAME","KXLIGUE1GAME","KXEREDIVISIEGAME","KXPRIMEIRALIGAGAME","KXSUPERLIGGAME","KXSCOTTISHPREMGAME","KXBELGIANPLGAME"])]
     for sport,serieslist in CFG:
-        gp=os.path.join(HERE,f"{sport}_games.csv"); tp=os.path.join(HERE,f"{sport}_timeline.csv")
+        gp=os.path.join(HERE,f"{sport}_games{SUF}.csv"); tp=os.path.join(HERE,f"{sport}_timeline{SUF}.csv")
+        if ONLY and sport not in ONLY: continue
         if not (os.path.exists(gp) and os.path.exists(tp)): print(f"{sport}: no data files, skipped"); continue
         games=list(csv.DictReader(open(gp)))
         for r in csv.DictReader(open(tp)):

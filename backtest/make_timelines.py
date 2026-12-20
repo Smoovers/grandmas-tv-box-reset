@@ -6,7 +6,8 @@ import scanner as S
 import numpy as np, pandas as pd, joblib, difflib, unicodedata
 from scipy.stats import poisson
 B="https://site.api.espn.com/apis/site/v2/sports"
-DAYS=[(datetime(2026,12,1)+timedelta(days=i)).strftime("%Y%m%d") for i in range(0,20)]
+WS=os.environ.get("WIN_START","2026-12-01"); WD=int(os.environ.get("WIN_DAYS","20")); SUF=os.environ.get("SUF","")
+DAYS=[(datetime.strptime(WS,"%Y-%m-%d")+timedelta(days=i)).strftime("%Y%m%d") for i in range(0,WD)]
 def get(u):
     for i in range(4):
         try: time.sleep(0.15); return S.get_json(u)
@@ -89,8 +90,8 @@ def soccer():
                 for t,pH,pA in pts: T.append((gid,t.isoformat().replace("+00:00","Z"),round(pH,4),round(pA,4)))
     print("soccer matches with timelines:",len(G)); return G,T
 def dump(name,G,T):
-    with open(os.path.join(HERE,f"{name}_games.csv"),"w",newline="") as f: w=csv.writer(f); w.writerow(["game_id","date","home_name","away_name","res"]); w.writerows(G)
-    with open(os.path.join(HERE,f"{name}_timeline.csv"),"w",newline="") as f: w=csv.writer(f); w.writerow(["game_id","t","pH","pA"]); w.writerows(T)
+    with open(os.path.join(HERE,f"{name}_games{SUF}.csv"),"w",newline="") as f: w=csv.writer(f); w.writerow(["game_id","date","home_name","away_name","res"]); w.writerows(G)
+    with open(os.path.join(HERE,f"{name}_timeline{SUF}.csv"),"w",newline="") as f: w=csv.writer(f); w.writerow(["game_id","t","pH","pA"]); w.writerows(T)
 if __name__=="__main__":
     for nm,fn in (("nhl",nhl),("soccer",soccer)):
         try: G,T=fn(); dump(nm,G,T)
