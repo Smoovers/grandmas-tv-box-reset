@@ -1,26 +1,6 @@
-Traceback (most recent call last):
-  File "/home/runner/work/kalshi-scanner/kalshi-scanner/wp/tm_prep.py", line 10, in <module>
-    g = pd.read_csv(dl("games.csv.gz"), low_memory=False); print("games cols", list(g.columns)); print(g.competition_id.value_counts().head(25).to_dict())
-                    ~~^^^^^^^^^^^^^^^^
-  File "/home/runner/work/kalshi-scanner/kalshi-scanner/wp/tm_prep.py", line 7, in dl
-    if not os.path.exists(p): urllib.request.urlretrieve(R + n, p)
-                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 214, in urlretrieve
-    with contextlib.closing(urlopen(url, data)) as fp:
-                            ~~~~~~~^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 189, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 495, in open
-    response = meth(req, response)
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 604, in http_response
-    response = self.parent.error(
-        'http', request, response, code, msg, hdrs)
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 533, in error
-    return self._call_chain(*args)
-           ~~~~~~~~~~~~~~~~^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 466, in _call_chain
-    result = func(*args)
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/urllib/request.py", line 613, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 403: Forbidden
+games cols ['game_id', 'competition_id', 'season', 'round', 'date', 'home_club_id', 'away_club_id', 'home_club_goals', 'away_club_goals', 'home_club_position', 'away_club_position', 'home_club_manager_name', 'away_club_manager_name', 'stadium', 'attendance', 'referee', 'url', 'home_club_formation', 'away_club_formation', 'home_club_name', 'away_club_name', 'aggregate', 'competition_type']
+{'GB1': 5320, 'ES1': 5320, 'IT1': 5320, 'FR1': 4997, 'TR1': 4618, 'L1': 4284, 'NL1': 4210, 'PO1': 4152, 'BE1': 3550, 'RU1': 3360, 'GR1': 3085, 'SC1': 2903, 'UKR1': 2700, 'ELQ': 2677, 'EL': 2628, 'DK1': 2312, 'FAC': 2014, 'CL': 1871, 'CDR': 1677, 'RUP': 1645, 'SFA': 1364, 'ECLQ': 1344, 'NLP': 1266, 'CLQ': 1232, 'GRP': 1230}
+games kept 27078 latest 2026-05-24
+lineup rows 1092206
+appearance rows 802129
+{'home_club_formation': 0.994, 'away_club_formation': 0.994, 'home_club_manager_name': 0.999, 'referee': 0.998, 'attendance': 0.834}
