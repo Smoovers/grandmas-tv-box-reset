@@ -1,0 +1,31 @@
+name: btc_live
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: {default: "170"}
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: btc_live
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: BTC 15m alerter (paper only)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 -u btc/live.py "${{ github.event.inputs.minutes }}"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add btc_state.json btc_log.jsonl 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "btc paper state" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
