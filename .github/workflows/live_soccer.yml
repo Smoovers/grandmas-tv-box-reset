@@ -1,0 +1,34 @@
+name: live_soccer
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to watch soccer (Actions minutes used)"
+        default: "170"
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: live_soccer
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy scipy
+      - name: Soccer forward test (paper only, real bid/ask)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 wp/live_soccer.py "${{ github.event.inputs.minutes }}"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add soccer_state.json soccer_log.jsonl 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "soccer paper state" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
