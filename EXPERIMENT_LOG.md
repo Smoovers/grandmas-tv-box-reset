@@ -91,3 +91,7 @@ Best realistic result so far is roughly break-even to modest. Nothing is near th
 - Null check: of 4,952 configs with enough trades, 41.6% were positive on test (about a coin flip), median -2.1% (the fee). The best-looking train/validation configs did not hold up (train +17.7%, validation +60% on 17 trades, test -14%). Classic overfitting.
 - Quarter Kelly, $100 start, one-week bootstrap (20,000 paths): median $94.6, 5th pct $63, 95th pct $150, P(>= $1,000) = 0%, P(>= $10,000) = 0%.
 - Conclusion: with Coinbase price + volatility only, there is no edge in Kalshi's 15-minute BTC market. It does NOT prove no edge exists. Untested: lag between Coinbase moves and Kalshi's quotes at 15-second resolution (btc_log.jsonl is collecting it), BRTI-vs-Coinbase basis, order-flow, time-of-day patterns.
+
+## Sun Dec 20, ~3:10 AM PT - Transfermarkt feature test (27k games, 11 leagues, 2018-May 2026; train <2023-07, test 9,980 games after)
+Out-of-time multinomial log loss (lower is better), results only, no odds: base rate 1.0745; Elo 0.9783; Elo+regulars-missing 0.9784; +manager form/new manager 0.9782; +formation family (3-back/5-back) 0.9778; +rest 0.9784; all together 0.9779.
+Read: the gains are 0.0005 or less, i.e. noise. Crude lineup-absence (count-based, no player quality), manager form, formation family and rest do not add information beyond team strength. Needs better versions (player quality via goals/xG, injuries) before concluding more. Script wp/tm_features_test.py. NOTE: Transfermarkt open data ends 2026-05-24, so it is history only.
