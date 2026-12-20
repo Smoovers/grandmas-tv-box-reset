@@ -1,5 +1,5 @@
 {
- "bank": 44.27,
+ "bank": 40.23,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -63,30 +63,36 @@
    "settles_on": "H",
    "t": "2026-12-20T14:25:46+00:00",
    "ticker": "KXSERIEAGAME-26DEC20VENMON-VEN"
-  }
- ],
- "open": {
-  "KXBUNDESLIGAGAME-26DEC20UNITSG-TSG": {
-   "ask": 0.46,
-   "bid_at_entry": 0.45,
-   "fair": 0.6041,
-   "fee": 0.02,
-   "game": "ger.1:401884694",
-   "kind": "no",
-   "label": "NO TSG Hoffenheim",
-   "minute": 0,
-   "n": 4,
-   "phase": "pregame",
-   "settles_on": "A",
-   "t": "2026-12-20T10:31:34+00:00",
-   "ticker": "KXBUNDESLIGAGAME-26DEC20UNITSG-TSG"
   },
-  "KXLALIGAGAME-26DEC20RCCATM-RCC": {
+  {
+   "anchored_fair": 0.9961,
+   "ask": 0.84,
+   "bid_at_entry": 0.83,
+   "exit": "sold @0.02 min 95",
+   "fair": 1.0,
+   "fee": 0.01,
+   "final": "2-1",
+   "game": "ger.1:401884697",
+   "kick": "2026-12-20T14:30Z",
+   "kind": "no",
+   "label": "NO SC Freiburg",
+   "minute": 90,
+   "n": 2,
+   "phase": "live",
+   "pnl": -1.68,
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-20T16:20:09+00:00",
+   "ticker": "KXBUNDESLIGAGAME-26DEC20SCFVFB-SCF"
+  },
+  {
    "anchored_fair": 0.264,
    "ask": 0.2,
    "bid_at_entry": 0.19,
+   "exit": "sold @0.03 min 68",
    "fair": 0.3468,
    "fee": 0.02,
+   "final": "0-1",
    "game": "esp.1:401882764",
    "kick": "2026-12-20T15:15Z",
    "kind": "yes",
@@ -94,9 +100,49 @@
    "minute": 14,
    "n": 4,
    "phase": "live",
+   "pnl": -0.8,
+   "result": "CUT",
    "settles_on": "H",
    "t": "2026-12-20T15:28:46+00:00",
    "ticker": "KXLALIGAGAME-26DEC20RCCATM-RCC"
+  },
+  {
+   "ask": 0.46,
+   "bid_at_entry": 0.45,
+   "exit": "sold @0.10 min 31",
+   "fair": 0.6041,
+   "fee": 0.02,
+   "final": "0-2",
+   "game": "ger.1:401884694",
+   "kind": "no",
+   "label": "NO TSG Hoffenheim",
+   "minute": 0,
+   "n": 4,
+   "phase": "pregame",
+   "pnl": -1.56,
+   "result": "CUT",
+   "settles_on": "A",
+   "t": "2026-12-20T10:31:34+00:00",
+   "ticker": "KXBUNDESLIGAGAME-26DEC20UNITSG-TSG"
+  }
+ ],
+ "open": {
+  "KXLALIGAGAME-26DEC20ALAELC-ALA": {
+   "anchored_fair": 0.548,
+   "ask": 0.47,
+   "bid_at_entry": 0.46,
+   "fair": 0.6284,
+   "fee": 0.02,
+   "game": "esp.1:401882766",
+   "kick": "2026-12-20T17:30Z",
+   "kind": "no",
+   "label": "NO Alav\u00e9s",
+   "minute": 0,
+   "n": 3,
+   "phase": "pregame",
+   "settles_on": "H",
+   "t": "2026-12-20T16:20:09+00:00",
+   "ticker": "KXLALIGAGAME-26DEC20ALAELC-ALA"
   },
   "KXSUPERLIGGAME-26DEC20BESRIZ-BES": {
    "ask": 0.27,
@@ -114,10 +160,10 @@
    "ticker": "KXSUPERLIGGAME-26DEC20BESRIZ-BES"
   }
  },
- "samples": 4159,
+ "samples": 4565,
  "seen": {
   "bel.1:401878907": {
-   "lastlog": 1797782463.1191225,
+   "lastlog": 1797786501.5590248,
    "streak": {
     "Draw YES": 0,
     "KAA Gent YES": 0,
@@ -128,7 +174,7 @@
    }
   },
   "bel.1:401878908": {
-   "lastlog": 1797782463.1185153,
+   "lastlog": 1797786501.5580833,
    "streak": {
     "Club Brugge YES": 0,
     "Draw YES": 0,
@@ -183,7 +229,7 @@
    }
   },
   "eng.1:401879204": {
-   "lastlog": 1797782462.167599,
+   "lastlog": 1797786501.1672895,
    "streak": {
     "Arsenal YES": 0,
     "Draw YES": 0,
@@ -205,7 +251,7 @@
    }
   },
   "esp.1:401882761": {
-   "lastlog": 1797782462.268703,
+   "lastlog": 1797786501.2018363,
    "streak": {
     "Draw YES": 0,
     "Getafe YES": 0,
@@ -216,10 +262,10 @@
    }
   },
   "esp.1:401882764": {
-   "lastlog": 1797782462.2676098,
+   "lastlog": 1797786441.0887187,
    "streak": {
     "Atl\u00e9tico Madrid YES": 0,
-    "Celta Vigo YES": 2,
+    "Celta Vigo YES": 0,
     "Draw YES": 0,
     "NO Atl\u00e9tico Madrid": 0,
     "NO Celta Vigo": 0,
@@ -227,29 +273,29 @@
    }
   },
   "esp.1:401882766": {
-   "lastlog": 1797782462.2681959,
+   "lastlog": 1797786501.2009304,
    "streak": {
     "Alav\u00e9s YES": 0,
     "Draw YES": 0,
     "Elche YES": 0,
-    "NO Alav\u00e9s": 0,
+    "NO Alav\u00e9s": 2,
     "NO Draw": 0,
     "NO Elche": 0
    }
   },
   "ger.1:401884694": {
-   "lastlog": 1797782462.3108397,
+   "lastlog": 1797786501.2366745,
    "streak": {
     "1. FC Union Berlin YES": 0,
     "Draw YES": 0,
     "NO 1. FC Union Berlin": 0,
     "NO Draw": 0,
-    "NO TSG Hoffenheim": 2,
+    "NO TSG Hoffenheim": 0,
     "TSG Hoffenheim YES": 0
    }
   },
   "ger.1:401884697": {
-   "lastlog": 1797782462.3101425,
+   "lastlog": 1797783981.1040564,
    "streak": {
     "Draw YES": 0,
     "NO Draw": 0,
@@ -260,7 +306,7 @@
    }
   },
   "ita.1:401874777": {
-   "lastlog": 1797782462.360579,
+   "lastlog": 1797786501.2781081,
    "streak": {
     "Atalanta YES": 0,
     "Draw YES": 0,
@@ -293,7 +339,7 @@
    }
   },
   "ita.1:401875045": {
-   "lastlog": 1797782462.3599477,
+   "lastlog": 1797786501.27722,
    "streak": {
     "Draw YES": 0,
     "Genoa YES": 0,
@@ -326,7 +372,7 @@
    }
   },
   "ned.1:401875505": {
-   "lastlog": 1797782462.7774453,
+   "lastlog": 1797786501.379357,
    "streak": {
     "Draw YES": 0,
     "NO Draw": 0,
@@ -348,7 +394,7 @@
    }
   },
   "por.1:401885361": {
-   "lastlog": 1797782462.8363562,
+   "lastlog": 1797786501.4250371,
    "streak": {
     "C.D. Nacional YES": 0,
     "Draw YES": 0,
@@ -359,7 +405,7 @@
    }
   },
   "sco.1:401878304": {
-   "lastlog": 1797782463.060564,
+   "lastlog": 1797783742.2813115,
    "streak": {
     "Draw YES": 0,
     "Heart of Midlothian YES": 0,
@@ -392,7 +438,7 @@
    }
   },
   "tur.1:401888215": {
-   "lastlog": 1797782342.7123902,
+   "lastlog": 1797786501.4652076,
    "streak": {
     "Besiktas YES": 0,
     "Caykur Rizespor YES": 0,
