@@ -43,6 +43,7 @@ def get(u):
 
 
 import knowledge as K
+GS_G = 0.10
 DC_RHO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dc_model.json")))["rho"]
 M = json.load(open(os.path.join(HERE, "soccer_model.json")))
 a1, a2, c, H, F, elo = M["a1"], M["a2"], M["c"], M["H"], M["F"], M["elo"]
@@ -82,7 +83,8 @@ def best_ob(ob, side):
 
 def probs(l1, l2, minute, g1, g2):
     m = int(min(max(minute, 0), 90)); f = 1.0 if m <= 0 else 1 - F[m - 1]; k = np.arange(13)
-    L1, L2 = l1 * f, l2 * f; M2 = np.outer(poisson.pmf(k, L1), poisson.pmf(k, L2)); d = (g1 - g2) + k[:, None] - k[None, :]
+    lead = g1 - g2; L1, L2 = l1 * f * math.exp(-GS_G * lead), l2 * f * math.exp(GS_G * lead)    # game state: leader eases off, trailer pushes (g=0.10; test log loss at 41' 0.8308 -> 0.8256)
+    M2 = np.outer(poisson.pmf(k, L1), poisson.pmf(k, L2)); d = (g1 - g2) + k[:, None] - k[None, :]
     for fi in (0, 1):                                    # Dixon-Coles: lift 0-0 / 1-1, trim 1-0 / 0-1, on the FINAL score (rho fitted on 36k games, out-of-time gain)
         for fj in (0, 1):
             i, j = fi - g1, fj - g2
