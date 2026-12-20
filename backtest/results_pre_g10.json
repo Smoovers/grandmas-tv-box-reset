@@ -1,0 +1,45 @@
+{
+ "bankroll_start": 100.0,
+ "bankroll_end": 100.0,
+ "pnl": 0,
+ "trades": 0,
+ "wins": 0,
+ "staked": 0,
+ "games_replayed": 131,
+ "same_entries_held_to_end_pnl": 0,
+ "exits": {},
+ "by_sport": {
+  "nba": {
+   "games": 101,
+   "trades": 0,
+   "pnl": 0,
+   "logloss_model": 0.515,
+   "logloss_market": 0.5027
+  },
+  "nfl": {
+   "games": 30,
+   "trades": 0,
+   "pnl": 0,
+   "logloss_model": 0.4169,
+   "logloss_market": 0.3957
+  }
+ },
+ "samples": 19264,
+ "logloss_model": 0.4886,
+ "logloss_market": 0.4739,
+ "by_day": {},
+ "trade_list": [],
+ "tag": "pre_g10",
+ "cap_frac": 0.05,
+ "kelly_frac": 0.25,
+ "open_frac": 0.4,
+ "stop_frac": 0.1,
+ "max_drawdown": 0.0,
+ "sure_edge": 0.0,
+ "allin_below": 0.0,
+ "shrink_us": 1.0,
+ "max_gap_us": 0.1,
+ "pre_hours": 5.0,
+ "skip": [],
+ "exit_hyst": 0.01
+}
