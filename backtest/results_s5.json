@@ -2448,5 +2448,7 @@
  "sure_edge": 0.0,
  "allin_below": 0.0,
  "shrink_us": 1.0,
+ "max_gap_us": 0.2,
+ "skip": [],
  "exit_hyst": 0.01
 }
