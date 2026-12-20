@@ -204,7 +204,12 @@ def run(minutes):
                         p = state["open"][tk]
                         if p["label"] != label: continue
                         net = bid - S.fee(bid)
-                        if bid < p["ask"] and net >= fair - EXIT_HYST:
+                        changed = (f"{hs}-{as_}" != p.get("entry_score", f"{hs}-{as_}")) or (reds != p.get("entry_reds", reds))      # THESIS EXIT: only if the game state changed since entry
+                        if not changed: p["cut_streak"] = 0; continue
+                        if bid < p["ask"] and net >= fair - EXIT_HYST: p["cut_streak"] = p.get("cut_streak", 0) + 1
+                        else: p["cut_streak"] = 0
+                        if p["cut_streak"] >= 2:                                                                                 # and it must persist 2 polls
+                            p["cut_reason"] = f"state changed: entered at {p.get('entry_score')} reds {p.get('entry_reds')}, now {hs}-{as_} reds {reds}"
                             pnl = (net - p["ask"] - p["fee"]) * p["n"]
                             p.update(result="CUT", pnl=round(pnl, 2), exit=f"sold @{bid:.2f} min {minute}", final=f"{hs}-{as_}")
                             state["closed"].append(p); state.setdefault("cut_watch", []).append(dict(p)); del state["open"][tk]; state["bank"] = round(state["bank"] + pnl, 2)
@@ -226,7 +231,7 @@ def run(minutes):
                         settles_on = code
                         pos = dict(ticker=tk, game=gid, label=label, kind=kind, ask=ask, bid_at_entry=bid, fair=round(fair, 4), n=n, fee=S.fee(ask),
                                    phase=phase, minute=minute, t=now.isoformat(timespec="seconds"), settles_on=settles_on,
-                                   anchored_fair=round(anchored(fair, mid), 4), kick=e["date"])
+                                   anchored_fair=round(anchored(fair, mid), 4), kick=e["date"], entry_score=f"{hs}-{as_}", entry_reds=reds, thesis=f"{phase} {label}: model {fair:.0%} vs ask {ask:.2f}; ratings through {M.get('refreshed_through','?')}")
                         state["open"][tk] = pos; held.append(pos)
                         body = (f"PAPER ONLY (no real order). {phase.upper()} pick. {an} {as_}-{hs} {hn}, minute {minute}.\n\n"
                                 f"{label}: model {fair:.0%}, Kalshi real ask {ask:.2f} / bid {bid:.2f} (fee ~{S.fee(ask):.2f}). Edge {e_*100:.1f} pts held {PERSIST} polls. "
