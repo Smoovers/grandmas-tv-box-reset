@@ -57,6 +57,61 @@ def rating(lg, name):
     return elo[t[m[0]]] if m else None
 
 
+# ---- live state from Livescore (NOT ESPN): score, minute, red cards, xG, shots, passes ----
+import urllib.request
+LS_B = "https://prod-public-api.livescore.com/v1/api/app"
+LS_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept": "application/json"}
+LS_LIVE = []; LS_STATS = {}
+def ls_get(path):
+    for i in range(2):
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(f"{LS_B}/{path}?locale=en", headers=LS_UA), timeout=20).read())
+        except Exception as ex:
+            if i == 1: print("  livescore fail", path[:40], str(ex)[:50])
+            time.sleep(1)
+def ls_refresh():
+    global LS_LIVE, LS_STATS
+    LS_STATS = {}; d = ls_get("live/soccer/0") or {}
+    LS_LIVE = [ev for st in d.get("Stages", []) for ev in st.get("Events", [])]
+def _nm(x): return norm(x)
+def ls_find(hn, an):
+    best, bs = None, 0.0
+    for ev in LS_LIVE:
+        try: a, b = _nm(ev["T1"][0]["Nm"]), _nm(ev["T2"][0]["Nm"])
+        except Exception: continue
+        sc = min(difflib.SequenceMatcher(None, _nm(hn), a).ratio(), difflib.SequenceMatcher(None, _nm(an), b).ratio())
+        if sc > bs: best, bs = ev, sc
+    return best if bs >= 0.72 else None
+def ls_minute(eps):
+    t = str(eps or "").strip()
+    if t.upper() in ("HT", "HALF TIME"): return 45
+    if t.upper() in ("FT", "AET", "AP", "NS", "POSTP", "CANC", "ABD"): return None
+    mm = re.findall(r"\d+", t); return (int(mm[0]) + (int(mm[1]) if len(mm) > 1 else 0)) if mm else None
+def ls_state(hn, an):
+    ev = ls_find(hn, an)
+    if not ev: return None
+    mi = ls_minute(ev.get("Eps"))
+    if mi is None: return None
+    try: hs_, as__ = int(ev.get("Tr1") or 0), int(ev.get("Tr2") or 0)
+    except Exception: return None
+    eid = ev["Eid"]; st = LS_STATS.get(eid)
+    if st is None: st = LS_STATS[eid] = ls_get(f"statistics/soccer/{eid}") or {}
+    S_ = {x.get("Tnb"): x for x in st.get("Stat", [])}; s1, s2 = S_.get(1, {}), S_.get(2, {})
+    out = dict(hs=hs_, **{"as": as__}, minute=mi, eid=eid, rh=max(s1.get("Rcs", 0) or 0, s1.get("YRcs", 0) or 0), ra=max(s2.get("Rcs", 0) or 0, s2.get("YRcs", 0) or 0), ctrl=None)
+    if s1 and s2:
+        shots = lambda x: (x.get("Shon", 0) or 0) + (x.get("Shof", 0) or 0) + (x.get("Shbl", 0) or 0)
+        share = lambda a, b: a / (a + b) if a + b > 0 else 0.5
+        out["ctrl"] = dict(xg=[s1.get("Xg"), s2.get("Xg")], shots=[shots(s1), shots(s2)], sot=[s1.get("Shon", 0), s2.get("Shon", 0)], pss=[s1.get("Pss", 0), s2.get("Pss", 0)], cor=[s1.get("Cos", 0), s2.get("Cos", 0)],
+                           shot_share=round(share(shots(s1), shots(s2)), 3), sot_share=round(share(s1.get("Shon", 0) or 0, s2.get("Shon", 0) or 0), 3), pass_share=round(share(s1.get("Pss", 0) or 0, s2.get("Pss", 0) or 0), 3))
+    return out
+def controller(ctrl, minute):
+    """Jacob's read: a side that is dominating on xG, shots, shots on target and the ball (30'-70') and isn't losing 'won't lose'. returns 'H'/'A'/None. UNVALIDATED: no historical live-stat data exists yet, so this is only logged + paper-traded."""
+    if not ctrl or not (30 <= minute <= 70) or None in ctrl["xg"]: return None
+    dx = ctrl["xg"][0] - ctrl["xg"][1]
+    if dx >= 0.25 and ctrl["shot_share"] >= 0.55 and ctrl["sot_share"] >= 0.5 and ctrl["pass_share"] >= 0.5: return "H"
+    if -dx >= 0.25 and ctrl["shot_share"] <= 0.45 and ctrl["sot_share"] <= 0.5 and ctrl["pass_share"] <= 0.5: return "A"
+    return None
+
+
 HIST = K.load_hist(); _LU = {}
 def lineups(slug, eid, htid, atid, poll):
     """starting XIs from ESPN's summary once published (~1h before kickoff); compares with each team's usual XI from ESPN history."""
@@ -179,7 +234,7 @@ def run(minutes):
     while True:
         poll += 1; now = datetime.now(timezone.utc); t0 = time.time()
         if t0 - last_k > 60 or not kev: kev = kalshi_all(); last_k = t0
-        nlive = npre = 0
+        nlive = npre = 0; ls_refresh()
         for slug, lg in SL.items():
             sb = get(f"{B}/soccer/{slug}/scoreboard")
             for e in (sb or {}).get("events", []):
@@ -196,6 +251,9 @@ def run(minutes):
                 if rh is None or ra is None: continue          # unknown team: no rating, no pick
                 d = (rh + H - ra) / 400; l1, l2 = math.exp(a1 + c * d), math.exp(a2 - c * d)
                 minute = 0 if stt == "pre" else minute_of(e["status"])
+                lsx = ls_state(hn, an) if stt == "in" else None
+                if lsx: hs, as_, minute = lsx["hs"], lsx["as"], lsx["minute"]        # live state comes from Livescore, not ESPN
+                ctl = controller(lsx["ctrl"], minute) if lsx else None
                 reds = 0; rh_, ra_ = 0, 0
                 htid, atid = str(cs["home"]["team"].get("id")), str(cs["away"]["team"].get("id"))
                 try:
@@ -204,6 +262,7 @@ def run(minutes):
                             if str((d_.get("team") or {}).get("id")) == htid: rh_ += 1
                             elif str((d_.get("team") or {}).get("id")) == atid: ra_ += 1
                 except Exception: pass
+                if lsx: rh_, ra_ = lsx["rh"], lsx["ra"]                                          # red cards from Livescore team stats
                 lu = lineups(slug, e["id"], htid, atid, poll); lih, lia = (lu or (None, None))
                 m1, m2 = K.red_mult(rh_, ra_); u1, u2 = K.lineup_mult(lih, lia); l1, l2 = l1 * m1 * u1, l2 * m2 * u2    # red cards + lineup knowledge change the scoring rates
                 ph, pd_, pa = probs(l1, l2, minute, hs, as_)
@@ -212,7 +271,7 @@ def run(minutes):
                     for d_ in (e.get("competitions") or [{}])[0].get("details", []) or []:
                         if d_.get("redCard") is True or str((d_.get("type") or {}).get("text", "")).strip().lower() in ("red card", "second yellow card"): reds += 1
                 except Exception: pass
-                reds = max(reds, rh_ + ra_)
+                reds = (rh_ + ra_) if lsx else max(reds, rh_ + ra_)
                 mk = S.match_game({"commence_time": e["date"], "home_team": hn, "away_team": an, "probs": {"Draw": 1}}, kev)
                 if not mk: continue
                 phase = "pregame" if stt == "pre" else "live"; nlive += stt == "in"; npre += stt == "pre"
@@ -226,11 +285,11 @@ def run(minutes):
                         S.create_issue(f"SOCCER ARB (paper): {hn} v {an} all 3 YES = {cost3:.3f}", f"Buying Home+Draw+Away YES costs {cost3:.3f} incl. fees and pays $1.00. Check depth before believing it. PAPER ONLY.")
                 seen = state["seen"].setdefault(gid, {"streak": {}, "lastlog": 0})
                 if poll == 1 and nlive + npre <= 2: print("  sample market keys:", sorted(k for k in list(mk.values())[0].keys() if "size" in k or "liq" in k or "bid" in k or "ask" in k))
-                print(f"  {phase.upper()} {an} {as_}-{hs} {hn} {minute}' reds={rh_}/{ra_}: model H/D/A {ph:.0%}/{pd_:.0%}/{pa:.0%}" + (f" | lineup miss {lih['miss']}/{lia['miss']} chg {lih['chg']}/{lia['chg']} form {lih['form']}({'shift' if lih['fshift'] else 'same'})/{lia['form']}({'shift' if lia['fshift'] else 'same'})" if lih and lia else " | lineups not out"))
+                print(f"  {phase.upper()} {an} {as_}-{hs} {hn} {minute}' reds={rh_}/{ra_}: model H/D/A {ph:.0%}/{pd_:.0%}/{pa:.0%}" + (f" | LS xG {lsx['ctrl']['xg']} sh {lsx['ctrl']['shots']} sot {lsx['ctrl']['sot']} ctl={ctl}" if lsx and lsx.get('ctrl') else (" | LS none" if stt == "in" else "")) + (f" | lineup miss {lih['miss']}/{lia['miss']} chg {lih['chg']}/{lia['chg']} form {lih['form']}({'shift' if lih['fshift'] else 'same'})/{lia['form']}({'shift' if lia['fshift'] else 'same'})" if lih and lia else " | lineups not out"))
                 if time.time() - seen["lastlog"] >= 60:
                     seen["lastlog"] = time.time(); state["samples"] += 1
                     with open(LOG_F, "a") as f:
-                        f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=gid, ph=phase, min=minute, reds=reds, sc=f"{hs}-{as_}",
+                        f.write(json.dumps(dict(t=now.isoformat(timespec="seconds"), g=gid, ph=phase, min=minute, reds=reds, ls=(lsx or {}).get("ctrl"), ctl=ctl, src=("livescore" if lsx else "espn"), sc=f"{hs}-{as_}",
                             sides=[[l, round(p_, 4), a, b, (round(anchored(p_, (a + b) / 2), 4) if a is not None and b is not None else None)] for l, p_, a, b, _, _, _ in rows],
                             overround=(round(sum(yes_asks), 4) if len(yes_asks) == 3 and all(a_ is not None for a_ in yes_asks) else None),
                             depth={m_["ticker"][-6:]: {k_: v_ for k_, v_ in m_.items() if "size" in k_ or "liquidity" in k_ or k_ in ("volume_24h_fp", "open_interest_fp")} for m_ in mk.values()})) + "\n")
@@ -260,7 +319,9 @@ def run(minutes):
                     lineups_ok = (stt == "in") or (lih is not None and lia is not None)                 # pregame tier calls wait for the real lineups
                     tier = K.tier_of(kind, code, fair, mid, reds, li_fav) if (ok and lineups_ok) else None
                     need = MIN_EDGE + (0.04 if reds else 0.0) + (0.04 if code == "D" else 0.0)       # draw sides: the market prices draws better than a goals model; need extra edge                                           # with a red card the model is less certain: ask for more
-                    qual = (e_ >= need and ask <= MAX_VALUE_ASK) or (tier is not None and e_ >= 0.015)    # value pick, or a knowledge-tier call priced at/under fair
+                    if tier is None and ok and ctl and kind == "no" and code == ("A" if ctl == "H" else "H") and reds == 0 and ((hs >= as_) if ctl == "H" else (as_ >= hs)) \
+                       and ((rh + H - ra) if ctl == "H" else (ra - rh - H)) >= -60 and not (li_fav and (li_fav["chg"] >= 5 or li_fav["miss"] >= 3)): tier = "CONTROL"   # 'NO <the other team>' = the controlling side doesn't lose
+                    qual = (e_ >= need and ask <= MAX_VALUE_ASK) or (tier is not None and e_ >= (0.0 if tier == "CONTROL" else 0.015))    # value pick, or a knowledge-tier call priced at/under fair
                     seen["streak"][label] = seen["streak"].get(label, 0) + 1 if qual else 0
                     if seen["streak"][label] >= PERSIST and not any(c_["ticker"] == tk and c_["label"] == label for c_ in state["closed"]):
                         try:                                                                    # REST quotes can be stale: re-price on the real orderbook before entering
@@ -268,7 +329,7 @@ def run(minutes):
                         except Exception: oyb = onb = None
                         if oyb is None or onb is None: continue
                         ask_o, bid_o = ((1 - onb), oyb) if kind == "yes" else ((1 - oyb), onb)
-                        if S.edge(fair, ask_o) < (0.015 if tier else need) or ask_o > MAX_ASK or (not tier and ask_o > MAX_VALUE_ASK): seen["streak"][label] = 0; print(f"  skip {label}: orderbook ask {ask_o:.2f} vs REST {ask:.2f}"); continue
+                        if S.edge(fair, ask_o) < ((0.0 if tier == "CONTROL" else 0.015) if tier else need) or ask_o > MAX_ASK or (not tier and ask_o > MAX_VALUE_ASK): seen["streak"][label] = 0; print(f"  skip {label}: orderbook ask {ask_o:.2f} vs REST {ask:.2f}"); continue
                         ask, bid = ask_o, bid_o
                         cost_ = ask + S.fee(ask); kf = min(0.25 * 0.6 * max(fair - cost_, 0.0) / (1 - cost_), STAKE_FRAC)    # quarter Kelly on a 0.6-haircut edge, capped at 5%
                         stake = kf * state["bank"]; n = max(int(stake // cost_), 1)
