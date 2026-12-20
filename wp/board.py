@@ -47,4 +47,10 @@ for r in rows: by.setdefault(r["sport"],[]).append(r["edge"])
 out.append("\n## Best edge per league\n"); 
 for k,v in sorted(by.items(),key=lambda kv:-max(kv[1])): out.append(f"- {k}: best {max(v)*100:+.1f} pts across {len(v)} sides")
 if unmatched: out.append("\n## Odds games with no Kalshi market\n"+"\n".join("- "+u for u in unmatched[:20]))
+out.append("\n## Every game compared (all sides, best first)\n")
+games={}
+for r in rows: games.setdefault((r["sport"],r["game"],r["kick"]),[]).append(r)
+for (sp_,gm,kick),rs in sorted(games.items(),key=lambda kv:kv[0][2]):
+    out.append(f"**{sp_}: {gm}** ({kick.astimezone(PT):%a %I:%M %p} PT)")
+    for r in sorted(rs,key=lambda r:-r["edge"])[:4]: out.append(f"- {r['what']} {r['side']}: ask {r['ask']:.2f}, fair {r['fair']:.1%}, edge {r['edge']*100:+.1f} pts")
 txt="\n".join(out); print(txt); open("board.md","w").write(txt); print("credits_left",state.get("credits_left"))
