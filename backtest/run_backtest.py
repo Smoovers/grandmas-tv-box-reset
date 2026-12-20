@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,ROOT)
 import scanner as S
 BASE="https://api.elections.kalshi.com/trade-api/v2"
-BANK0=100.0; STAKE=2.00; MAX_OPEN=20.00; DAILY_STOP=-5.00
+BANK0=100.0; STAKE=2.00; KELLY_FRAC=0.25; MAX_OPEN=20.00; DAILY_STOP=-5.00
 MIN_EDGE=0.08; MIN_ASK,MAX_ASK=0.10,0.90; PERSIST=2; MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
 NAMES={"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LA":"Los Angeles Rams","LAC":"Los Angeles Chargers","LV":"Las Vegas Raiders","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SEA":"Seattle Seahawks","SF":"San Francisco 49ers","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
 def kget(u):
@@ -119,7 +119,9 @@ def main():
         for side,ps,price,tk in (("home",wp,ph,mh["ticker"]),("away",pwa,pa,ma["ticker"])):
             ask=min(price+0.01,0.99); e=S.edge(ps,ask) if MIN_ASK<=ask<=MAX_ASK else -1
             k=(gid,side); streak[k]=streak.get(k,0)+1 if e>=MIN_EDGE else 0
-            exposure=sum(p["n"]*p["ask"] for p in open_pos); n=int(STAKE//ask)
+            exposure=sum(p["n"]*p["ask"] for p in open_pos)
+            cost=ask+S.fee(ask); kelly=max((ps-cost)/(1-cost),0.0)                       # full-Kelly fraction of bankroll
+            roll=BANK0+sum(q["pnl"] for q in trades_log); stake=min(STAKE, KELLY_FRAC*kelly*roll); n=int(stake//ask)
             if streak[k]>=PERSIST and k not in entered and n>=1 and exposure+n*ask<=MAX_OPEN and cash>=n*ask+n*S.fee(ask) and day_pnl.get(day,0)>DAILY_STOP:
                 entered.add(k); cash-=n*ask+n*S.fee(ask) -0  # pay price now; fee tracked in pnl
                 cash+=n*S.fee(ask)  # fee is deducted at settlement in pnl; keep cash simple

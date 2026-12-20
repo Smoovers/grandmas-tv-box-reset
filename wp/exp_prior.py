@@ -28,8 +28,8 @@ def variants(X,y,tr,te,sig,total,label):
 # ---- NFL
 from features import make
 df=pd.read_pickle("/home/claude/data/nfl_all.pkl"); df=df[df.posteam.notna()&df.game_seconds_remaining.notna()&df.score_differential.notna()&(df.result!=0)&df.result.notna()].copy()
-X=make(df); X.index=df.index; y=(df.result>0).astype(int).values; tr=(df.season<=2022).values; variants(X,y,tr,~tr,SIG["nfl"],3600,"NFL")
+X=make(df).fillna(0); X.index=df.index; y=(df.result>0).astype(int).values; tr=(df.season<=2022).values; variants(X,y,tr,~tr,SIG["nfl"],3600,"NFL")
 # ---- NBA
 import multi
-N,_=multi.nba(); feats=[c for c in N.columns if c not in("season","gid","y","w")]; N=N[N.has_sp==1].reset_index(drop=True)
+N,_=multi.nba(); feats=[c for c in N.columns if c not in("season","gid","y","w")]; N=N[N.has_sp==1].fillna(0).reset_index(drop=True)
 y=N.y.values; tr=(N.season<=2022).values; variants(N[feats],y,tr,~tr,SIG["nba"],2880,"NBA (games with a pregame spread)")
