@@ -11,9 +11,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: pip install -q scikit-learn==1.9.1 pandas numpy joblib scipy
+      - uses: actions/cache/restore@v4
+        with: {path: backtest/cache, key: bt-cache-v1-none, restore-keys: bt-cache-v1-}
       - name: Build NHL + soccer timelines from ESPN
         run: python3 backtest/make_timelines.py
       - run: python3 backtest/run_backtest.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: backtest/cache, key: "bt-cache-v1-${{ github.run_id }}"}
       - name: Save results
         if: always()
         run: |

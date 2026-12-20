@@ -17,14 +17,24 @@ def kget(u):
             raise
     raise RuntimeError("rate limited: "+u)
 def ts(s): return S.parse_time(s.replace("Z","+00:00") if s.endswith("Z") else s)
-def settled(series):
+import os,gzip,json as _json
+CACHE=os.path.join(os.path.dirname(__file__),"cache"); os.makedirs(CACHE,exist_ok=True)
+def _cached(name,fn):
+    f=os.path.join(CACHE,name+".json.gz")
+    if os.path.exists(f):
+        with gzip.open(f,"rt") as h: return _json.load(h)
+    v=fn()
+    with gzip.open(f,"wt") as h: _json.dump(v,h)
+    return v
+def settled(series): return _cached('st_'+series,lambda:_settled_raw(series))
+def _settled_raw(series):
     out=[]; cur=None; mn=int(datetime(2026,11,28,tzinfo=timezone.utc).timestamp())
     for _ in range(40):
         u=f"{BASE}/markets?series_ticker={series}&status=settled&limit=1000&min_close_ts={mn}"+(f"&cursor={cur}" if cur else "")
         j=kget(u); out+=j.get("markets",[]); cur=j.get("cursor")
         if not cur: break
     return out
-def trades(ticker):
+def _trades_raw(ticker):
     out=[]; cur=None
     for _ in range(60):
         j=kget(f"{BASE}/markets/trades?ticker={ticker}&limit=1000"+(f"&cursor={cur}" if cur else "")); out+=j.get("trades",[]); cur=j.get("cursor")
@@ -34,7 +44,10 @@ def trades(ticker):
         p=t.get("yes_price_dollars")
         p=float(p) if p is not None else (t["yes_price"]/100 if t.get("yes_price") is not None else None)
         if p is not None: ser.append((ts(t["created_time"]),p))
-    ser.sort(); return ser
+    ser.sort(); return [(a.isoformat(),b) for a,b in ser]
+def trades(ticker):
+    raw=_cached("tr_"+ticker.replace("/","_"),lambda:_trades_raw(ticker))
+    return [(datetime.fromisoformat(a),b) for a,b in raw]
 def last(ser,t):
     lo,hi=0,len(ser)
     while lo<hi:
@@ -120,7 +133,7 @@ def main():
             ask=min(price+0.01,0.99); e=S.edge(ps,ask) if MIN_ASK<=ask<=MAX_ASK else -1
             k=(gid,side); streak[k]=streak.get(k,0)+1 if e>=MIN_EDGE else 0
             exposure=sum(p["n"]*p["ask"] for p in open_pos)
-            cost=ask+S.fee(ask); kelly=max((ps-cost)/(1-cost),0.0)                       # full-Kelly fraction of bankroll
+            cost=ask+S.fee(ask); kelly=max((ps-cost)/(1-cost),0.0) if cost<0.995 else 0.0                       # full-Kelly fraction of bankroll
             roll=BANK0+sum(q["pnl"] for q in trades_log); stake=min(STAKE, KELLY_FRAC*kelly*roll); n=int(stake//ask)
             if streak[k]>=PERSIST and k not in entered and n>=1 and exposure+n*ask<=MAX_OPEN and cash>=n*ask+n*S.fee(ask) and day_pnl.get(day,0)>DAILY_STOP:
                 entered.add(k); cash-=n*ask+n*S.fee(ask) -0  # pay price now; fee tracked in pnl
