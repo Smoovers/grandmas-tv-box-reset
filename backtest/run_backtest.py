@@ -105,8 +105,17 @@ def main():
         mid=ph if g["sport"]=="soccer" else (ph+(1-pa))/2
         y=1.0 if hw=="H" else 0.0; c=lambda p:min(max(p,0.01),0.99)
         ll_m+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); ll_k+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); n_s+=1; sp_ll[g["sport"]]=sp_ll.get(g["sport"],[0,0,0]); sp_ll[g["sport"]][0]+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); sp_ll[g["sport"]][1]+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); sp_ll[g["sport"]][2]+=1
-        if abs(wp-mid)>MAX_DISAGREE: continue
         day=t.astimezone(timezone(timedelta(hours=-8))).date().isoformat()
+        # ---- active management: sell when fair value is reached, take profit, or cut a loss
+        for q in [q for q in open_pos if q["gid"]==gid]:
+            pr=ph if q["side"]=="home" else pa; fair=wp if q["side"]=="home" else pwa; bid=max(pr-0.01,0.01); why=None
+            if bid>=fair-0.02 and bid>=q["ask"]+0.03: why="target"
+            elif bid>=q["ask"]+0.12: why="take-profit"
+            elif bid<=q["ask"]-0.12: why="stop"
+            if why:
+                pnl_x=q["n"]*(bid-q["ask"])-q["fee"]*q["n"]-S.fee(bid)*q["n"]; cash+=q["n"]*bid
+                q.update(result="EXIT-"+why,pnl=round(pnl_x,2),exit=round(bid,2)); trades_log.append(q); open_pos.remove(q); day_pnl[day]=day_pnl.get(day,0)+pnl_x
+        if abs(wp-mid)>MAX_DISAGREE: continue
         for side,ps,price,tk in (("home",wp,ph,mh["ticker"]),("away",pwa,pa,ma["ticker"])):
             ask=min(price+0.01,0.99); e=S.edge(ps,ask) if MIN_ASK<=ask<=MAX_ASK else -1
             k=(gid,side); streak[k]=streak.get(k,0)+1 if e>=MIN_EDGE else 0
@@ -119,9 +128,14 @@ def main():
     for p in list(open_pos):
         hw=info[p["gid"]][5]; won=(p["side"]=="home" and hw=="H") or (p["side"]=="away" and hw=="A"); pnl=p["n"]*((1-p["ask"]) if won else -p["ask"])-p["fee"]*p["n"]
         p.update(result="WIN" if won else "LOSS",pnl=round(pnl,2)); trades_log.append(p); open_pos.remove(p); day_pnl[p["day"]]=day_pnl.get(p["day"],0)+pnl
-    pnl=sum(p["pnl"] for p in trades_log); wins=sum(1 for p in trades_log if p["result"]=="WIN")
+    def hold_pnl(p):
+        hw=info[p["gid"]][5]; won=(p["side"]=="home" and hw=="H") or (p["side"]=="away" and hw=="A"); return p["n"]*((1-p["ask"]) if won else -p["ask"])-p["fee"]*p["n"]
+    hold_total=round(sum(hold_pnl(p) for p in trades_log),2); exits=[p for p in trades_log if p["result"].startswith("EXIT")]
+    by_reason={}
+    for p in exits: by_reason.setdefault(p["result"],[0,0.0,0.0]); by_reason[p["result"]][0]+=1; by_reason[p["result"]][1]+=p["pnl"]; by_reason[p["result"]][2]+=hold_pnl(p)
+    pnl=sum(p["pnl"] for p in trades_log); wins=sum(1 for p in trades_log if p["pnl"]>0)
     out=dict(bankroll_start=BANK0,bankroll_end=round(BANK0+pnl,2),pnl=round(pnl,2),trades=len(trades_log),wins=wins,staked=round(sum(p["n"]*p["ask"] for p in trades_log),2),
-             games_replayed=len(sched),by_sport={k:dict(games=sum(1 for x in sched if x[0]['sport']==k),trades=sum(1 for p in trades_log if p['sport']==k),pnl=round(sum(p['pnl'] for p in trades_log if p['sport']==k),2),logloss_model=round(v[0]/v[2],4),logloss_market=round(v[1]/v[2],4)) for k,v in sp_ll.items()},samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
+             games_replayed=len(sched),same_entries_held_to_end_pnl=hold_total,exits={k:dict(n=v[0],pnl_exit=round(v[1],2),pnl_if_held=round(v[2],2)) for k,v in by_reason.items()},by_sport={k:dict(games=sum(1 for x in sched if x[0]['sport']==k),trades=sum(1 for p in trades_log if p['sport']==k),pnl=round(sum(p['pnl'] for p in trades_log if p['sport']==k),2),logloss_model=round(v[0]/v[2],4),logloss_market=round(v[1]/v[2],4)) for k,v in sp_ll.items()},samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
     json.dump(out,open(os.path.join(HERE,"results.json"),"w"),indent=1)
     print(json.dumps({k:v for k,v in out.items() if k!="trade_list"},indent=1))
     for p in trades_log: print(f"  {p['t'][:16]} {p['label']:24s} ask {p['ask']:.2f} model {p['wp']:.0%} x{p['n']} -> {p['result']} {p['pnl']:+.2f}  [{p['gid']}]")
