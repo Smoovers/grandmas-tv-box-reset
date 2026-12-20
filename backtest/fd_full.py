@@ -18,7 +18,7 @@ for y in range(2012, 2027):
             df = pd.read_csv(io.BytesIO(b), encoding="latin-1", on_bad_lines="skip", low_memory=False); df["season"] = y; df = df.dropna(subset=["HomeTeam", "AwayTeam"]); out.append(df); n += len(df)
         except Exception as e: print("parse fail", s, d, str(e)[:60])
     print("season", s, n, flush=True)
-A = pd.concat(out, ignore_index=True, sort=False); A["Date"] = pd.to_datetime(A.Date, dayfirst=True, errors="coerce", format="mixed")
+A = pd.concat(out, ignore_index=True, sort=False); A.columns = [c.replace("\u00ef\u00bb\u00bf", "").replace("\ufeff", "") for c in A.columns]; A = A.loc[:, ~A.columns.duplicated()] if A.columns.duplicated().any() and False else A; A["Date"] = pd.to_datetime(A.Date, dayfirst=True, errors="coerce", format="mixed")
 A = A.dropna(subset=["Date", "FTHG", "FTAG"]); print("matches", len(A), A.Date.min().date(), A.Date.max().date(), "columns", len(A.columns))
 print("latest per division:", A.groupby("Div").Date.max().dt.date.astype(str).to_dict())
 os.makedirs("data", exist_ok=True); A.to_csv("data/fd_full.csv.gz", index=False, compression="gzip"); print("MB", round(os.path.getsize("data/fd_full.csv.gz") / 1e6, 1))
