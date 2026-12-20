@@ -1,0 +1,33 @@
+name: pregame_plus_live
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q scikit-learn==1.9.1 pandas numpy joblib scipy
+      - uses: actions/cache/restore@v4
+        with: {path: backtest/cache, key: bt-cache-v1-none, restore-keys: "bt-cache-v1-"}
+      - name: NFL + NBA - enter pregame on the spread-implied line, manage live
+        run: |
+          B="ONLY=nfl,nba PRE_H=5 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10"
+          env TAG=pre_g10 MAX_GAP_US=0.10 $B python3 backtest/run_backtest.py
+          env TAG=pre_g20 MAX_GAP_US=0.20 $B python3 backtest/run_backtest.py
+          env TAG=pre_g10h4 MAX_GAP_US=0.10 EXIT_HYST=0.04 $B python3 backtest/run_backtest.py
+          env TAG=live_only MAX_GAP_US=0.20 ONLY=nfl,nba PRE_H=0 CAP_FRAC=0.05 KELLY_FRAC=0.25 OPEN_FRAC=0.40 STOP_FRAC=0.10 python3 backtest/run_backtest.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: backtest/cache, key: "bt-cache-v1-pre-${{ github.run_id }}"}
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "scanner-bot"; git config user.email "bot@users.noreply.github.com"
+          git add backtest/results_pre_*.json backtest/results_live_only.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "pregame+live results" -q
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done

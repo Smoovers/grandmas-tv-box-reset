@@ -1,11 +1,12 @@
 """Replay the live strategy on December 2026 NFL games with a fake $100 bankroll (runs on GitHub Actions: needs Kalshi access)."""
 import os, sys, json, math, time, csv
 from datetime import datetime, timezone, timedelta
+from statistics import NormalDist
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys.path.insert(0,ROOT)
 import scanner as S
 BASE="https://api.elections.kalshi.com/trade-api/v2"
 BANK0=100.0
-TAG=os.environ.get('TAG','base'); SUF=os.environ.get('SUF',''); WIN_START=os.environ.get('WIN_START','2026-11-28'); ONLY=set(filter(None,os.environ.get('ONLY','').split(','))); CAP_FRAC=float(os.environ.get('CAP_FRAC','0.02')); KELLY_FRAC=float(os.environ.get('KELLY_FRAC','0.25')); OPEN_FRAC=float(os.environ.get('OPEN_FRAC','0.20')); STOP_FRAC=float(os.environ.get('STOP_FRAC','0.05')); SURE_EDGE=float(os.environ.get('SURE_EDGE','0')); SURE_FRAC=float(os.environ.get('SURE_FRAC','0.6')); UNSURE_FRAC=float(os.environ.get('UNSURE_FRAC','0.1')); ALLIN_BELOW=float(os.environ.get('ALLIN_BELOW','0')); SHRINK_US=float(os.environ.get('SHRINK_US','1.0')); EXIT_HYST=float(os.environ.get('EXIT_HYST','0.01')); MAX_GAP_US=float(os.environ.get('MAX_GAP_US','0.20')); SKIP=set(filter(None,os.environ.get('SKIP','').split(',')))
+TAG=os.environ.get('TAG','base'); SUF=os.environ.get('SUF',''); WIN_START=os.environ.get('WIN_START','2026-11-28'); ONLY=set(filter(None,os.environ.get('ONLY','').split(','))); PRE_H=float(os.environ.get('PRE_H','0')); CAP_FRAC=float(os.environ.get('CAP_FRAC','0.02')); KELLY_FRAC=float(os.environ.get('KELLY_FRAC','0.25')); OPEN_FRAC=float(os.environ.get('OPEN_FRAC','0.20')); STOP_FRAC=float(os.environ.get('STOP_FRAC','0.05')); SURE_EDGE=float(os.environ.get('SURE_EDGE','0')); SURE_FRAC=float(os.environ.get('SURE_FRAC','0.6')); UNSURE_FRAC=float(os.environ.get('UNSURE_FRAC','0.1')); ALLIN_BELOW=float(os.environ.get('ALLIN_BELOW','0')); SHRINK_US=float(os.environ.get('SHRINK_US','1.0')); EXIT_HYST=float(os.environ.get('EXIT_HYST','0.01')); MAX_GAP_US=float(os.environ.get('MAX_GAP_US','0.20')); SKIP=set(filter(None,os.environ.get('SKIP','').split(',')))
 MIN_EDGE=0.08; MIN_ASK,MAX_ASK=0.10,0.90; PERSIST=2; MAX_DISAGREE=0.20; DELAY=30; STALE=300; STEP=60
 NAMES={"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LA":"Los Angeles Rams","LAC":"Los Angeles Chargers","LV":"Las Vegas Raiders","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SEA":"Seattle Seahawks","SF":"San Francisco 49ers","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
 def kget(u):
@@ -80,6 +81,9 @@ def main():
             elif sport=="nba": hn,an,gd,res=g["home_full"],g["away_full"],datetime.strptime(g["date"][:10],"%Y-%m-%d").date(),("H" if float(g["result"])>0 else "A")
             else: hn,an,gd,res=g["home_name"],g["away_name"],datetime.strptime(g["date"][:10],"%Y-%m-%d").date(),g["res"]
             g["home_name"],g["away_name"],g["sport"],g["res"]=hn,an,sport,res; found=None
+            try:
+                sg=float(g["spread_line"] if sport=="nfl" else g["sp"]); sig={"nfl":11.6,"nba":11.9}[sport]; g["prior"]=NormalDist().cdf(sg/sig)
+            except Exception: g["prior"]=None
             if g["game_id"] not in tl: continue
             for e in ev.values():
                 if len(e["teams"])!=2 or abs((e["date"]-gd).days)>1: continue
@@ -95,6 +99,9 @@ def main():
     events=[]
     for (g,mh,ma,th,ta,hw) in sched:
         line=tl[g["game_id"]]; t0,t1=line[0][0],line[-1][0]; t=t0
+        if PRE_H>0 and g.get("prior") is not None:
+            tp=t0-timedelta(hours=PRE_H)
+            while tp<t0: events.append((tp,g["game_id"])); tp+=timedelta(seconds=300)
         while t<=t1+timedelta(minutes=1): events.append((t,g["game_id"])); t+=timedelta(seconds=STEP)
     sp_ll={}
     events.sort(); info={g["game_id"]:(g,mh,ma,th,ta,hw) for (g,mh,ma,th,ta,hw) in sched}; streak={}; entered=set(); settled_games=set()
@@ -111,15 +118,19 @@ def main():
             continue
         if gid in settled_games: continue
         w=[x for x in line if x[0]<=t-timedelta(seconds=DELAY)]
-        if not w: continue
-        wp=w[-1][1]; pwa=w[-1][2]; lh,la=last(th,t),last(ta,t)
+        pre=False
+        if not w:
+            if PRE_H>0 and g.get("prior") is not None: wp=g["prior"]; pwa=1-wp; pre=True
+            else: continue
+        else: wp=w[-1][1]; pwa=w[-1][2]
+        lh,la=last(th,t),last(ta,t)
         ph=lh[1] if lh and (t-lh[0]).total_seconds()<=STALE else None; pa=la[1] if la and (t-la[0]).total_seconds()<=STALE else None
         if ph is None and pa is None: continue
         if ph is None: ph=1-pa
         if pa is None: pa=1-ph
         mid=ph if g["sport"]=="soccer" else (ph+(1-pa))/2
         y=1.0 if hw=="H" else 0.0; c=lambda p:min(max(p,0.01),0.99)
-        ll_m+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); ll_k+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); n_s+=1; sp_ll[g["sport"]]=sp_ll.get(g["sport"],[0,0,0]); sp_ll[g["sport"]][0]+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); sp_ll[g["sport"]][1]+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); sp_ll[g["sport"]][2]+=1
+        if not pre: ll_m+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); ll_k+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); n_s+=1; sp_ll[g["sport"]]=sp_ll.get(g["sport"],[0,0,0]); sp_ll[g["sport"]][0]+=-(y*math.log(c(wp))+(1-y)*math.log(1-c(wp))); sp_ll[g["sport"]][1]+=-(y*math.log(c(mid))+(1-y)*math.log(1-c(mid))); sp_ll[g["sport"]][2]+=1
         if g["sport"]!="soccer" and SHRINK_US<1.0:   # Kalshi beat the model in NFL/NBA/NHL: only act on the part of the gap we trust
             wp=mid+SHRINK_US*(wp-mid); pwa=(1-mid)+SHRINK_US*(pwa-(1-mid))
         day=t.astimezone(timezone(timedelta(hours=-8))).date().isoformat()
@@ -157,7 +168,7 @@ def main():
              games_replayed=len(sched),same_entries_held_to_end_pnl=hold_total,exits={k:dict(n=v[0],pnl_exit=round(v[1],2),pnl_if_held=round(v[2],2)) for k,v in by_reason.items()},by_sport={k:dict(games=sum(1 for x in sched if x[0]['sport']==k),trades=sum(1 for p in trades_log if p['sport']==k),pnl=round(sum(p['pnl'] for p in trades_log if p['sport']==k),2),logloss_model=round(v[0]/v[2],4),logloss_market=round(v[1]/v[2],4)) for k,v in sp_ll.items()},samples=int(n_s),logloss_model=round(ll_m/max(n_s,1),4),logloss_market=round(ll_k/max(n_s,1),4),by_day={k:round(v,2) for k,v in sorted(day_pnl.items())},trade_list=trades_log)
     eq=BANK0; pk=BANK0; dd=0.0
     for p_ in sorted(trades_log,key=lambda z:z["t"]): eq+=p_["pnl"]; pk=max(pk,eq); dd=max(dd,(pk-eq)/pk)
-    out.update(tag=TAG,cap_frac=CAP_FRAC,kelly_frac=KELLY_FRAC,open_frac=OPEN_FRAC,stop_frac=STOP_FRAC,max_drawdown=round(dd,3),sure_edge=SURE_EDGE,allin_below=ALLIN_BELOW,shrink_us=SHRINK_US,max_gap_us=MAX_GAP_US,skip=sorted(SKIP),exit_hyst=EXIT_HYST)
+    out.update(tag=TAG,cap_frac=CAP_FRAC,kelly_frac=KELLY_FRAC,open_frac=OPEN_FRAC,stop_frac=STOP_FRAC,max_drawdown=round(dd,3),sure_edge=SURE_EDGE,allin_below=ALLIN_BELOW,shrink_us=SHRINK_US,max_gap_us=MAX_GAP_US,pre_hours=PRE_H,skip=sorted(SKIP),exit_hyst=EXIT_HYST)
     json.dump(out,open(os.path.join(HERE,"results_"+TAG+".json"),"w"),indent=1)
     print(json.dumps({k:v for k,v in out.items() if k!="trade_list"},indent=1))
     for p in trades_log: print(f"  {p['t'][:16]} {p['label']:24s} ask {p['ask']:.2f} model {p['wp']:.0%} x{p['n']} -> {p['result']} {p['pnl']:+.2f}  [{p['gid']}]")
