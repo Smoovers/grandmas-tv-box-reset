@@ -4,7 +4,9 @@ import os, io, urllib.request, pandas as pd
 R = "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/"; os.makedirs("data/tm", exist_ok=True)
 def dl(n):
     p = f"/tmp/{n}"; 
-    if not os.path.exists(p): urllib.request.urlretrieve(R + n, p)
+    if not os.path.exists(p):
+        rq = urllib.request.Request(R + n, headers={"User-Agent": "Mozilla/5.0"})
+        open(p, "wb").write(urllib.request.urlopen(rq, timeout=300).read())
     return p
 LG = ["GB1", "ES1", "L1", "IT1", "FR1", "NL1", "PO1", "TR1", "SC1", "BE1", "GR1"]
 g = pd.read_csv(dl("games.csv.gz"), low_memory=False); print("games cols", list(g.columns)); print(g.competition_id.value_counts().head(25).to_dict())
