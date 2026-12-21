@@ -180,3 +180,6 @@ Live picks: Everton NO (ask 0.75, CUT -0.15 though the price later moved +20 pts
 - NEC (win v bottom team, no home win yet): recent form beyond rating is real but tiny (+0.05 per goal), so weighting the matchup gap over winless home form was right; model only 61%, so the win was good but not a lock.
 - Atletico (NO Celta, 'plays well on the road'): road form beyond rating did NOT hold out of time (train -0.061 t-3.1, test -0.020 t-0.7). Class gap (rating gap ~190) carried it.
 - Combined his form/home/road signals cut goal-diff RMSE by only 0.16% (1.6403 -> 1.6377). Not built into the numbers yet; draw-proneness is the only one worth adding for NOT-LOSE tiers.
+
+## 2026-12-21 Saudi Pro League ratings (new)
+Livescore date feed only holds the current season (144 league games). Seeded each club from 2025-26 points/game (1450+130*(ppg-1.35); promoted clubs 1.0 ppg), replayed all 2026-27 results with the same Elo as other leagues. Stored as sa.1|Name in wp/soccer_model.json. Thin data (about 16 games per club, seed is a guess), so lower trust than the 10-year leagues. No tier calls for Saudi until validated. Script: wp/saudi_ratings.py.
