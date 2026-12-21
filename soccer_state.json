@@ -1,5 +1,5 @@
 {
- "bank": 36.56,
+ "bank": 37.24,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -277,19 +277,18 @@
    "thesis": "NOT-LOSE live NO Club Brugge: model 94% vs ask 0.88, market mid 0.88; ratings through 2026-12-16; reds 0/0",
    "ticker": "KXBELGIANPLGAME-26DEC20USGBRU-BRU",
    "tier": "NOT-LOSE"
-  }
- ],
- "cut_watch": [],
- "open": {
-  "KXSERIEAGAME-26DEC20ATANAP-ATA": {
+  },
+  {
    "anchored_fair": 0.7535,
    "ask": 0.64,
    "bid_at_entry": 0.63,
    "cut_streak": 0,
    "entry_reds": 1,
    "entry_score": "1-1",
+   "exit": "settle",
    "fair": 0.843,
    "fee": 0.02,
+   "final": "2-2",
    "game": "ita.1:401874777",
    "kick": "2026-12-20T19:45Z",
    "kind": "no",
@@ -319,17 +318,21 @@
    "minute": 41,
    "n": 2,
    "phase": "live",
+   "pnl": 0.68,
    "reds_entry": [
     1,
     0
    ],
+   "result": "WIN",
    "settles_on": "H",
    "t": "2026-12-20T20:26:01+00:00",
    "thesis": "VALUE live NO Atalanta: model 84% vs ask 0.64, market mid 0.64; ratings through 2026-12-16; reds 1/0",
    "ticker": "KXSERIEAGAME-26DEC20ATANAP-ATA",
    "tier": "VALUE"
   }
- },
+ ],
+ "cut_watch": [],
+ "open": {},
  "samples": 5225,
  "seen": {
   "bel.1:401878907": {
