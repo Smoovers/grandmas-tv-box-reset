@@ -5,9 +5,13 @@ on:
       minutes:
         description: "Minutes to watch soccer (Actions minutes used)"
         default: "170"
+      chain:
+        description: "Re-dispatch itself when done (keeps the forward test running)"
+        default: "yes"
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency:
   group: live_soccer
 jobs:
@@ -36,3 +40,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "soccer paper state" -q
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 3; done
+      - name: Chain next run (keeps it running without me)
+        if: success() && github.event.inputs.chain != 'no'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run live_soccer.yml --ref main -f minutes=170 -f chain=yes -R "${{ github.repository }}"
