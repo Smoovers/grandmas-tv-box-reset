@@ -16,7 +16,7 @@ from scipy.stats import poisson
 
 B = "https://site.api.espn.com/apis/site/v2/sports"
 SL = {"eng.1": "en.1", "esp.1": "es.1", "ger.1": "de.1", "ita.1": "it.1", "fra.1": "fr.1", "ned.1": "nl.1",
-      "por.1": "pt.1", "tur.1": "tr.1", "sco.1": "sco.1", "bel.1": "be.1", "gre.1": "gr.1"}
+      "por.1": "pt.1", "tur.1": "tr.1", "sco.1": "sco.1", "bel.1": "be.1", "gre.1": "gr.1", "ksa.1": "sa.1"}
 BANK = float(os.environ.get("BANK", "47")); STAKE_FRAC = float(os.environ.get("STAKE_FRAC", "0.05"))
 MIN_EDGE = float(os.environ.get("MIN_EDGE", "0.12")); PERSIST = int(os.environ.get("PERSIST", "2"))
 MIN_ASK, MAX_ASK, MAX_VALUE_ASK = 0.10, 0.93, 0.90; MAX_SPREAD = 0.06; EXIT_HYST = 0.02; POLL = 60
