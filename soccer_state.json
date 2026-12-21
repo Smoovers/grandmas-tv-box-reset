@@ -1,5 +1,5 @@
 {
- "bank": 37.24,
+ "bank": 36.95,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -329,11 +329,168 @@
    "thesis": "VALUE live NO Atalanta: model 84% vs ask 0.64, market mid 0.64; ratings through 2026-12-16; reds 1/0",
    "ticker": "KXSERIEAGAME-26DEC20ATANAP-ATA",
    "tier": "VALUE"
+  },
+  {
+   "anchored_fair": 0.9277,
+   "ask": 0.91,
+   "bid_at_entry": 0.9,
+   "cut_streak": 0,
+   "entry_reds": 0,
+   "entry_score": "0-2",
+   "exit": "settle",
+   "fair": 0.9454,
+   "fee": 0.01,
+   "final": "0-2",
+   "game": "eng.1:401879202",
+   "kick": "2026-12-21T20:00Z",
+   "kind": "no",
+   "label": "NO Chelsea",
+   "lineup": {
+    "away": {
+     "chg": 4,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 1,
+     "missing": [
+      "Victor Lindel\u00f6f"
+     ],
+     "prev_form": "4-2-3-1"
+    },
+    "home": {
+     "chg": 3,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 1,
+     "missing": [
+      "Cole Palmer"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 39,
+   "n": 1,
+   "phase": "live",
+   "pnl": 0.08,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "WIN",
+   "settles_on": "H",
+   "t": "2026-12-21T20:38:30+00:00",
+   "thesis": "NOT-LOSE live NO Chelsea: model 95% vs ask 0.91, market mid 0.91; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXEPLGAME-26DEC21CFCAVL-CFC",
+   "tier": "NOT-LOSE"
+  },
+  {
+   "anchored_fair": 0.3185,
+   "ask": 0.25,
+   "bid_at_entry": 0.24,
+   "cut_reason": "state changed: entered at 0-0 reds 0, now 3-4 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "0-0",
+   "exit": "sold @0.13 min 76",
+   "fair": 0.4023,
+   "fee": 0.02,
+   "final": "3-4",
+   "game": "por.1:401885362",
+   "hold_pnl": -0.81,
+   "hold_result": "LOSS",
+   "kick": "2026-12-21T20:45Z",
+   "kind": "no",
+   "label": "NO FC Porto",
+   "lineup": {
+    "away": {
+     "chg": 4,
+     "form": "4-3-3",
+     "fshift": false,
+     "miss": 0,
+     "missing": [],
+     "prev_form": "4-3-3"
+    },
+    "home": {
+     "chg": 1,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Sorriso",
+      "Rom\u00e9o Beney"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 6,
+   "n": 3,
+   "phase": "live",
+   "pnl": -0.45,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "A",
+   "t": "2026-12-21T20:54:30+00:00",
+   "thesis": "VALUE live NO FC Porto: model 40% vs ask 0.25, market mid 0.24; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXLIGAPORTUGALGAME-26DEC21FAMFCP-FCP",
+   "tier": "VALUE"
+  },
+  {
+   "anchored_fair": 0.9279,
+   "ask": 0.91,
+   "bid_at_entry": 0.9,
+   "cut_streak": 0,
+   "entry_reds": 0,
+   "entry_score": "3-4",
+   "exit": "settle",
+   "fair": 0.9457,
+   "fee": 0.01,
+   "final": "3-4",
+   "game": "por.1:401885362",
+   "kick": "2026-12-21T20:45Z",
+   "kind": "yes",
+   "label": "FC Porto YES",
+   "lineup": {
+    "away": {
+     "chg": 4,
+     "form": "4-3-3",
+     "fshift": false,
+     "miss": 0,
+     "missing": [],
+     "prev_form": "4-3-3"
+    },
+    "home": {
+     "chg": 1,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Sorriso",
+      "Rom\u00e9o Beney"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 88,
+   "n": 1,
+   "phase": "live",
+   "pnl": 0.08,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "WIN",
+   "settles_on": "A",
+   "t": "2026-12-21T22:36:30+00:00",
+   "thesis": "WIN live FC Porto YES: model 95% vs ask 0.91, market mid 0.91; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXLIGAPORTUGALGAME-26DEC21FAMFCP-FCP",
+   "tier": "WIN"
   }
  ],
  "cut_watch": [],
  "open": {},
- "samples": 5225,
+ "samples": 5382,
  "seen": {
   "bel.1:401878907": {
    "lastlog": 1797797293.291261,
@@ -399,6 +556,17 @@
     "NO Everton": 0,
     "NO Nottingham Forest": 0,
     "Nottingham Forest YES": 0
+   }
+  },
+  "eng.1:401879202": {
+   "lastlog": 1797890315.8484259,
+   "streak": {
+    "Aston Villa YES": 0,
+    "Chelsea YES": 0,
+    "Draw YES": 0,
+    "NO Aston Villa": 0,
+    "NO Chelsea": 2,
+    "NO Draw": 0
    }
   },
   "eng.1:401879204": {
@@ -575,6 +743,17 @@
     "NO C.D. Nacional": 0,
     "NO Draw": 0,
     "NO Moreirense": 0
+   }
+  },
+  "por.1:401885362": {
+   "lastlog": 1797892895.7752652,
+   "streak": {
+    "Draw YES": 0,
+    "FC Famalicao YES": 0,
+    "FC Porto YES": 2,
+    "NO Draw": 0,
+    "NO FC Famalicao": 0,
+    "NO FC Porto": 0
    }
   },
   "sco.1:401878304": {
