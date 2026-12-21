@@ -44,6 +44,8 @@ def get(u):
 
 import knowledge as K
 GS_G = 0.10
+_LS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "league_shift.json")))
+LSHIFT = {"sco.1": _LS["SC0"], "gr.1": _LS["G1"], "nl.1": _LS["N1"], "tr.1": _LS["T1"], "pt.1": _LS["P1"], "en.1": _LS["E0"], "es.1": _LS["SP1"], "it.1": _LS["I1"], "de.1": _LS["D1"], "fr.1": _LS["F1"], "be.1": _LS["B1"]}
 DC_RHO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dc_model.json")))["rho"]
 M = json.load(open(os.path.join(HERE, "soccer_model.json")))
 a1, a2, c, H, F, elo = M["a1"], M["a2"], M["c"], M["H"], M["F"], M["elo"]
@@ -317,7 +319,7 @@ def run(minutes):
                     e_ = S.edge(fair, ask) if ok else -1
                     li_fav = None if code == "D" else ((lih if code == "H" else lia) if kind == "yes" else (lih if code == "H" else lia))
                     lineups_ok = (stt == "in") or (lih is not None and lia is not None)                 # pregame tier calls wait for the real lineups
-                    tier = K.tier_of(kind, code, fair, mid, reds, li_fav) if (ok and lineups_ok) else None
+                    tier = K.tier_of(kind, code, fair + LSHIFT.get(lg, 0.0) * (1.0 if kind == "yes" else 0.5), mid, reds, li_fav) if (ok and lineups_ok) else None   # league favourite-bias (Jacob's dominant-club leagues)
                     need = MIN_EDGE + (0.04 if reds else 0.0) + (0.04 if code == "D" else 0.0)       # draw sides: the market prices draws better than a goals model; need extra edge                                           # with a red card the model is less certain: ask for more
                     if tier is None and ok and ctl and kind == "no" and code == ("A" if ctl == "H" else "H") and reds == 0 and ((hs >= as_) if ctl == "H" else (as_ >= hs)) \
                        and ((rh + H - ra) if ctl == "H" else (ra - rh - H)) >= -60 and not (li_fav and (li_fav["chg"] >= 5 or li_fav["miss"] >= 3)): tier = "CONTROL"   # 'NO <the other team>' = the controlling side doesn't lose
