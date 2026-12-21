@@ -1,0 +1,12 @@
+name: board_today
+on: workflow_dispatch
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy scipy
+      - run: python3 tools/board_today.py
