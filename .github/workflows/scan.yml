@@ -1,11 +1,11 @@
 name: scan
 
 on:
-  # schedule:
+  schedule:
     # Every 20 min from 6am to midnight Pacific (UTC 14:00-07:59), every day: NBA/NHL/soccer play daily.
     # About 1,640 of the 2,000 free private Actions minutes per month. Runs are short (<1 min each).
-    # PAUSED 2026-12-20: out of Actions minutes (every run was failing). Re-enable after the monthly reset, ideally at a slower pace (see note above).
-    # - cron: "*/20 14-23,0-7 * * *"
+    # Re-enabled 2026-12-21 while the repo is PUBLIC (free minutes). PAUSE THIS before making the repo private again.
+    - cron: "*/20 14-23,0-7 * * *"
   workflow_dispatch: {}
 
 permissions:
