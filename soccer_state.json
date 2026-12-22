@@ -1,5 +1,5 @@
 {
- "bank": 36.95,
+ "bank": 36.05,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -486,11 +486,114 @@
    "thesis": "WIN live FC Porto YES: model 95% vs ask 0.91, market mid 0.91; ratings through 2026-12-16; reds 0/0",
    "ticker": "KXLIGAPORTUGALGAME-26DEC21FAMFCP-FCP",
    "tier": "WIN"
+  },
+  {
+   "anchored_fair": 0.6029,
+   "ask": 0.52,
+   "bid_at_entry": 0.51,
+   "cut_reason": "state changed: entered at 0-1 reds 0, now 2-1 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "0-1",
+   "exit": "sold @0.26 min 58",
+   "fair": 0.71,
+   "fee": 0.02,
+   "final": "2-1",
+   "game": "por.1:401885358",
+   "kick": "2026-12-22T20:45Z",
+   "kind": "no",
+   "label": "NO Sporting CP",
+   "lineup": {
+    "away": {
+     "chg": 1,
+     "form": "3-5-2",
+     "fshift": true,
+     "miss": 0,
+     "missing": [],
+     "prev_form": "3-4-2-1"
+    },
+    "home": {
+     "chg": 3,
+     "form": "4-2-3-1",
+     "fshift": true,
+     "miss": 1,
+     "missing": [
+      "Maxi Ara\u00fajo"
+     ],
+     "prev_form": "4-3-3"
+    }
+   },
+   "minute": 53,
+   "n": 3,
+   "phase": "live",
+   "pnl": -0.9,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-22T21:42:52+00:00",
+   "thesis": "VALUE live NO Sporting CP: model 71% vs ask 0.52, market mid 0.48; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXLIGAPORTUGALGAME-26DEC22SPOEST-SPO",
+   "tier": "VALUE"
   }
  ],
- "cut_watch": [],
+ "cut_watch": [
+  {
+   "anchored_fair": 0.6029,
+   "ask": 0.52,
+   "bid_at_entry": 0.51,
+   "cut_reason": "state changed: entered at 0-1 reds 0, now 2-1 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "0-1",
+   "exit": "sold @0.26 min 58",
+   "fair": 0.71,
+   "fee": 0.02,
+   "final": "2-1",
+   "game": "por.1:401885358",
+   "kick": "2026-12-22T20:45Z",
+   "kind": "no",
+   "label": "NO Sporting CP",
+   "lineup": {
+    "away": {
+     "chg": 1,
+     "form": "3-5-2",
+     "fshift": true,
+     "miss": 0,
+     "missing": [],
+     "prev_form": "3-4-2-1"
+    },
+    "home": {
+     "chg": 3,
+     "form": "4-2-3-1",
+     "fshift": true,
+     "miss": 1,
+     "missing": [
+      "Maxi Ara\u00fajo"
+     ],
+     "prev_form": "4-3-3"
+    }
+   },
+   "minute": 53,
+   "n": 3,
+   "phase": "live",
+   "pnl": -0.9,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-22T21:42:52+00:00",
+   "thesis": "VALUE live NO Sporting CP: model 71% vs ask 0.52, market mid 0.48; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXLIGAPORTUGALGAME-26DEC22SPOEST-SPO",
+   "tier": "VALUE"
+  }
+ ],
  "open": {},
- "samples": 5825,
+ "samples": 5965,
  "seen": {
   "bel.1:401878907": {
    "lastlog": 1797797293.291261,
@@ -735,7 +838,7 @@
    }
   },
   "por.1:401885358": {
-   "lastlog": 1797968164.664035,
+   "lastlog": 1797978597.1958482,
    "streak": {
     "Draw YES": 0,
     "Estoril YES": 0,
@@ -768,7 +871,7 @@
    }
   },
   "por.1:401885363": {
-   "lastlog": 1797968164.6630769,
+   "lastlog": 1797971877.524747,
    "streak": {
     "Acad\u00e9mico de Viseu YES": 0,
     "Braga YES": 0,
