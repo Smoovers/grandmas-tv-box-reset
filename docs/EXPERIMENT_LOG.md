@@ -266,3 +266,11 @@ Guesses written BEFORE looking, then results:
 Other: home win in the test window ran ~4.5 pts BELOW what Elo+HFA(35) expects (Elo expected ~0.56, actual ~0.52): the HFA constant is too high for 2025-26+; home edge in hockey is now ~52%. That shift is what hurts calibration, not goalies.
 Who was more correct: no market. My guesses: 2 right/half right, 3 wrong. Verdict: goalie SV%, backup flag, Elo shrink all DEAD. Useful fact kept: hockey home-ice is ~52% now, and a rested/raw Elo with HFA ~35 over-gives the home team ~4 pts; if the hockey live model uses an HFA prior, lower it.
 Next NHL items: pull NHL closing odds (still missing) or log Kalshi NHL quotes in a game window; check nhl_wp calibration against the lead table (up1 after P2 77%, up2 90%, up3 94%); re-fit HFA on the latest two seasons. Next sport: football (NFL), then soccer (check soccer_log growth, rerun pregame track + live Brier test, late-game overconfidence flag).
+
+## 2026-12-22 ~08:15 PT — Hourly cycle 7: NFL in-game calibration (wp/nfl_ingame_learn.py, workflow nfl_ingame; nflverse pbp 1999-2026, nfl_wp refit on <=2022, test 2023+)
+Guesses written BEFORE running (results appended below once the run finishes):
+1. Home up 7 at HT wins ~72%; up 14 at HT ~88%.
+2. With 5 min left: leader by 1-3 wins ~68%, by 4-7 ~80%, by 8-14 ~93%.
+3. With 2 min left: leader by 1-3 ~78%, by 4-7 ~90%.
+4. nfl_wp (uses spread) is within +/-0.003 log loss of nflfastR wp (tie), and beats a plain normal(spread, lead) with sigma 11.6 early (3600-1800 s) but ties it late.
+5. nfl_wp is overconfident at 70-90% (same fat-tail pattern seen in NBA/soccer).
