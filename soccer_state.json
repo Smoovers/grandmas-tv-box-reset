@@ -490,7 +490,7 @@
  ],
  "cut_watch": [],
  "open": {},
- "samples": 5382,
+ "samples": 5421,
  "seen": {
   "bel.1:401878907": {
    "lastlog": 1797797293.291261,
@@ -754,6 +754,17 @@
     "NO Draw": 0,
     "NO FC Famalicao": 0,
     "NO FC Porto": 0
+   }
+  },
+  "por.1:401885363": {
+   "lastlog": 1797946938.4107814,
+   "streak": {
+    "Acad\u00e9mico de Viseu YES": 0,
+    "Braga YES": 0,
+    "Draw YES": 0,
+    "NO Acad\u00e9mico de Viseu": 0,
+    "NO Braga": 0,
+    "NO Draw": 0
    }
   },
   "sco.1:401878304": {
