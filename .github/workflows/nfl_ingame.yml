@@ -1,0 +1,21 @@
+name: nfl_ingame
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pandas numpy scikit-learn scipy
+      - name: pull nflverse pbp
+        run: |
+          mkdir -p /tmp/pbp
+          for y in $(seq 1999 2026); do curl -sfL -o /tmp/pbp/pbp_$y.csv.gz https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_$y.csv.gz || echo miss $y; done
+          python3 wp/build_nfl.py /tmp/pbp /tmp/pbp.pkl
+      - run: python3 -u wp/nfl_ingame_learn.py /tmp/pbp.pkl 2>&1 | tee nfl_ingame_out.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: out, path: nfl_ingame_out.txt}
