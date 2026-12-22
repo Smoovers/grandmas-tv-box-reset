@@ -1,9 +1,9 @@
 {
   "closed": [],
-  "credits_left": 400,
+  "credits_left": 398,
   "events_cache": {
     "NBA": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-23T00:10:00Z"
@@ -32,7 +32,7 @@
       ]
     },
     "NFL": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-25T01:15:00Z"
@@ -81,11 +81,59 @@
         },
         {
           "commence_time": "2026-12-29T01:15:00Z"
+        },
+        {
+          "commence_time": "2027-01-01T01:15:00Z"
+        },
+        {
+          "commence_time": "2027-01-02T21:30:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T01:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T21:05:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T21:05:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T21:25:00Z"
+        },
+        {
+          "commence_time": "2027-01-04T01:20:00Z"
+        },
+        {
+          "commence_time": "2027-01-05T01:15:00Z"
         }
       ]
     },
     "NHL": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-23T00:07:00Z"
@@ -123,7 +171,7 @@
       ]
     },
     "austria_bundesliga": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-22T18:30:00Z"
@@ -146,7 +194,7 @@
       ]
     },
     "belgium_first_div": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-26T12:30:00Z"
@@ -178,11 +226,11 @@
       ]
     },
     "denmark_superliga": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": []
     },
     "epl": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-26T12:30:00Z"
@@ -250,7 +298,7 @@
       ]
     },
     "france_ligue_one": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-02T16:00:00Z"
@@ -309,7 +357,7 @@
       ]
     },
     "germany_bundesliga": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-08T19:30:00Z"
@@ -368,7 +416,7 @@
       ]
     },
     "greece_super_league": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-23T18:00:00Z"
@@ -376,7 +424,7 @@
       ]
     },
     "italy_serie_a": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-02T11:30:00Z"
@@ -441,7 +489,7 @@
       ]
     },
     "netherlands_eredivisie": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-08T19:00:00Z"
@@ -473,15 +521,15 @@
       ]
     },
     "norway_eliteserien": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": []
     },
     "poland_ekstraklasa": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": []
     },
     "portugal_primeira_liga": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-22T18:45:00Z"
@@ -507,7 +555,7 @@
       ]
     },
     "spain_la_liga": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-02T13:00:00Z"
@@ -572,7 +620,7 @@
       ]
     },
     "spl": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2026-12-26T15:00:00Z"
@@ -591,23 +639,41 @@
         },
         {
           "commence_time": "2026-12-27T12:00:00Z"
+        },
+        {
+          "commence_time": "2026-12-30T19:45:00Z"
+        },
+        {
+          "commence_time": "2026-12-30T19:45:00Z"
+        },
+        {
+          "commence_time": "2026-12-30T19:45:00Z"
+        },
+        {
+          "commence_time": "2026-12-30T19:45:00Z"
+        },
+        {
+          "commence_time": "2026-12-30T19:45:00Z"
+        },
+        {
+          "commence_time": "2026-12-30T19:45:00Z"
         }
       ]
     },
     "sweden_allsvenskan": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": []
     },
     "switzerland_superleague": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": []
     },
     "turkey_super_league": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": []
     },
     "uefa_champs_league": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-19T17:45:00Z"
@@ -666,11 +732,11 @@
       ]
     },
     "uefa_europa_conference_league": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": []
     },
     "uefa_europa_league": {
-      "at": "2026-12-22T17:12:23.751999+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "events": [
         {
           "commence_time": "2027-01-21T17:45:00Z"
@@ -732,106 +798,86 @@
   "ignored": [],
   "odds_cache": {
     "NBA": {
-      "at": "2026-12-21T23:13:43.208249+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "games": [
         {
+          "away_team": "Toronto Raptors",
+          "commence_time": "2026-12-23T00:10:00Z",
+          "home_team": "Washington Wizards",
+          "probs": {
+            "Toronto Raptors": 0.4895,
+            "Washington Wizards": 0.5105,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Detroit Pistons",
+          "commence_time": "2026-12-23T01:10:00Z",
+          "home_team": "Oklahoma City Thunder",
+          "probs": {
+            "Detroit Pistons": 0.4805,
+            "Oklahoma City Thunder": 0.5195,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "Dallas Mavericks",
+          "commence_time": "2026-12-23T03:40:00Z",
+          "home_team": "Golden State Warriors",
+          "probs": {
+            "Dallas Mavericks": 0.4289,
+            "Golden State Warriors": 0.5711,
+            "_books": 9
+          }
+        },
+        {
+          "away_team": "San Antonio Spurs",
+          "commence_time": "2026-12-25T17:00:00Z",
+          "home_team": "New York Knicks",
+          "probs": {
+            "New York Knicks": 0.4081,
+            "San Antonio Spurs": 0.5919,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Miami Heat",
+          "commence_time": "2026-12-25T19:30:00Z",
+          "home_team": "Boston Celtics",
+          "probs": {
+            "Boston Celtics": 0.6705,
+            "Miami Heat": 0.3295,
+            "_books": 5
+          }
+        },
+        {
           "away_team": "Philadelphia 76ers",
-          "commence_time": "2026-12-22T00:10:00Z",
-          "home_team": "Charlotte Hornets",
-          "probs": {
-            "Charlotte Hornets": 0.4675,
-            "Philadelphia 76ers": 0.5325,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "New York Knicks",
-          "commence_time": "2026-12-22T00:10:00Z",
-          "home_team": "Cleveland Cavaliers",
-          "probs": {
-            "Cleveland Cavaliers": 0.5426,
-            "New York Knicks": 0.4574,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Sacramento Kings",
-          "commence_time": "2026-12-22T00:10:00Z",
-          "home_team": "Orlando Magic",
-          "probs": {
-            "Orlando Magic": 0.8078,
-            "Sacramento Kings": 0.1922,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Portland Trail Blazers",
-          "commence_time": "2026-12-22T00:40:00Z",
-          "home_team": "Brooklyn Nets",
-          "probs": {
-            "Brooklyn Nets": 0.2495,
-            "Portland Trail Blazers": 0.7505,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Chicago Bulls",
-          "commence_time": "2026-12-22T00:40:00Z",
-          "home_team": "Miami Heat",
-          "probs": {
-            "Chicago Bulls": 0.2982,
-            "Miami Heat": 0.7018,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Memphis Grizzlies",
-          "commence_time": "2026-12-22T01:10:00Z",
-          "home_team": "New Orleans Pelicans",
-          "probs": {
-            "Memphis Grizzlies": 0.6123,
-            "New Orleans Pelicans": 0.3877,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Milwaukee Bucks",
-          "commence_time": "2026-12-22T01:10:00Z",
-          "home_team": "San Antonio Spurs",
-          "probs": {
-            "Milwaukee Bucks": 0.1922,
-            "San Antonio Spurs": 0.8078,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Phoenix Suns",
-          "commence_time": "2026-12-22T01:10:00Z",
-          "home_team": "Minnesota Timberwolves",
-          "probs": {
-            "Minnesota Timberwolves": 0.741,
-            "Phoenix Suns": 0.259,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Indiana Pacers",
-          "commence_time": "2026-12-22T03:10:00Z",
+          "commence_time": "2026-12-25T22:00:00Z",
           "home_team": "Los Angeles Lakers",
           "probs": {
-            "Indiana Pacers": 0.2298,
-            "Los Angeles Lakers": 0.7702,
-            "_books": 9
+            "Los Angeles Lakers": 0.7173,
+            "Philadelphia 76ers": 0.2827,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Oklahoma City Thunder",
+          "commence_time": "2026-12-26T01:00:00Z",
+          "home_team": "Minnesota Timberwolves",
+          "probs": {
+            "Minnesota Timberwolves": 0.5884,
+            "Oklahoma City Thunder": 0.4116,
+            "_books": 5
           }
         },
         {
           "away_team": "Denver Nuggets",
-          "commence_time": "2026-12-22T03:40:00Z",
-          "home_team": "Los Angeles Clippers",
+          "commence_time": "2026-12-26T03:30:00Z",
+          "home_team": "Golden State Warriors",
           "probs": {
-            "Denver Nuggets": 0.7904,
-            "Los Angeles Clippers": 0.2096,
-            "_books": 9
+            "Denver Nuggets": 0.4935,
+            "Golden State Warriors": 0.5065,
+            "_books": 5
           }
         }
       ]
@@ -1012,56 +1058,16 @@
       ]
     },
     "NHL": {
-      "at": "2026-12-21T23:13:43.208249+00:00",
+      "at": "2026-12-22T20:06:22.085798+00:00",
       "games": [
-        {
-          "away_team": "Columbus Blue Jackets",
-          "commence_time": "2026-12-22T00:10:00Z",
-          "home_team": "Philadelphia Flyers",
-          "probs": {
-            "Columbus Blue Jackets": 0.518,
-            "Philadelphia Flyers": 0.482,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "St Louis Blues",
-          "commence_time": "2026-12-22T00:10:00Z",
-          "home_team": "Florida Panthers",
-          "probs": {
-            "Florida Panthers": 0.6643,
-            "St Louis Blues": 0.3357,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Utah Mammoth",
-          "commence_time": "2026-12-22T02:10:00Z",
-          "home_team": "Vancouver Canucks",
-          "probs": {
-            "Utah Mammoth": 0.7173,
-            "Vancouver Canucks": 0.2827,
-            "_books": 9
-          }
-        },
-        {
-          "away_team": "Carolina Hurricanes",
-          "commence_time": "2026-12-22T03:10:00Z",
-          "home_team": "Vegas Golden Knights",
-          "probs": {
-            "Carolina Hurricanes": 0.5878,
-            "Vegas Golden Knights": 0.4122,
-            "_books": 9
-          }
-        },
         {
           "away_team": "New Jersey Devils",
           "commence_time": "2026-12-23T00:07:00Z",
           "home_team": "New York Rangers",
           "probs": {
-            "New Jersey Devils": 0.5902,
-            "New York Rangers": 0.4098,
-            "_books": 8
+            "New Jersey Devils": 0.5965,
+            "New York Rangers": 0.4035,
+            "_books": 9
           }
         },
         {
@@ -1069,9 +1075,9 @@
           "commence_time": "2026-12-23T00:08:00Z",
           "home_team": "New York Islanders",
           "probs": {
-            "Boston Bruins": 0.5,
-            "New York Islanders": 0.5,
-            "_books": 8
+            "Boston Bruins": 0.5105,
+            "New York Islanders": 0.4895,
+            "_books": 9
           }
         },
         {
@@ -1079,9 +1085,9 @@
           "commence_time": "2026-12-23T00:09:00Z",
           "home_team": "Detroit Red Wings",
           "probs": {
-            "Detroit Red Wings": 0.5794,
-            "Toronto Maple Leafs": 0.4206,
-            "_books": 8
+            "Detroit Red Wings": 0.5815,
+            "Toronto Maple Leafs": 0.4185,
+            "_books": 9
           }
         },
         {
@@ -1089,9 +1095,9 @@
           "commence_time": "2026-12-23T00:10:00Z",
           "home_team": "Pittsburgh Penguins",
           "probs": {
-            "Buffalo Sabres": 0.517,
-            "Pittsburgh Penguins": 0.483,
-            "_books": 8
+            "Buffalo Sabres": 0.5197,
+            "Pittsburgh Penguins": 0.4803,
+            "_books": 9
           }
         },
         {
@@ -1099,9 +1105,9 @@
           "commence_time": "2026-12-23T00:11:00Z",
           "home_team": "Columbus Blue Jackets",
           "probs": {
-            "Columbus Blue Jackets": 0.405,
-            "Montr\u00e9al Canadiens": 0.595,
-            "_books": 5
+            "Columbus Blue Jackets": 0.4015,
+            "Montr\u00e9al Canadiens": 0.5985,
+            "_books": 9
           }
         },
         {
@@ -1109,9 +1115,9 @@
           "commence_time": "2026-12-23T00:12:00Z",
           "home_team": "Tampa Bay Lightning",
           "probs": {
-            "St Louis Blues": 0.328,
-            "Tampa Bay Lightning": 0.672,
-            "_books": 8
+            "St Louis Blues": 0.3326,
+            "Tampa Bay Lightning": 0.6674,
+            "_books": 9
           }
         },
         {
@@ -1119,9 +1125,9 @@
           "commence_time": "2026-12-23T01:08:00Z",
           "home_team": "Minnesota Wild",
           "probs": {
-            "Los Angeles Kings": 0.3649,
-            "Minnesota Wild": 0.6351,
-            "_books": 8
+            "Los Angeles Kings": 0.3578,
+            "Minnesota Wild": 0.6422,
+            "_books": 9
           }
         },
         {
@@ -1129,9 +1135,9 @@
           "commence_time": "2026-12-23T01:09:00Z",
           "home_team": "Nashville Predators",
           "probs": {
-            "Nashville Predators": 0.5758,
-            "Winnipeg Jets": 0.4242,
-            "_books": 8
+            "Nashville Predators": 0.5965,
+            "Winnipeg Jets": 0.4035,
+            "_books": 9
           }
         },
         {
@@ -1139,9 +1145,9 @@
           "commence_time": "2026-12-23T01:10:00Z",
           "home_team": "Dallas Stars",
           "probs": {
-            "Calgary Flames": 0.3186,
-            "Dallas Stars": 0.6814,
-            "_books": 8
+            "Calgary Flames": 0.3303,
+            "Dallas Stars": 0.6697,
+            "_books": 9
           }
         },
         {
@@ -1149,9 +1155,9 @@
           "commence_time": "2026-12-23T02:39:20Z",
           "home_team": "Anaheim Ducks",
           "probs": {
-            "Anaheim Ducks": 0.4778,
-            "Vegas Golden Knights": 0.5222,
-            "_books": 5
+            "Anaheim Ducks": 0.483,
+            "Vegas Golden Knights": 0.517,
+            "_books": 9
           }
         },
         {
@@ -1159,9 +1165,9 @@
           "commence_time": "2026-12-23T02:40:00Z",
           "home_team": "Seattle Kraken",
           "probs": {
-            "San Jose Sharks": 0.5308,
-            "Seattle Kraken": 0.4692,
-            "_books": 8
+            "San Jose Sharks": 0.5325,
+            "Seattle Kraken": 0.4675,
+            "_books": 9
           }
         }
       ]
@@ -2369,9 +2375,9 @@
   },
   "spent": {
     "2026-12": {
-      "NBA": 5,
+      "NBA": 6,
       "NFL": 5,
-      "NHL": 7,
+      "NHL": 8,
       "belgium_first_div": 2,
       "epl": 2,
       "germany_bundesliga": 2,
