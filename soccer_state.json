@@ -490,7 +490,7 @@
  ],
  "cut_watch": [],
  "open": {},
- "samples": 5601,
+ "samples": 5825,
  "seen": {
   "bel.1:401878907": {
    "lastlog": 1797797293.291261,
@@ -735,7 +735,7 @@
    }
   },
   "por.1:401885358": {
-   "lastlog": 1797957672.5807343,
+   "lastlog": 1797968164.664035,
    "streak": {
     "Draw YES": 0,
     "Estoril YES": 0,
@@ -768,7 +768,7 @@
    }
   },
   "por.1:401885363": {
-   "lastlog": 1797957672.5798967,
+   "lastlog": 1797968164.6630769,
    "streak": {
     "Acad\u00e9mico de Viseu YES": 0,
     "Braga YES": 0,
