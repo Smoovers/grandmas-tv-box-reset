@@ -1,0 +1,21 @@
+name: nba_gbm
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pandas numpy scikit-learn scipy pyarrow
+      - name: pull sportsdataverse nba pbp
+        run: |
+          mkdir -p /tmp/nba
+          for y in 2022 2023 2024 2025 2026 2027; do curl -sfL -o /tmp/nba/p$y.parquet https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_pbp/play_by_play_$y.parquet || echo miss $y; done
+          ls -la /tmp/nba
+      - run: python3 -u wp/nba_gbm_oot.py /tmp/nba 2>&1 | tee nba_gbm_out.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: out, path: nba_gbm_out.txt}
