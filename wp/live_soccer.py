@@ -73,13 +73,22 @@ def ls_get(path):
 def ls_refresh():
     global LS_LIVE, LS_STATS
     LS_STATS = {}; d = ls_get("live/soccer/0") or {}
-    LS_LIVE = [ev for st in d.get("Stages", []) for ev in st.get("Events", [])]
+    LS_LIVE = [dict(ev, _stage=" ".join(str(st.get(k) or "") for k in ("Cnm", "CompN", "Snm"))) for st in d.get("Stages", []) for ev in st.get("Events", [])]
 def _nm(x): return norm(x)
-def ls_find(hn, an):
+_YOUTH = re.compile(r"\b(u ?1[5-9]|u ?2[0-3]|women|womens|woman|w|b|ii|reserves?|youth|juniors?|feminin\w*)\b", re.I)
+def ls_kick_ok(ev, kick):
+    """Same game only: kickoff time within 45 min of the scheduled kickoff (guards against reserve/youth/women's matches with near-identical club names)."""
+    if kick is None: return True
+    try: k = datetime.strptime(str(ev.get("Esd"))[:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    except Exception: return True
+    return abs((k - kick).total_seconds()) <= 45 * 60
+def ls_find(hn, an, kick=None):
     best, bs = None, 0.0
     for ev in LS_LIVE:
         try: a, b = _nm(ev["T1"][0]["Nm"]), _nm(ev["T2"][0]["Nm"])
         except Exception: continue
+        if not ls_kick_ok(ev, kick): continue
+        if _YOUTH.search(" ".join((ev["T1"][0]["Nm"], ev["T2"][0]["Nm"], ev.get("_stage", "")))) and not _YOUTH.search(hn + " " + an): continue
         sc = min(difflib.SequenceMatcher(None, _nm(hn), a).ratio(), difflib.SequenceMatcher(None, _nm(an), b).ratio())
         if sc > bs: best, bs = ev, sc
     return best if bs >= 0.72 else None
@@ -88,8 +97,8 @@ def ls_minute(eps):
     if t.upper() in ("HT", "HALF TIME"): return 45
     if t.upper() in ("FT", "AET", "AP", "NS", "POSTP", "CANC", "ABD"): return None
     mm = re.findall(r"\d+", t); return (int(mm[0]) + (int(mm[1]) if len(mm) > 1 else 0)) if mm else None
-def ls_state(hn, an):
-    ev = ls_find(hn, an)
+def ls_state(hn, an, kick=None):
+    ev = ls_find(hn, an, kick)
     if not ev: return None
     mi = ls_minute(ev.get("Eps"))
     if mi is None: return None
@@ -253,7 +262,7 @@ def run(minutes):
                 if rh is None or ra is None: continue          # unknown team: no rating, no pick
                 d = (rh + H - ra) / 400; l1, l2 = math.exp(a1 + c * d), math.exp(a2 - c * d)
                 minute = 0 if stt == "pre" else minute_of(e["status"])
-                lsx = ls_state(hn, an) if stt == "in" else None
+                lsx = ls_state(hn, an, kick) if stt == "in" else None
                 if lsx: hs, as_, minute = lsx["hs"], lsx["as"], lsx["minute"]        # live state comes from Livescore, not ESPN
                 ctl = controller(lsx["ctrl"], minute) if lsx else None
                 reds = 0; rh_, ra_ = 0, 0
