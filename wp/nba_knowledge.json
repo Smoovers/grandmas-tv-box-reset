@@ -1,0 +1,3442 @@
+{
+ "asof": "2026-12-21",
+ "teams": [
+  {
+   "team_abbreviation": "BOS",
+   "gp": 30.0,
+   "w": 22.0,
+   "ortg": 114.896,
+   "drtg": 105.42,
+   "pace": 98.495,
+   "efg": 0.547,
+   "oefg": 0.508,
+   "tov": 0.139,
+   "orb": 0.296,
+   "ftr": 0.242,
+   "tpar": 0.495,
+   "l10": 13.2,
+   "margin": 9.333,
+   "home_m": 11.214,
+   "away_m": 7.688,
+   "net": 9.476
+  },
+  {
+   "team_abbreviation": "SA",
+   "gp": 32.0,
+   "w": 25.0,
+   "ortg": 114.983,
+   "drtg": 105.537,
+   "pace": 100.232,
+   "efg": 0.532,
+   "oefg": 0.508,
+   "tov": 0.121,
+   "orb": 0.272,
+   "ftr": 0.276,
+   "tpar": 0.418,
+   "l10": 7.2,
+   "margin": 9.469,
+   "home_m": 9.75,
+   "away_m": 9.188,
+   "net": 9.447
+  },
+  {
+   "team_abbreviation": "HOU",
+   "gp": 29.0,
+   "w": 21.0,
+   "ortg": 119.019,
+   "drtg": 110.361,
+   "pace": 99.173,
+   "efg": 0.563,
+   "oefg": 0.526,
+   "tov": 0.138,
+   "orb": 0.317,
+   "ftr": 0.293,
+   "tpar": 0.387,
+   "l10": 9.5,
+   "margin": 8.586,
+   "home_m": 10.438,
+   "away_m": 6.308,
+   "net": 8.658
+  },
+  {
+   "team_abbreviation": "MIN",
+   "gp": 30.0,
+   "w": 20.0,
+   "ortg": 113.912,
+   "drtg": 106.968,
+   "pace": 101.775,
+   "efg": 0.559,
+   "oefg": 0.512,
+   "tov": 0.147,
+   "orb": 0.294,
+   "ftr": 0.282,
+   "tpar": 0.406,
+   "l10": 1.9,
+   "margin": 7.067,
+   "home_m": 6.588,
+   "away_m": 7.692,
+   "net": 6.943
+  },
+  {
+   "team_abbreviation": "MEM",
+   "gp": 31.0,
+   "w": 20.0,
+   "ortg": 114.876,
+   "drtg": 109.092,
+   "pace": 99.827,
+   "efg": 0.547,
+   "oefg": 0.52,
+   "tov": 0.152,
+   "orb": 0.303,
+   "ftr": 0.252,
+   "tpar": 0.439,
+   "l10": 0.4,
+   "margin": 5.774,
+   "home_m": 3.688,
+   "away_m": 8.0,
+   "net": 5.784
+  },
+  {
+   "team_abbreviation": "LAL",
+   "gp": 29.0,
+   "w": 23.0,
+   "ortg": 116.339,
+   "drtg": 110.734,
+   "pace": 100.894,
+   "efg": 0.563,
+   "oefg": 0.538,
+   "tov": 0.151,
+   "orb": 0.29,
+   "ftr": 0.334,
+   "tpar": 0.454,
+   "l10": 4.7,
+   "margin": 5.655,
+   "home_m": 5.615,
+   "away_m": 5.688,
+   "net": 5.605
+  },
+  {
+   "team_abbreviation": "DET",
+   "gp": 28.0,
+   "w": 16.0,
+   "ortg": 112.466,
+   "drtg": 108.668,
+   "pace": 98.728,
+   "efg": 0.542,
+   "oefg": 0.517,
+   "tov": 0.138,
+   "orb": 0.252,
+   "ftr": 0.269,
+   "tpar": 0.422,
+   "l10": -0.5,
+   "margin": 3.75,
+   "home_m": 1.643,
+   "away_m": 5.857,
+   "net": 3.798
+  },
+  {
+   "team_abbreviation": "MIA",
+   "gp": 29.0,
+   "w": 20.0,
+   "ortg": 114.973,
+   "drtg": 112.136,
+   "pace": 103.323,
+   "efg": 0.555,
+   "oefg": 0.546,
+   "tov": 0.136,
+   "orb": 0.255,
+   "ftr": 0.327,
+   "tpar": 0.458,
+   "l10": 6.4,
+   "margin": 2.931,
+   "home_m": 8.438,
+   "away_m": -3.846,
+   "net": 2.837
+  },
+  {
+   "team_abbreviation": "POR",
+   "gp": 29.0,
+   "w": 17.0,
+   "ortg": 111.521,
+   "drtg": 108.871,
+   "pace": 101.481,
+   "efg": 0.529,
+   "oefg": 0.51,
+   "tov": 0.153,
+   "orb": 0.298,
+   "ftr": 0.298,
+   "tpar": 0.498,
+   "l10": -5.9,
+   "margin": 2.69,
+   "home_m": 2.154,
+   "away_m": 3.125,
+   "net": 2.65
+  },
+  {
+   "team_abbreviation": "OKC",
+   "gp": 28.0,
+   "w": 15.0,
+   "ortg": 113.398,
+   "drtg": 110.824,
+   "pace": 99.901,
+   "efg": 0.528,
+   "oefg": 0.525,
+   "tov": 0.115,
+   "orb": 0.275,
+   "ftr": 0.242,
+   "tpar": 0.356,
+   "l10": 1.5,
+   "margin": 2.571,
+   "home_m": 6.333,
+   "away_m": -0.25,
+   "net": 2.574
+  },
+  {
+   "team_abbreviation": "NY",
+   "gp": 29.0,
+   "w": 15.0,
+   "ortg": 111.801,
+   "drtg": 109.291,
+   "pace": 97.526,
+   "efg": 0.531,
+   "oefg": 0.52,
+   "tov": 0.13,
+   "orb": 0.267,
+   "ftr": 0.232,
+   "tpar": 0.461,
+   "l10": -4.2,
+   "margin": 2.448,
+   "home_m": 4.846,
+   "away_m": 0.5,
+   "net": 2.51
+  },
+  {
+   "team_abbreviation": "DAL",
+   "gp": 27.0,
+   "w": 16.0,
+   "ortg": 113.458,
+   "drtg": 111.389,
+   "pace": 100.249,
+   "efg": 0.539,
+   "oefg": 0.54,
+   "tov": 0.143,
+   "orb": 0.295,
+   "ftr": 0.271,
+   "tpar": 0.41,
+   "l10": 5.7,
+   "margin": 2.074,
+   "home_m": 7.533,
+   "away_m": -4.75,
+   "net": 2.069
+  },
+  {
+   "team_abbreviation": "ATL",
+   "gp": 28.0,
+   "w": 17.0,
+   "ortg": 110.661,
+   "drtg": 108.784,
+   "pace": 102.759,
+   "efg": 0.522,
+   "oefg": 0.539,
+   "tov": 0.139,
+   "orb": 0.289,
+   "ftr": 0.223,
+   "tpar": 0.457,
+   "l10": 0.0,
+   "margin": 1.929,
+   "home_m": -0.538,
+   "away_m": 4.067,
+   "net": 1.877
+  },
+  {
+   "team_abbreviation": "ORL",
+   "gp": 28.0,
+   "w": 15.0,
+   "ortg": 111.445,
+   "drtg": 110.536,
+   "pace": 98.191,
+   "efg": 0.541,
+   "oefg": 0.532,
+   "tov": 0.153,
+   "orb": 0.283,
+   "ftr": 0.262,
+   "tpar": 0.46,
+   "l10": 8.4,
+   "margin": 0.893,
+   "home_m": -2.0,
+   "away_m": 2.765,
+   "net": 0.909
+  },
+  {
+   "team_abbreviation": "DEN",
+   "gp": 27.0,
+   "w": 15.0,
+   "ortg": 114.004,
+   "drtg": 113.528,
+   "pace": 101.329,
+   "efg": 0.549,
+   "oefg": 0.545,
+   "tov": 0.13,
+   "orb": 0.23,
+   "ftr": 0.297,
+   "tpar": 0.372,
+   "l10": -0.8,
+   "margin": 0.481,
+   "home_m": -2.091,
+   "away_m": 2.25,
+   "net": 0.475
+  },
+  {
+   "team_abbreviation": "TOR",
+   "gp": 28.0,
+   "w": 12.0,
+   "ortg": 112.949,
+   "drtg": 112.552,
+   "pace": 99.065,
+   "efg": 0.522,
+   "oefg": 0.553,
+   "tov": 0.127,
+   "orb": 0.297,
+   "ftr": 0.29,
+   "tpar": 0.373,
+   "l10": -1.1,
+   "margin": 0.393,
+   "home_m": 3.867,
+   "away_m": -3.615,
+   "net": 0.397
+  },
+  {
+   "team_abbreviation": "IND",
+   "gp": 29.0,
+   "w": 12.0,
+   "ortg": 112.652,
+   "drtg": 112.55,
+   "pace": 101.074,
+   "efg": 0.545,
+   "oefg": 0.542,
+   "tov": 0.13,
+   "orb": 0.236,
+   "ftr": 0.268,
+   "tpar": 0.401,
+   "l10": 8.7,
+   "margin": 0.103,
+   "home_m": -0.5,
+   "away_m": 0.667,
+   "net": 0.102
+  },
+  {
+   "team_abbreviation": "GS",
+   "gp": 28.0,
+   "w": 15.0,
+   "ortg": 112.68,
+   "drtg": 112.68,
+   "pace": 100.474,
+   "efg": 0.545,
+   "oefg": 0.544,
+   "tov": 0.161,
+   "orb": 0.296,
+   "ftr": 0.275,
+   "tpar": 0.479,
+   "l10": -0.5,
+   "margin": 0.0,
+   "home_m": 12.5,
+   "away_m": -9.375,
+   "net": 0.0
+  },
+  {
+   "team_abbreviation": "PHX",
+   "gp": 29.0,
+   "w": 15.0,
+   "ortg": 113.507,
+   "drtg": 114.13,
+   "pace": 99.614,
+   "efg": 0.544,
+   "oefg": 0.544,
+   "tov": 0.133,
+   "orb": 0.276,
+   "ftr": 0.256,
+   "tpar": 0.393,
+   "l10": 1.4,
+   "margin": -0.621,
+   "home_m": -0.867,
+   "away_m": -0.357,
+   "net": -0.623
+  },
+  {
+   "team_abbreviation": "PHI",
+   "gp": 29.0,
+   "w": 19.0,
+   "ortg": 111.65,
+   "drtg": 112.901,
+   "pace": 99.171,
+   "efg": 0.525,
+   "oefg": 0.545,
+   "tov": 0.115,
+   "orb": 0.223,
+   "ftr": 0.29,
+   "tpar": 0.386,
+   "l10": -7.6,
+   "margin": -1.241,
+   "home_m": 0.562,
+   "away_m": -3.462,
+   "net": -1.252
+  },
+  {
+   "team_abbreviation": "CLE",
+   "gp": 30.0,
+   "w": 13.0,
+   "ortg": 113.941,
+   "drtg": 115.923,
+   "pace": 100.929,
+   "efg": 0.549,
+   "oefg": 0.55,
+   "tov": 0.136,
+   "orb": 0.259,
+   "ftr": 0.277,
+   "tpar": 0.449,
+   "l10": -6.2,
+   "margin": -2.0,
+   "home_m": 0.706,
+   "away_m": -5.538,
+   "net": -1.982
+  },
+  {
+   "team_abbreviation": "CHI",
+   "gp": 29.0,
+   "w": 12.0,
+   "ortg": 111.116,
+   "drtg": 115.217,
+   "pace": 103.433,
+   "efg": 0.541,
+   "oefg": 0.543,
+   "tov": 0.149,
+   "orb": 0.266,
+   "ftr": 0.271,
+   "tpar": 0.453,
+   "l10": -1.3,
+   "margin": -4.241,
+   "home_m": -0.2,
+   "away_m": -8.571,
+   "net": -4.101
+  },
+  {
+   "team_abbreviation": "BKN",
+   "gp": 29.0,
+   "w": 11.0,
+   "ortg": 110.526,
+   "drtg": 114.872,
+   "pace": 99.992,
+   "efg": 0.542,
+   "oefg": 0.55,
+   "tov": 0.164,
+   "orb": 0.275,
+   "ftr": 0.3,
+   "tpar": 0.49,
+   "l10": 3.4,
+   "margin": -4.345,
+   "home_m": -6.214,
+   "away_m": -2.6,
+   "net": -4.345
+  },
+  {
+   "team_abbreviation": "CHA",
+   "gp": 28.0,
+   "w": 10.0,
+   "ortg": 107.981,
+   "drtg": 112.694,
+   "pace": 96.247,
+   "efg": 0.507,
+   "oefg": 0.551,
+   "tov": 0.168,
+   "orb": 0.335,
+   "ftr": 0.232,
+   "tpar": 0.499,
+   "l10": 4.1,
+   "margin": -4.536,
+   "home_m": -3.706,
+   "away_m": -5.818,
+   "net": -4.713
+  },
+  {
+   "team_abbreviation": "NO",
+   "gp": 31.0,
+   "w": 8.0,
+   "ortg": 108.966,
+   "drtg": 114.917,
+   "pace": 103.525,
+   "efg": 0.505,
+   "oefg": 0.55,
+   "tov": 0.14,
+   "orb": 0.261,
+   "ftr": 0.342,
+   "tpar": 0.349,
+   "l10": -3.7,
+   "margin": -6.161,
+   "home_m": -5.222,
+   "away_m": -7.462,
+   "net": -5.952
+  },
+  {
+   "team_abbreviation": "WSH",
+   "gp": 29.0,
+   "w": 10.0,
+   "ortg": 108.645,
+   "drtg": 115.015,
+   "pace": 100.137,
+   "efg": 0.521,
+   "oefg": 0.538,
+   "tov": 0.136,
+   "orb": 0.237,
+   "ftr": 0.29,
+   "tpar": 0.387,
+   "l10": -7.9,
+   "margin": -6.379,
+   "home_m": -5.154,
+   "away_m": -7.375,
+   "net": -6.371
+  },
+  {
+   "team_abbreviation": "UTAH",
+   "gp": 30.0,
+   "w": 7.0,
+   "ortg": 108.208,
+   "drtg": 114.652,
+   "pace": 102.426,
+   "efg": 0.538,
+   "oefg": 0.536,
+   "tov": 0.163,
+   "orb": 0.253,
+   "ftr": 0.288,
+   "tpar": 0.433,
+   "l10": -4.2,
+   "margin": -6.6,
+   "home_m": -5.267,
+   "away_m": -7.933,
+   "net": -6.444
+  },
+  {
+   "team_abbreviation": "LAC",
+   "gp": 28.0,
+   "w": 5.0,
+   "ortg": 106.949,
+   "drtg": 114.79,
+   "pace": 101.116,
+   "efg": 0.528,
+   "oefg": 0.558,
+   "tov": 0.157,
+   "orb": 0.233,
+   "ftr": 0.265,
+   "tpar": 0.428,
+   "l10": -9.4,
+   "margin": -7.929,
+   "home_m": -4.769,
+   "away_m": -10.667,
+   "net": -7.841
+  },
+  {
+   "team_abbreviation": "MIL",
+   "gp": 31.0,
+   "w": 5.0,
+   "ortg": 108.249,
+   "drtg": 118.889,
+   "pace": 101.26,
+   "efg": 0.526,
+   "oefg": 0.555,
+   "tov": 0.15,
+   "orb": 0.271,
+   "ftr": 0.235,
+   "tpar": 0.475,
+   "l10": -11.5,
+   "margin": -10.774,
+   "home_m": -8.188,
+   "away_m": -13.533,
+   "net": -10.64
+  },
+  {
+   "team_abbreviation": "SAC",
+   "gp": 28.0,
+   "w": 4.0,
+   "ortg": 105.508,
+   "drtg": 117.522,
+   "pace": 101.076,
+   "efg": 0.513,
+   "oefg": 0.557,
+   "tov": 0.153,
+   "orb": 0.258,
+   "ftr": 0.252,
+   "tpar": 0.391,
+   "l10": -10.8,
+   "margin": -12.143,
+   "home_m": -11.067,
+   "away_m": -13.385,
+   "net": -12.014
+  }
+ ],
+ "rotation": {
+  "ATL": [
+   {
+    "name": "Jalen Johnson",
+    "gp": 21,
+    "mpg": 33.0,
+    "ppg": 19.7,
+    "rpg": 8.9,
+    "apg": 6.2,
+    "gs36": 17.2,
+    "pm": -2.0
+   },
+   {
+    "name": "Dyson Daniels",
+    "gp": 28,
+    "mpg": 32.4,
+    "ppg": 9.3,
+    "rpg": 8.3,
+    "apg": 5.9,
+    "gs36": 15.0,
+    "pm": 4.1
+   },
+   {
+    "name": "Nickeil Alexander-Walker",
+    "gp": 28,
+    "mpg": 31.9,
+    "ppg": 20.9,
+    "rpg": 3.5,
+    "apg": 3.0,
+    "gs36": 15.4,
+    "pm": 0.1
+   },
+   {
+    "name": "Onyeka Okongwu",
+    "gp": 28,
+    "mpg": 30.7,
+    "ppg": 14.7,
+    "rpg": 8.0,
+    "apg": 2.7,
+    "gs36": 14.9,
+    "pm": 0.6
+   },
+   {
+    "name": "CJ McCollum",
+    "gp": 14,
+    "mpg": 26.4,
+    "ppg": 14.5,
+    "rpg": 3.1,
+    "apg": 3.9,
+    "gs36": 14.6,
+    "pm": 1.8
+   },
+   {
+    "name": "Kingston Flemings",
+    "gp": 24,
+    "mpg": 25.8,
+    "ppg": 8.8,
+    "rpg": 3.1,
+    "apg": 5.1,
+    "gs36": 10.1,
+    "pm": -3.1
+   },
+   {
+    "name": "Aaron Wiggins",
+    "gp": 26,
+    "mpg": 25.8,
+    "ppg": 13.7,
+    "rpg": 3.3,
+    "apg": 2.2,
+    "gs36": 12.5,
+    "pm": 2.5
+   },
+   {
+    "name": "Luguentz Dort",
+    "gp": 26,
+    "mpg": 25.5,
+    "ppg": 9.7,
+    "rpg": 3.2,
+    "apg": 1.3,
+    "gs36": 9.4,
+    "pm": -0.7
+   },
+   {
+    "name": "Corey Kispert",
+    "gp": 21,
+    "mpg": 16.4,
+    "ppg": 9.7,
+    "rpg": 2.9,
+    "apg": 1.3,
+    "gs36": 16.0,
+    "pm": 4.1
+   }
+  ],
+  "BKN": [
+   {
+    "name": "Michael Porter Jr.",
+    "gp": 22,
+    "mpg": 33.9,
+    "ppg": 20.3,
+    "rpg": 7.0,
+    "apg": 1.9,
+    "gs36": 15.3,
+    "pm": -1.0
+   },
+   {
+    "name": "Trey Murphy III",
+    "gp": 4,
+    "mpg": 33.8,
+    "ppg": 16.5,
+    "rpg": 3.5,
+    "apg": 2.5,
+    "gs36": 12.5,
+    "pm": -1.0
+   },
+   {
+    "name": "Julius Randle",
+    "gp": 29,
+    "mpg": 33.7,
+    "ppg": 22.2,
+    "rpg": 6.3,
+    "apg": 4.3,
+    "gs36": 16.6,
+    "pm": -0.9
+   },
+   {
+    "name": "Mikel Brown Jr.",
+    "gp": 24,
+    "mpg": 26.4,
+    "ppg": 15.0,
+    "rpg": 2.4,
+    "apg": 3.8,
+    "gs36": 13.1,
+    "pm": -0.2
+   },
+   {
+    "name": "Day'Ron Sharpe",
+    "gp": 28,
+    "mpg": 25.8,
+    "ppg": 9.1,
+    "rpg": 8.0,
+    "apg": 3.9,
+    "gs36": 16.2,
+    "pm": 1.4
+   },
+   {
+    "name": "Danny Wolf",
+    "gp": 24,
+    "mpg": 24.0,
+    "ppg": 9.1,
+    "rpg": 5.7,
+    "apg": 2.2,
+    "gs36": 10.4,
+    "pm": 0.6
+   },
+   {
+    "name": "Noah Clowney",
+    "gp": 29,
+    "mpg": 23.0,
+    "ppg": 8.0,
+    "rpg": 3.9,
+    "apg": 1.3,
+    "gs36": 9.6,
+    "pm": -4.3
+   },
+   {
+    "name": "Egor Demin",
+    "gp": 22,
+    "mpg": 22.7,
+    "ppg": 11.5,
+    "rpg": 2.2,
+    "apg": 3.0,
+    "gs36": 11.0,
+    "pm": -2.2
+   },
+   {
+    "name": "Nolan Traore",
+    "gp": 14,
+    "mpg": 22.3,
+    "ppg": 12.9,
+    "rpg": 1.6,
+    "apg": 2.7,
+    "gs36": 15.5,
+    "pm": -5.4
+   }
+  ],
+  "BOS": [
+   {
+    "name": "Jayson Tatum",
+    "gp": 27,
+    "mpg": 35.2,
+    "ppg": 27.2,
+    "rpg": 7.6,
+    "apg": 6.9,
+    "gs36": 21.1,
+    "pm": 7.6
+   },
+   {
+    "name": "Derrick White",
+    "gp": 28,
+    "mpg": 30.6,
+    "ppg": 13.8,
+    "rpg": 3.3,
+    "apg": 5.1,
+    "gs36": 13.8,
+    "pm": 8.6
+   },
+   {
+    "name": "Paul George",
+    "gp": 24,
+    "mpg": 30.3,
+    "ppg": 19.0,
+    "rpg": 5.0,
+    "apg": 3.8,
+    "gs36": 16.1,
+    "pm": 10.9
+   },
+   {
+    "name": "Payton Pritchard",
+    "gp": 27,
+    "mpg": 28.4,
+    "ppg": 13.5,
+    "rpg": 2.7,
+    "apg": 4.2,
+    "gs36": 12.4,
+    "pm": 2.6
+   },
+   {
+    "name": "Neemias Queta",
+    "gp": 27,
+    "mpg": 23.4,
+    "ppg": 10.6,
+    "rpg": 7.2,
+    "apg": 2.2,
+    "gs36": 15.3,
+    "pm": 7.6
+   },
+   {
+    "name": "Sam Hauser",
+    "gp": 30,
+    "mpg": 21.0,
+    "ppg": 8.2,
+    "rpg": 2.8,
+    "apg": 1.3,
+    "gs36": 11.5,
+    "pm": 7.1
+   },
+   {
+    "name": "Baylor Scheierman",
+    "gp": 29,
+    "mpg": 19.9,
+    "ppg": 7.1,
+    "rpg": 4.6,
+    "apg": 1.6,
+    "gs36": 11.6,
+    "pm": 4.3
+   },
+   {
+    "name": "Mitchell Robinson",
+    "gp": 23,
+    "mpg": 19.3,
+    "ppg": 5.6,
+    "rpg": 6.3,
+    "apg": 0.8,
+    "gs36": 12.7,
+    "pm": 0.6
+   },
+   {
+    "name": "Jordan Walsh",
+    "gp": 28,
+    "mpg": 15.2,
+    "ppg": 5.5,
+    "rpg": 2.9,
+    "apg": 0.5,
+    "gs36": 10.0,
+    "pm": 0.7
+   }
+  ],
+  "CHA": [
+   {
+    "name": "Naz Reid",
+    "gp": 28,
+    "mpg": 33.1,
+    "ppg": 17.0,
+    "rpg": 8.6,
+    "apg": 2.5,
+    "gs36": 11.0,
+    "pm": -2.4
+   },
+   {
+    "name": "Brandon Miller",
+    "gp": 26,
+    "mpg": 31.4,
+    "ppg": 18.9,
+    "rpg": 4.7,
+    "apg": 3.0,
+    "gs36": 12.0,
+    "pm": -1.7
+   },
+   {
+    "name": "Moussa Diabate",
+    "gp": 25,
+    "mpg": 29.6,
+    "ppg": 9.8,
+    "rpg": 10.2,
+    "apg": 2.2,
+    "gs36": 15.2,
+    "pm": -5.0
+   },
+   {
+    "name": "Grayson Allen",
+    "gp": 24,
+    "mpg": 29.0,
+    "ppg": 14.6,
+    "rpg": 3.2,
+    "apg": 3.1,
+    "gs36": 13.9,
+    "pm": -2.1
+   },
+   {
+    "name": "Coby White",
+    "gp": 20,
+    "mpg": 26.1,
+    "ppg": 18.6,
+    "rpg": 2.5,
+    "apg": 4.3,
+    "gs36": 16.6,
+    "pm": -1.6
+   },
+   {
+    "name": "Dennis Schroder",
+    "gp": 17,
+    "mpg": 24.1,
+    "ppg": 7.9,
+    "rpg": 2.7,
+    "apg": 4.0,
+    "gs36": 7.6,
+    "pm": 0.1
+   },
+   {
+    "name": "Sion James",
+    "gp": 26,
+    "mpg": 22.1,
+    "ppg": 4.5,
+    "rpg": 3.3,
+    "apg": 2.2,
+    "gs36": 5.1,
+    "pm": -4.2
+   },
+   {
+    "name": "Grant Williams",
+    "gp": 15,
+    "mpg": 20.1,
+    "ppg": 7.1,
+    "rpg": 2.5,
+    "apg": 0.7,
+    "gs36": 8.3,
+    "pm": -2.7
+   },
+   {
+    "name": "Royce O'Neale",
+    "gp": 18,
+    "mpg": 19.4,
+    "ppg": 4.9,
+    "rpg": 3.1,
+    "apg": 0.7,
+    "gs36": 6.6,
+    "pm": -3.9
+   }
+  ],
+  "CHI": [
+   {
+    "name": "Caleb Wilson",
+    "gp": 10,
+    "mpg": 30.7,
+    "ppg": 18.9,
+    "rpg": 6.2,
+    "apg": 1.9,
+    "gs36": 14.6,
+    "pm": -9.6
+   },
+   {
+    "name": "Norman Powell",
+    "gp": 19,
+    "mpg": 29.6,
+    "ppg": 21.7,
+    "rpg": 2.6,
+    "apg": 2.2,
+    "gs36": 16.9,
+    "pm": -2.9
+   },
+   {
+    "name": "Josh Giddey",
+    "gp": 27,
+    "mpg": 28.8,
+    "ppg": 10.6,
+    "rpg": 6.6,
+    "apg": 8.9,
+    "gs36": 13.7,
+    "pm": -3.6
+   },
+   {
+    "name": "Matas Buzelis",
+    "gp": 29,
+    "mpg": 28.2,
+    "ppg": 15.8,
+    "rpg": 4.8,
+    "apg": 2.0,
+    "gs36": 14.0,
+    "pm": -4.1
+   },
+   {
+    "name": "Jalen Smith",
+    "gp": 24,
+    "mpg": 25.5,
+    "ppg": 12.8,
+    "rpg": 7.5,
+    "apg": 2.4,
+    "gs36": 16.1,
+    "pm": -3.6
+   },
+   {
+    "name": "Isaac Okoro",
+    "gp": 29,
+    "mpg": 25.4,
+    "ppg": 7.9,
+    "rpg": 2.9,
+    "apg": 1.8,
+    "gs36": 9.2,
+    "pm": -4.6
+   },
+   {
+    "name": "Nic Claxton",
+    "gp": 19,
+    "mpg": 21.6,
+    "ppg": 8.5,
+    "rpg": 4.6,
+    "apg": 1.3,
+    "gs36": 13.8,
+    "pm": 2.3
+   },
+   {
+    "name": "Tre Jones",
+    "gp": 29,
+    "mpg": 20.3,
+    "ppg": 12.4,
+    "rpg": 2.4,
+    "apg": 4.6,
+    "gs36": 20.1,
+    "pm": -1.2
+   },
+   {
+    "name": "Patrick Williams",
+    "gp": 22,
+    "mpg": 20.1,
+    "ppg": 6.6,
+    "rpg": 3.0,
+    "apg": 1.5,
+    "gs36": 9.7,
+    "pm": 3.1
+   }
+  ],
+  "CLE": [
+   {
+    "name": "Donovan Mitchell",
+    "gp": 29,
+    "mpg": 34.0,
+    "ppg": 25.1,
+    "rpg": 4.3,
+    "apg": 5.2,
+    "gs36": 19.4,
+    "pm": -0.8
+   },
+   {
+    "name": "James Harden",
+    "gp": 28,
+    "mpg": 33.8,
+    "ppg": 19.0,
+    "rpg": 4.6,
+    "apg": 6.6,
+    "gs36": 16.4,
+    "pm": -0.8
+   },
+   {
+    "name": "Evan Mobley",
+    "gp": 19,
+    "mpg": 32.5,
+    "ppg": 16.5,
+    "rpg": 7.9,
+    "apg": 3.3,
+    "gs36": 15.8,
+    "pm": -1.6
+   },
+   {
+    "name": "Jarrett Allen",
+    "gp": 27,
+    "mpg": 28.1,
+    "ppg": 12.7,
+    "rpg": 8.3,
+    "apg": 1.9,
+    "gs36": 17.1,
+    "pm": -1.1
+   },
+   {
+    "name": "Peyton Watson",
+    "gp": 25,
+    "mpg": 27.1,
+    "ppg": 11.3,
+    "rpg": 4.2,
+    "apg": 2.0,
+    "gs36": 10.5,
+    "pm": -2.2
+   },
+   {
+    "name": "Sam Merrill",
+    "gp": 24,
+    "mpg": 24.9,
+    "ppg": 8.9,
+    "rpg": 2.7,
+    "apg": 2.2,
+    "gs36": 10.9,
+    "pm": 2.4
+   },
+   {
+    "name": "Jaylon Tyson",
+    "gp": 17,
+    "mpg": 22.6,
+    "ppg": 6.6,
+    "rpg": 3.1,
+    "apg": 2.0,
+    "gs36": 5.3,
+    "pm": -1.6
+   },
+   {
+    "name": "Meleek Thomas",
+    "gp": 25,
+    "mpg": 22.0,
+    "ppg": 11.4,
+    "rpg": 2.6,
+    "apg": 1.7,
+    "gs36": 12.8,
+    "pm": -1.4
+   },
+   {
+    "name": "Tyrese Proctor",
+    "gp": 26,
+    "mpg": 18.6,
+    "ppg": 7.1,
+    "rpg": 2.6,
+    "apg": 2.0,
+    "gs36": 10.0,
+    "pm": -2.0
+   }
+  ],
+  "DAL": [
+   {
+    "name": "Cooper Flagg",
+    "gp": 26,
+    "mpg": 34.9,
+    "ppg": 26.6,
+    "rpg": 6.8,
+    "apg": 7.7,
+    "gs36": 24.1,
+    "pm": 4.6
+   },
+   {
+    "name": "Kyrie Irving",
+    "gp": 20,
+    "mpg": 30.8,
+    "ppg": 19.4,
+    "rpg": 3.6,
+    "apg": 5.0,
+    "gs36": 17.1,
+    "pm": 3.1
+   },
+   {
+    "name": "P.J. Washington",
+    "gp": 22,
+    "mpg": 30.6,
+    "ppg": 14.0,
+    "rpg": 6.7,
+    "apg": 1.2,
+    "gs36": 12.2,
+    "pm": -0.0
+   },
+   {
+    "name": "Zaccharie Risacher",
+    "gp": 27,
+    "mpg": 24.2,
+    "ppg": 9.3,
+    "rpg": 4.4,
+    "apg": 1.1,
+    "gs36": 11.4,
+    "pm": -0.4
+   },
+   {
+    "name": "Daniel Gafford",
+    "gp": 27,
+    "mpg": 24.0,
+    "ppg": 10.4,
+    "rpg": 6.1,
+    "apg": 1.9,
+    "gs36": 16.7,
+    "pm": 1.6
+   },
+   {
+    "name": "Caleb Martin",
+    "gp": 20,
+    "mpg": 23.1,
+    "ppg": 6.5,
+    "rpg": 3.4,
+    "apg": 2.9,
+    "gs36": 10.8,
+    "pm": 1.1
+   },
+   {
+    "name": "Naji Marshall",
+    "gp": 24,
+    "mpg": 23.0,
+    "ppg": 10.5,
+    "rpg": 2.5,
+    "apg": 2.9,
+    "gs36": 13.0,
+    "pm": -1.9
+   },
+   {
+    "name": "Morez Johnson Jr.",
+    "gp": 26,
+    "mpg": 18.7,
+    "ppg": 6.8,
+    "rpg": 4.9,
+    "apg": 1.6,
+    "gs36": 10.4,
+    "pm": 1.4
+   },
+   {
+    "name": "Walter Clayton Jr.",
+    "gp": 26,
+    "mpg": 16.6,
+    "ppg": 7.6,
+    "rpg": 2.1,
+    "apg": 2.8,
+    "gs36": 13.0,
+    "pm": 0.5
+   }
+  ],
+  "DEN": [
+   {
+    "name": "Nikola Jokic",
+    "gp": 27,
+    "mpg": 36.1,
+    "ppg": 23.6,
+    "rpg": 10.1,
+    "apg": 8.9,
+    "gs36": 22.1,
+    "pm": 3.7
+   },
+   {
+    "name": "Jamal Murray",
+    "gp": 26,
+    "mpg": 35.9,
+    "ppg": 25.6,
+    "rpg": 4.4,
+    "apg": 5.5,
+    "gs36": 20.9,
+    "pm": 4.7
+   },
+   {
+    "name": "Christian Braun",
+    "gp": 26,
+    "mpg": 32.5,
+    "ppg": 12.4,
+    "rpg": 4.5,
+    "apg": 2.6,
+    "gs36": 11.8,
+    "pm": 3.6
+   },
+   {
+    "name": "Aaron Gordon",
+    "gp": 23,
+    "mpg": 28.2,
+    "ppg": 10.0,
+    "rpg": 4.9,
+    "apg": 2.4,
+    "gs36": 10.7,
+    "pm": 2.7
+   },
+   {
+    "name": "Cameron Johnson",
+    "gp": 24,
+    "mpg": 27.8,
+    "ppg": 12.1,
+    "rpg": 3.4,
+    "apg": 2.3,
+    "gs36": 12.1,
+    "pm": 2.5
+   },
+   {
+    "name": "Rui Hachimura",
+    "gp": 2,
+    "mpg": 27.5,
+    "ppg": 16.0,
+    "rpg": 5.0,
+    "apg": 1.0,
+    "gs36": 14.1,
+    "pm": 10.0
+   },
+   {
+    "name": "DeMar DeRozan",
+    "gp": 25,
+    "mpg": 21.3,
+    "ppg": 10.2,
+    "rpg": 2.4,
+    "apg": 2.2,
+    "gs36": 12.3,
+    "pm": -2.2
+   },
+   {
+    "name": "Derrick Jones Jr.",
+    "gp": 2,
+    "mpg": 19.5,
+    "ppg": 10.5,
+    "rpg": 7.0,
+    "apg": 0.5,
+    "gs36": 19.9,
+    "pm": 11.5
+   },
+   {
+    "name": "Kris Dunn",
+    "gp": 2,
+    "mpg": 18.0,
+    "ppg": 4.5,
+    "rpg": 2.0,
+    "apg": 4.5,
+    "gs36": 16.8,
+    "pm": 12.5
+   }
+  ],
+  "DET": [
+   {
+    "name": "Cade Cunningham",
+    "gp": 15,
+    "mpg": 34.9,
+    "ppg": 24.2,
+    "rpg": 5.1,
+    "apg": 8.3,
+    "gs36": 20.2,
+    "pm": 1.9
+   },
+   {
+    "name": "Daniss Jenkins",
+    "gp": 28,
+    "mpg": 31.5,
+    "ppg": 15.3,
+    "rpg": 3.2,
+    "apg": 4.4,
+    "gs36": 13.0,
+    "pm": 3.3
+   },
+   {
+    "name": "Duncan Robinson",
+    "gp": 21,
+    "mpg": 30.1,
+    "ppg": 15.4,
+    "rpg": 2.0,
+    "apg": 2.3,
+    "gs36": 13.0,
+    "pm": 4.8
+   },
+   {
+    "name": "Ausar Thompson",
+    "gp": 27,
+    "mpg": 30.0,
+    "ppg": 11.4,
+    "rpg": 8.6,
+    "apg": 5.6,
+    "gs36": 15.9,
+    "pm": 1.4
+   },
+   {
+    "name": "Kevin Huerter",
+    "gp": 27,
+    "mpg": 27.1,
+    "ppg": 10.2,
+    "rpg": 3.0,
+    "apg": 3.2,
+    "gs36": 10.4,
+    "pm": 2.4
+   },
+   {
+    "name": "Isaiah Joe",
+    "gp": 17,
+    "mpg": 26.2,
+    "ppg": 13.6,
+    "rpg": 2.5,
+    "apg": 2.9,
+    "gs36": 14.4,
+    "pm": 2.6
+   },
+   {
+    "name": "John Collins",
+    "gp": 28,
+    "mpg": 26.1,
+    "ppg": 12.5,
+    "rpg": 5.7,
+    "apg": 1.0,
+    "gs36": 12.6,
+    "pm": -0.6
+   },
+   {
+    "name": "Paul Reed",
+    "gp": 22,
+    "mpg": 24.9,
+    "ppg": 11.0,
+    "rpg": 6.8,
+    "apg": 2.0,
+    "gs36": 15.5,
+    "pm": 5.5
+   },
+   {
+    "name": "Jalen Duren",
+    "gp": 3,
+    "mpg": 18.3,
+    "ppg": 12.3,
+    "rpg": 7.0,
+    "apg": 2.3,
+    "gs36": 24.3,
+    "pm": 3.3
+   }
+  ],
+  "GS": [
+   {
+    "name": "Brandin Podziemski",
+    "gp": 26,
+    "mpg": 33.2,
+    "ppg": 16.6,
+    "rpg": 4.9,
+    "apg": 3.8,
+    "gs36": 14.3,
+    "pm": 1.4
+   },
+   {
+    "name": "Yaxel Lendeborg",
+    "gp": 28,
+    "mpg": 31.9,
+    "ppg": 18.8,
+    "rpg": 7.2,
+    "apg": 4.0,
+    "gs36": 16.1,
+    "pm": -4.6
+   },
+   {
+    "name": "Stephen Curry",
+    "gp": 16,
+    "mpg": 28.2,
+    "ppg": 28.9,
+    "rpg": 3.6,
+    "apg": 4.1,
+    "gs36": 29.8,
+    "pm": 8.9
+   },
+   {
+    "name": "Draymond Green",
+    "gp": 21,
+    "mpg": 26.0,
+    "ppg": 4.1,
+    "rpg": 4.6,
+    "apg": 6.0,
+    "gs36": 7.9,
+    "pm": -3.4
+   },
+   {
+    "name": "De'Anthony Melton",
+    "gp": 24,
+    "mpg": 23.2,
+    "ppg": 10.0,
+    "rpg": 3.8,
+    "apg": 3.2,
+    "gs36": 12.8,
+    "pm": -1.4
+   },
+   {
+    "name": "Gui Santos",
+    "gp": 25,
+    "mpg": 20.5,
+    "ppg": 8.2,
+    "rpg": 3.7,
+    "apg": 2.1,
+    "gs36": 11.9,
+    "pm": 1.3
+   },
+   {
+    "name": "Charles Bassey",
+    "gp": 26,
+    "mpg": 18.2,
+    "ppg": 9.5,
+    "rpg": 6.7,
+    "apg": 1.2,
+    "gs36": 17.5,
+    "pm": -0.8
+   },
+   {
+    "name": "Will Richard",
+    "gp": 25,
+    "mpg": 18.0,
+    "ppg": 5.9,
+    "rpg": 2.4,
+    "apg": 1.1,
+    "gs36": 10.0,
+    "pm": -1.8
+   },
+   {
+    "name": "Georges Niang",
+    "gp": 28,
+    "mpg": 18.0,
+    "ppg": 6.1,
+    "rpg": 2.5,
+    "apg": 1.4,
+    "gs36": 6.8,
+    "pm": 1.6
+   }
+  ],
+  "HOU": [
+   {
+    "name": "Kevin Durant",
+    "gp": 29,
+    "mpg": 33.3,
+    "ppg": 21.4,
+    "rpg": 4.8,
+    "apg": 3.8,
+    "gs36": 17.8,
+    "pm": 8.4
+   },
+   {
+    "name": "Alperen Sengun",
+    "gp": 26,
+    "mpg": 33.2,
+    "ppg": 22.3,
+    "rpg": 8.8,
+    "apg": 7.4,
+    "gs36": 22.9,
+    "pm": 9.7
+   },
+   {
+    "name": "Amen Thompson",
+    "gp": 28,
+    "mpg": 32.5,
+    "ppg": 16.6,
+    "rpg": 7.0,
+    "apg": 3.2,
+    "gs36": 16.4,
+    "pm": 4.2
+   },
+   {
+    "name": "Jabari Smith Jr.",
+    "gp": 29,
+    "mpg": 31.6,
+    "ppg": 15.1,
+    "rpg": 6.4,
+    "apg": 1.9,
+    "gs36": 14.1,
+    "pm": 7.0
+   },
+   {
+    "name": "Fred VanVleet",
+    "gp": 24,
+    "mpg": 29.7,
+    "ppg": 12.7,
+    "rpg": 2.7,
+    "apg": 5.8,
+    "gs36": 14.0,
+    "pm": 8.2
+   },
+   {
+    "name": "Tari Eason",
+    "gp": 29,
+    "mpg": 24.1,
+    "ppg": 10.7,
+    "rpg": 5.8,
+    "apg": 1.7,
+    "gs36": 14.0,
+    "pm": 4.2
+   },
+   {
+    "name": "Marcus Smart",
+    "gp": 23,
+    "mpg": 22.3,
+    "ppg": 7.2,
+    "rpg": 2.7,
+    "apg": 2.9,
+    "gs36": 7.5,
+    "pm": 3.4
+   },
+   {
+    "name": "Reed Sheppard",
+    "gp": 26,
+    "mpg": 19.5,
+    "ppg": 9.1,
+    "rpg": 1.7,
+    "apg": 2.4,
+    "gs36": 13.1,
+    "pm": 4.1
+   },
+   {
+    "name": "Steven Adams",
+    "gp": 11,
+    "mpg": 13.4,
+    "ppg": 4.0,
+    "rpg": 5.3,
+    "apg": 1.0,
+    "gs36": 13.4,
+    "pm": 2.2
+   }
+  ],
+  "IND": [
+   {
+    "name": "Andrew Nembhard",
+    "gp": 25,
+    "mpg": 32.7,
+    "ppg": 13.4,
+    "rpg": 2.6,
+    "apg": 7.6,
+    "gs36": 11.8,
+    "pm": 1.7
+   },
+   {
+    "name": "Pascal Siakam",
+    "gp": 28,
+    "mpg": 31.7,
+    "ppg": 22.0,
+    "rpg": 5.3,
+    "apg": 3.4,
+    "gs36": 18.5,
+    "pm": 0.8
+   },
+   {
+    "name": "Aaron Nesmith",
+    "gp": 26,
+    "mpg": 28.9,
+    "ppg": 13.1,
+    "rpg": 3.5,
+    "apg": 2.4,
+    "gs36": 11.1,
+    "pm": -2.5
+   },
+   {
+    "name": "Tyrese Haliburton",
+    "gp": 8,
+    "mpg": 26.8,
+    "ppg": 19.9,
+    "rpg": 3.4,
+    "apg": 7.9,
+    "gs36": 24.7,
+    "pm": 7.2
+   },
+   {
+    "name": "Kelly Oubre Jr.",
+    "gp": 27,
+    "mpg": 26.3,
+    "ppg": 13.3,
+    "rpg": 3.5,
+    "apg": 1.0,
+    "gs36": 13.7,
+    "pm": -0.2
+   },
+   {
+    "name": "Ivica Zubac",
+    "gp": 24,
+    "mpg": 26.0,
+    "ppg": 11.8,
+    "rpg": 10.2,
+    "apg": 1.9,
+    "gs36": 16.2,
+    "pm": -1.0
+   },
+   {
+    "name": "Quenton Jackson",
+    "gp": 21,
+    "mpg": 21.0,
+    "ppg": 9.1,
+    "rpg": 3.2,
+    "apg": 2.6,
+    "gs36": 13.7,
+    "pm": 0.3
+   },
+   {
+    "name": "Obi Toppin",
+    "gp": 26,
+    "mpg": 20.2,
+    "ppg": 11.3,
+    "rpg": 4.0,
+    "apg": 1.6,
+    "gs36": 15.6,
+    "pm": 0.1
+   },
+   {
+    "name": "Blake Wesley",
+    "gp": 2,
+    "mpg": 17.5,
+    "ppg": 5.0,
+    "rpg": 2.0,
+    "apg": 3.5,
+    "gs36": 12.8,
+    "pm": 0.5
+   }
+  ],
+  "LAC": [
+   {
+    "name": "Darius Garland",
+    "gp": 27,
+    "mpg": 32.2,
+    "ppg": 19.5,
+    "rpg": 2.1,
+    "apg": 7.0,
+    "gs36": 15.1,
+    "pm": -6.5
+   },
+   {
+    "name": "Rui Hachimura",
+    "gp": 22,
+    "mpg": 29.7,
+    "ppg": 14.0,
+    "rpg": 6.2,
+    "apg": 1.6,
+    "gs36": 12.3,
+    "pm": -5.1
+   },
+   {
+    "name": "Brandon Ingram",
+    "gp": 12,
+    "mpg": 29.2,
+    "ppg": 16.2,
+    "rpg": 4.8,
+    "apg": 4.0,
+    "gs36": 13.3,
+    "pm": -6.3
+   },
+   {
+    "name": "Derrick Jones Jr.",
+    "gp": 24,
+    "mpg": 27.8,
+    "ppg": 10.8,
+    "rpg": 4.4,
+    "apg": 1.1,
+    "gs36": 12.3,
+    "pm": -3.9
+   },
+   {
+    "name": "Max Strus",
+    "gp": 22,
+    "mpg": 24.6,
+    "ppg": 8.0,
+    "rpg": 4.1,
+    "apg": 2.7,
+    "gs36": 8.7,
+    "pm": -6.1
+   },
+   {
+    "name": "Brook Lopez",
+    "gp": 28,
+    "mpg": 24.0,
+    "ppg": 13.0,
+    "rpg": 4.9,
+    "apg": 1.6,
+    "gs36": 15.4,
+    "pm": -2.9
+   },
+   {
+    "name": "Kris Dunn",
+    "gp": 25,
+    "mpg": 23.8,
+    "ppg": 6.1,
+    "rpg": 3.8,
+    "apg": 3.7,
+    "gs36": 10.7,
+    "pm": -3.5
+   },
+   {
+    "name": "Aaron Gordon",
+    "gp": 1,
+    "mpg": 23.0,
+    "ppg": 13.0,
+    "rpg": 7.0,
+    "apg": 1.0,
+    "gs36": 9.5,
+    "pm": -28.0
+   },
+   {
+    "name": "Keaton Wagler",
+    "gp": 28,
+    "mpg": 21.6,
+    "ppg": 11.2,
+    "rpg": 3.4,
+    "apg": 2.4,
+    "gs36": 12.0,
+    "pm": -3.9
+   }
+  ],
+  "LAL": [
+   {
+    "name": "Luka Doncic",
+    "gp": 24,
+    "mpg": 36.4,
+    "ppg": 36.5,
+    "rpg": 6.7,
+    "apg": 7.8,
+    "gs36": 26.0,
+    "pm": 9.4
+   },
+   {
+    "name": "Austin Reaves",
+    "gp": 23,
+    "mpg": 36.3,
+    "ppg": 25.4,
+    "rpg": 4.0,
+    "apg": 5.2,
+    "gs36": 18.3,
+    "pm": 7.5
+   },
+   {
+    "name": "Walker Kessler",
+    "gp": 28,
+    "mpg": 32.1,
+    "ppg": 12.7,
+    "rpg": 11.4,
+    "apg": 2.1,
+    "gs36": 16.6,
+    "pm": 7.1
+   },
+   {
+    "name": "Quentin Grimes",
+    "gp": 27,
+    "mpg": 29.3,
+    "ppg": 12.7,
+    "rpg": 3.0,
+    "apg": 3.0,
+    "gs36": 12.1,
+    "pm": 5.1
+   },
+   {
+    "name": "Jake LaRavia",
+    "gp": 28,
+    "mpg": 26.8,
+    "ppg": 7.0,
+    "rpg": 4.4,
+    "apg": 2.0,
+    "gs36": 9.2,
+    "pm": 4.1
+   },
+   {
+    "name": "Matisse Thybulle",
+    "gp": 28,
+    "mpg": 23.5,
+    "ppg": 6.6,
+    "rpg": 2.4,
+    "apg": 1.1,
+    "gs36": 10.3,
+    "pm": 2.5
+   },
+   {
+    "name": "Ziaire Williams",
+    "gp": 26,
+    "mpg": 22.3,
+    "ppg": 8.5,
+    "rpg": 2.7,
+    "apg": 1.5,
+    "gs36": 11.4,
+    "pm": 1.2
+   },
+   {
+    "name": "Sandro Mamukelashvili",
+    "gp": 29,
+    "mpg": 20.3,
+    "ppg": 8.0,
+    "rpg": 3.9,
+    "apg": 1.4,
+    "gs36": 11.5,
+    "pm": 1.5
+   },
+   {
+    "name": "Collin Sexton",
+    "gp": 28,
+    "mpg": 17.4,
+    "ppg": 10.1,
+    "rpg": 1.9,
+    "apg": 2.2,
+    "gs36": 13.4,
+    "pm": -0.9
+   }
+  ],
+  "MEM": [
+   {
+    "name": "Cameron Boozer",
+    "gp": 17,
+    "mpg": 30.1,
+    "ppg": 16.2,
+    "rpg": 9.0,
+    "apg": 5.1,
+    "gs36": 16.3,
+    "pm": 4.4
+   },
+   {
+    "name": "Cedric Coward",
+    "gp": 30,
+    "mpg": 29.6,
+    "ppg": 17.7,
+    "rpg": 8.0,
+    "apg": 3.5,
+    "gs36": 17.1,
+    "pm": 5.4
+   },
+   {
+    "name": "Ty Jerome",
+    "gp": 19,
+    "mpg": 29.2,
+    "ppg": 21.9,
+    "rpg": 3.4,
+    "apg": 4.8,
+    "gs36": 19.0,
+    "pm": 4.8
+   },
+   {
+    "name": "Cam Spencer",
+    "gp": 31,
+    "mpg": 26.0,
+    "ppg": 13.8,
+    "rpg": 3.4,
+    "apg": 5.9,
+    "gs36": 18.1,
+    "pm": 5.1
+   },
+   {
+    "name": "Jaylen Wells",
+    "gp": 31,
+    "mpg": 25.2,
+    "ppg": 10.0,
+    "rpg": 3.4,
+    "apg": 1.2,
+    "gs36": 10.5,
+    "pm": 2.2
+   },
+   {
+    "name": "Jerami Grant",
+    "gp": 21,
+    "mpg": 22.0,
+    "ppg": 10.7,
+    "rpg": 1.8,
+    "apg": 1.8,
+    "gs36": 12.7,
+    "pm": 2.8
+   },
+   {
+    "name": "Zach Edey",
+    "gp": 25,
+    "mpg": 20.6,
+    "ppg": 8.8,
+    "rpg": 7.1,
+    "apg": 1.0,
+    "gs36": 14.9,
+    "pm": 7.6
+   },
+   {
+    "name": "Kris Murray",
+    "gp": 27,
+    "mpg": 19.9,
+    "ppg": 4.4,
+    "rpg": 3.3,
+    "apg": 1.5,
+    "gs36": 9.0,
+    "pm": 3.4
+   },
+   {
+    "name": "Isaiah Stewart",
+    "gp": 25,
+    "mpg": 19.2,
+    "ppg": 10.5,
+    "rpg": 4.4,
+    "apg": 0.6,
+    "gs36": 14.7,
+    "pm": -1.4
+   }
+  ],
+  "MIA": [
+   {
+    "name": "Davion Mitchell",
+    "gp": 28,
+    "mpg": 35.2,
+    "ppg": 15.4,
+    "rpg": 2.6,
+    "apg": 8.9,
+    "gs36": 14.6,
+    "pm": 3.0
+   },
+   {
+    "name": "Bam Adebayo",
+    "gp": 29,
+    "mpg": 33.4,
+    "ppg": 20.1,
+    "rpg": 8.7,
+    "apg": 3.3,
+    "gs36": 20.0,
+    "pm": 3.4
+   },
+   {
+    "name": "Giannis Antetokounmpo",
+    "gp": 27,
+    "mpg": 32.2,
+    "ppg": 27.4,
+    "rpg": 12.7,
+    "apg": 5.3,
+    "gs36": 27.2,
+    "pm": 4.0
+   },
+   {
+    "name": "Pelle Larsson",
+    "gp": 25,
+    "mpg": 28.1,
+    "ppg": 11.2,
+    "rpg": 3.4,
+    "apg": 3.0,
+    "gs36": 11.8,
+    "pm": 2.0
+   },
+   {
+    "name": "Klay Thompson",
+    "gp": 28,
+    "mpg": 24.9,
+    "ppg": 14.2,
+    "rpg": 2.0,
+    "apg": 2.2,
+    "gs36": 14.3,
+    "pm": 4.6
+   },
+   {
+    "name": "Andrew Wiggins",
+    "gp": 27,
+    "mpg": 23.9,
+    "ppg": 8.3,
+    "rpg": 2.7,
+    "apg": 1.5,
+    "gs36": 9.5,
+    "pm": -2.5
+   },
+   {
+    "name": "Ryan Conwell",
+    "gp": 27,
+    "mpg": 20.0,
+    "ppg": 8.3,
+    "rpg": 1.8,
+    "apg": 1.5,
+    "gs36": 10.0,
+    "pm": 0.7
+   },
+   {
+    "name": "Bobby Portis",
+    "gp": 29,
+    "mpg": 18.4,
+    "ppg": 7.3,
+    "rpg": 5.5,
+    "apg": 1.1,
+    "gs36": 10.8,
+    "pm": 2.3
+   },
+   {
+    "name": "Nikola Jovic",
+    "gp": 20,
+    "mpg": 14.9,
+    "ppg": 5.8,
+    "rpg": 2.8,
+    "apg": 2.3,
+    "gs36": 12.8,
+    "pm": 0.7
+   }
+  ],
+  "MIL": [
+   {
+    "name": "Tyler Herro",
+    "gp": 26,
+    "mpg": 31.6,
+    "ppg": 20.9,
+    "rpg": 4.0,
+    "apg": 4.6,
+    "gs36": 16.7,
+    "pm": -7.5
+   },
+   {
+    "name": "Jaime Jaquez Jr.",
+    "gp": 24,
+    "mpg": 27.7,
+    "ppg": 14.8,
+    "rpg": 5.0,
+    "apg": 3.0,
+    "gs36": 14.3,
+    "pm": -6.1
+   },
+   {
+    "name": "Kyle Kuzma",
+    "gp": 25,
+    "mpg": 27.6,
+    "ppg": 12.7,
+    "rpg": 4.9,
+    "apg": 2.5,
+    "gs36": 11.6,
+    "pm": -6.0
+   },
+   {
+    "name": "Myles Turner",
+    "gp": 19,
+    "mpg": 26.2,
+    "ppg": 7.9,
+    "rpg": 6.4,
+    "apg": 2.5,
+    "gs36": 9.6,
+    "pm": -7.0
+   },
+   {
+    "name": "Ryan Rollins",
+    "gp": 29,
+    "mpg": 25.9,
+    "ppg": 12.6,
+    "rpg": 4.2,
+    "apg": 4.3,
+    "gs36": 12.7,
+    "pm": -4.8
+   },
+   {
+    "name": "Brayden Burries",
+    "gp": 31,
+    "mpg": 24.7,
+    "ppg": 12.3,
+    "rpg": 5.6,
+    "apg": 2.8,
+    "gs36": 14.8,
+    "pm": -5.4
+   },
+   {
+    "name": "Kel'el Ware",
+    "gp": 31,
+    "mpg": 23.1,
+    "ppg": 11.4,
+    "rpg": 7.8,
+    "apg": 1.3,
+    "gs36": 15.9,
+    "pm": -5.5
+   },
+   {
+    "name": "Pete Nance",
+    "gp": 14,
+    "mpg": 20.9,
+    "ppg": 5.9,
+    "rpg": 2.7,
+    "apg": 1.6,
+    "gs36": 8.1,
+    "pm": -1.9
+   },
+   {
+    "name": "Nate Ament",
+    "gp": 26,
+    "mpg": 19.1,
+    "ppg": 6.9,
+    "rpg": 3.1,
+    "apg": 0.7,
+    "gs36": 8.2,
+    "pm": -5.5
+   }
+  ],
+  "MIN": [
+   {
+    "name": "Jaden McDaniels",
+    "gp": 29,
+    "mpg": 34.2,
+    "ppg": 17.3,
+    "rpg": 6.6,
+    "apg": 3.8,
+    "gs36": 15.1,
+    "pm": 6.4
+   },
+   {
+    "name": "Anthony Edwards",
+    "gp": 4,
+    "mpg": 33.8,
+    "ppg": 33.2,
+    "rpg": 4.8,
+    "apg": 3.5,
+    "gs36": 23.3,
+    "pm": 16.0
+   },
+   {
+    "name": "Ayo Dosunmu",
+    "gp": 30,
+    "mpg": 33.1,
+    "ppg": 18.1,
+    "rpg": 4.2,
+    "apg": 3.5,
+    "gs36": 14.5,
+    "pm": 5.0
+   },
+   {
+    "name": "Jonathan Kuminga",
+    "gp": 29,
+    "mpg": 31.9,
+    "ppg": 14.1,
+    "rpg": 5.5,
+    "apg": 2.6,
+    "gs36": 11.3,
+    "pm": 4.0
+   },
+   {
+    "name": "Rudy Gobert",
+    "gp": 28,
+    "mpg": 30.5,
+    "ppg": 9.0,
+    "rpg": 10.2,
+    "apg": 2.2,
+    "gs36": 11.5,
+    "pm": 2.9
+   },
+   {
+    "name": "LaMelo Ball",
+    "gp": 23,
+    "mpg": 29.5,
+    "ppg": 19.4,
+    "rpg": 4.3,
+    "apg": 6.4,
+    "gs36": 16.4,
+    "pm": 6.7
+   },
+   {
+    "name": "Terrence Shannon Jr.",
+    "gp": 23,
+    "mpg": 24.7,
+    "ppg": 13.7,
+    "rpg": 3.0,
+    "apg": 3.0,
+    "gs36": 14.4,
+    "pm": 1.4
+   },
+   {
+    "name": "Trey Lyles",
+    "gp": 30,
+    "mpg": 20.7,
+    "ppg": 7.4,
+    "rpg": 4.8,
+    "apg": 1.2,
+    "gs36": 11.6,
+    "pm": 3.9
+   },
+   {
+    "name": "Bones Hyland",
+    "gp": 28,
+    "mpg": 18.0,
+    "ppg": 12.8,
+    "rpg": 2.2,
+    "apg": 3.5,
+    "gs36": 20.3,
+    "pm": 1.4
+   }
+  ],
+  "NO": [
+   {
+    "name": "Zion Williamson",
+    "gp": 28,
+    "mpg": 33.7,
+    "ppg": 22.5,
+    "rpg": 5.5,
+    "apg": 3.0,
+    "gs36": 19.5,
+    "pm": -0.8
+   },
+   {
+    "name": "Trey Murphy III",
+    "gp": 16,
+    "mpg": 32.9,
+    "ppg": 17.2,
+    "rpg": 4.8,
+    "apg": 2.8,
+    "gs36": 15.2,
+    "pm": -4.9
+   },
+   {
+    "name": "Michael Porter Jr.",
+    "gp": 6,
+    "mpg": 31.7,
+    "ppg": 17.2,
+    "rpg": 6.8,
+    "apg": 2.2,
+    "gs36": 13.4,
+    "pm": -4.0
+   },
+   {
+    "name": "Dejounte Murray",
+    "gp": 9,
+    "mpg": 31.4,
+    "ppg": 13.4,
+    "rpg": 4.6,
+    "apg": 4.4,
+    "gs36": 12.4,
+    "pm": -8.2
+   },
+   {
+    "name": "Jeremiah Fears",
+    "gp": 31,
+    "mpg": 30.9,
+    "ppg": 14.9,
+    "rpg": 4.5,
+    "apg": 5.3,
+    "gs36": 12.1,
+    "pm": -4.5
+   },
+   {
+    "name": "Jalen Green",
+    "gp": 8,
+    "mpg": 30.5,
+    "ppg": 16.0,
+    "rpg": 3.9,
+    "apg": 3.9,
+    "gs36": 13.6,
+    "pm": -0.5
+   },
+   {
+    "name": "Saddiq Bey",
+    "gp": 31,
+    "mpg": 28.6,
+    "ppg": 14.1,
+    "rpg": 4.3,
+    "apg": 2.4,
+    "gs36": 13.6,
+    "pm": -3.2
+   },
+   {
+    "name": "Herbert Jones",
+    "gp": 29,
+    "mpg": 23.9,
+    "ppg": 5.7,
+    "rpg": 2.7,
+    "apg": 1.5,
+    "gs36": 4.4,
+    "pm": -1.1
+   },
+   {
+    "name": "Jordan Poole",
+    "gp": 19,
+    "mpg": 22.1,
+    "ppg": 12.6,
+    "rpg": 1.7,
+    "apg": 2.8,
+    "gs36": 15.6,
+    "pm": -3.5
+   }
+  ],
+  "NY": [
+   {
+    "name": "Jalen Brunson",
+    "gp": 28,
+    "mpg": 35.2,
+    "ppg": 25.4,
+    "rpg": 2.9,
+    "apg": 6.0,
+    "gs36": 17.4,
+    "pm": 1.5
+   },
+   {
+    "name": "OG Anunoby",
+    "gp": 23,
+    "mpg": 33.6,
+    "ppg": 16.3,
+    "rpg": 5.6,
+    "apg": 2.2,
+    "gs36": 13.1,
+    "pm": 2.5
+   },
+   {
+    "name": "Karl-Anthony Towns",
+    "gp": 27,
+    "mpg": 32.9,
+    "ppg": 21.3,
+    "rpg": 13.4,
+    "apg": 4.1,
+    "gs36": 21.4,
+    "pm": 5.5
+   },
+   {
+    "name": "Josh Hart",
+    "gp": 24,
+    "mpg": 31.5,
+    "ppg": 8.1,
+    "rpg": 6.5,
+    "apg": 4.6,
+    "gs36": 9.1,
+    "pm": 1.9
+   },
+   {
+    "name": "Mikal Bridges",
+    "gp": 29,
+    "mpg": 29.9,
+    "ppg": 11.2,
+    "rpg": 3.8,
+    "apg": 2.9,
+    "gs36": 10.7,
+    "pm": -0.4
+   },
+   {
+    "name": "Landry Shamet",
+    "gp": 27,
+    "mpg": 28.4,
+    "ppg": 11.6,
+    "rpg": 2.4,
+    "apg": 1.9,
+    "gs36": 11.2,
+    "pm": 5.4
+   },
+   {
+    "name": "Miles McBride",
+    "gp": 21,
+    "mpg": 18.0,
+    "ppg": 6.7,
+    "rpg": 1.8,
+    "apg": 1.0,
+    "gs36": 9.8,
+    "pm": 0.4
+   },
+   {
+    "name": "Andre Drummond",
+    "gp": 21,
+    "mpg": 13.4,
+    "ppg": 3.6,
+    "rpg": 6.9,
+    "apg": 0.9,
+    "gs36": 11.8,
+    "pm": -1.2
+   },
+   {
+    "name": "Tyler Kolek",
+    "gp": 24,
+    "mpg": 12.8,
+    "ppg": 4.2,
+    "rpg": 1.7,
+    "apg": 3.6,
+    "gs36": 13.1,
+    "pm": 1.6
+   }
+  ],
+  "OKC": [
+   {
+    "name": "Shai Gilgeous-Alexander",
+    "gp": 27,
+    "mpg": 34.4,
+    "ppg": 30.9,
+    "rpg": 4.2,
+    "apg": 5.2,
+    "gs36": 23.2,
+    "pm": 2.9
+   },
+   {
+    "name": "Jalen Williams",
+    "gp": 3,
+    "mpg": 31.7,
+    "ppg": 13.7,
+    "rpg": 4.7,
+    "apg": 3.3,
+    "gs36": 10.4,
+    "pm": 0.7
+   },
+   {
+    "name": "Chet Holmgren",
+    "gp": 3,
+    "mpg": 30.0,
+    "ppg": 12.0,
+    "rpg": 9.3,
+    "apg": 1.3,
+    "gs36": 15.8,
+    "pm": 1.7
+   },
+   {
+    "name": "Ajay Mitchell",
+    "gp": 25,
+    "mpg": 28.9,
+    "ppg": 17.2,
+    "rpg": 3.5,
+    "apg": 4.0,
+    "gs36": 15.8,
+    "pm": 3.0
+   },
+   {
+    "name": "Jared McCain",
+    "gp": 28,
+    "mpg": 28.6,
+    "ppg": 15.3,
+    "rpg": 2.9,
+    "apg": 1.7,
+    "gs36": 12.1,
+    "pm": 1.0
+   },
+   {
+    "name": "Isaiah Hartenstein",
+    "gp": 26,
+    "mpg": 26.8,
+    "ppg": 8.0,
+    "rpg": 11.1,
+    "apg": 3.5,
+    "gs36": 13.6,
+    "pm": 1.7
+   },
+   {
+    "name": "Aday Mara",
+    "gp": 23,
+    "mpg": 23.7,
+    "ppg": 11.0,
+    "rpg": 7.7,
+    "apg": 1.9,
+    "gs36": 16.8,
+    "pm": 1.3
+   },
+   {
+    "name": "Kenrich Williams",
+    "gp": 28,
+    "mpg": 22.9,
+    "ppg": 8.7,
+    "rpg": 4.0,
+    "apg": 1.6,
+    "gs36": 11.7,
+    "pm": -0.5
+   },
+   {
+    "name": "Alex Caruso",
+    "gp": 20,
+    "mpg": 21.4,
+    "ppg": 8.8,
+    "rpg": 3.6,
+    "apg": 2.8,
+    "gs36": 14.5,
+    "pm": 7.3
+   }
+  ],
+  "ORL": [
+   {
+    "name": "Franz Wagner",
+    "gp": 23,
+    "mpg": 35.6,
+    "ppg": 24.7,
+    "rpg": 6.8,
+    "apg": 7.7,
+    "gs36": 19.4,
+    "pm": 2.3
+   },
+   {
+    "name": "Desmond Bane",
+    "gp": 27,
+    "mpg": 34.0,
+    "ppg": 19.2,
+    "rpg": 3.5,
+    "apg": 3.1,
+    "gs36": 14.2,
+    "pm": 1.9
+   },
+   {
+    "name": "Paolo Banchero",
+    "gp": 2,
+    "mpg": 33.5,
+    "ppg": 24.5,
+    "rpg": 6.5,
+    "apg": 7.5,
+    "gs36": 23.5,
+    "pm": -10.0
+   },
+   {
+    "name": "Wendell Carter Jr.",
+    "gp": 27,
+    "mpg": 31.4,
+    "ppg": 12.0,
+    "rpg": 8.7,
+    "apg": 1.4,
+    "gs36": 12.7,
+    "pm": 1.0
+   },
+   {
+    "name": "Anthony Black",
+    "gp": 24,
+    "mpg": 31.0,
+    "ppg": 13.0,
+    "rpg": 5.0,
+    "apg": 5.1,
+    "gs36": 12.9,
+    "pm": -1.1
+   },
+   {
+    "name": "Tristan da Silva",
+    "gp": 26,
+    "mpg": 30.1,
+    "ppg": 14.1,
+    "rpg": 3.7,
+    "apg": 1.6,
+    "gs36": 11.8,
+    "pm": 0.7
+   },
+   {
+    "name": "Jalen Suggs",
+    "gp": 20,
+    "mpg": 28.6,
+    "ppg": 13.3,
+    "rpg": 5.5,
+    "apg": 5.0,
+    "gs36": 12.5,
+    "pm": 1.5
+   },
+   {
+    "name": "Goga Bitadze",
+    "gp": 25,
+    "mpg": 18.9,
+    "ppg": 5.7,
+    "rpg": 6.1,
+    "apg": 0.9,
+    "gs36": 12.0,
+    "pm": 1.8
+   },
+   {
+    "name": "Kevin Porter Jr.",
+    "gp": 9,
+    "mpg": 18.7,
+    "ppg": 10.8,
+    "rpg": 3.6,
+    "apg": 2.2,
+    "gs36": 14.4,
+    "pm": 4.4
+   }
+  ],
+  "PHI": [
+   {
+    "name": "Tyrese Maxey",
+    "gp": 28,
+    "mpg": 35.1,
+    "ppg": 24.3,
+    "rpg": 3.2,
+    "apg": 5.2,
+    "gs36": 19.3,
+    "pm": -1.2
+   },
+   {
+    "name": "VJ Edgecombe",
+    "gp": 28,
+    "mpg": 34.4,
+    "ppg": 13.2,
+    "rpg": 5.8,
+    "apg": 4.6,
+    "gs36": 12.5,
+    "pm": 2.3
+   },
+   {
+    "name": "LeBron James",
+    "gp": 23,
+    "mpg": 32.9,
+    "ppg": 17.8,
+    "rpg": 6.4,
+    "apg": 6.5,
+    "gs36": 17.4,
+    "pm": 0.0
+   },
+   {
+    "name": "Jaylen Brown",
+    "gp": 18,
+    "mpg": 32.7,
+    "ppg": 20.7,
+    "rpg": 5.7,
+    "apg": 3.3,
+    "gs36": 16.4,
+    "pm": 0.6
+   },
+   {
+    "name": "Joel Embiid",
+    "gp": 21,
+    "mpg": 31.8,
+    "ppg": 20.1,
+    "rpg": 8.8,
+    "apg": 4.3,
+    "gs36": 18.5,
+    "pm": 1.9
+   },
+   {
+    "name": "Dean Wade",
+    "gp": 17,
+    "mpg": 26.2,
+    "ppg": 4.6,
+    "rpg": 4.2,
+    "apg": 1.8,
+    "gs36": 8.3,
+    "pm": 0.5
+   },
+   {
+    "name": "Kentavious Caldwell-Pope",
+    "gp": 29,
+    "mpg": 23.9,
+    "ppg": 5.9,
+    "rpg": 2.5,
+    "apg": 1.5,
+    "gs36": 7.8,
+    "pm": -1.4
+   },
+   {
+    "name": "Anfernee Simons",
+    "gp": 29,
+    "mpg": 21.5,
+    "ppg": 9.3,
+    "rpg": 1.5,
+    "apg": 1.1,
+    "gs36": 9.2,
+    "pm": -1.5
+   },
+   {
+    "name": "Dominick Barlow",
+    "gp": 11,
+    "mpg": 18.1,
+    "ppg": 8.5,
+    "rpg": 4.6,
+    "apg": 0.5,
+    "gs36": 16.9,
+    "pm": -3.5
+   }
+  ],
+  "PHX": [
+   {
+    "name": "Devin Booker",
+    "gp": 29,
+    "mpg": 35.2,
+    "ppg": 26.5,
+    "rpg": 3.1,
+    "apg": 5.1,
+    "gs36": 19.0,
+    "pm": -3.7
+   },
+   {
+    "name": "Miles Bridges",
+    "gp": 29,
+    "mpg": 29.8,
+    "ppg": 15.3,
+    "rpg": 6.6,
+    "apg": 2.8,
+    "gs36": 15.9,
+    "pm": -1.4
+   },
+   {
+    "name": "Dillon Brooks",
+    "gp": 27,
+    "mpg": 29.1,
+    "ppg": 17.3,
+    "rpg": 3.4,
+    "apg": 2.3,
+    "gs36": 13.6,
+    "pm": -2.6
+   },
+   {
+    "name": "Jalen Green",
+    "gp": 20,
+    "mpg": 27.4,
+    "ppg": 13.1,
+    "rpg": 3.6,
+    "apg": 3.0,
+    "gs36": 10.8,
+    "pm": -6.2
+   },
+   {
+    "name": "Collin Gillespie",
+    "gp": 25,
+    "mpg": 25.7,
+    "ppg": 10.4,
+    "rpg": 3.3,
+    "apg": 3.9,
+    "gs36": 12.5,
+    "pm": 2.1
+   },
+   {
+    "name": "Dejounte Murray",
+    "gp": 7,
+    "mpg": 24.4,
+    "ppg": 11.4,
+    "rpg": 3.7,
+    "apg": 3.0,
+    "gs36": 9.8,
+    "pm": -0.7
+   },
+   {
+    "name": "Oso Ighodaro",
+    "gp": 27,
+    "mpg": 22.8,
+    "ppg": 5.6,
+    "rpg": 5.0,
+    "apg": 3.0,
+    "gs36": 9.5,
+    "pm": -2.0
+   },
+   {
+    "name": "Jordan Goodwin",
+    "gp": 25,
+    "mpg": 21.2,
+    "ppg": 7.8,
+    "rpg": 4.5,
+    "apg": 2.7,
+    "gs36": 13.2,
+    "pm": 3.4
+   },
+   {
+    "name": "Khaman Maluach",
+    "gp": 29,
+    "mpg": 20.2,
+    "ppg": 7.8,
+    "rpg": 6.6,
+    "apg": 0.9,
+    "gs36": 13.6,
+    "pm": -0.3
+   }
+  ],
+  "POR": [
+   {
+    "name": "Deni Avdija",
+    "gp": 27,
+    "mpg": 33.2,
+    "ppg": 23.3,
+    "rpg": 7.4,
+    "apg": 6.3,
+    "gs36": 19.2,
+    "pm": 4.8
+   },
+   {
+    "name": "Toumani Camara",
+    "gp": 29,
+    "mpg": 31.9,
+    "ppg": 13.3,
+    "rpg": 4.3,
+    "apg": 1.5,
+    "gs36": 10.3,
+    "pm": 3.0
+   },
+   {
+    "name": "Damian Lillard",
+    "gp": 18,
+    "mpg": 30.0,
+    "ppg": 20.9,
+    "rpg": 3.2,
+    "apg": 4.2,
+    "gs36": 17.7,
+    "pm": 8.2
+   },
+   {
+    "name": "Ja Morant",
+    "gp": 14,
+    "mpg": 29.8,
+    "ppg": 18.2,
+    "rpg": 2.9,
+    "apg": 5.4,
+    "gs36": 15.7,
+    "pm": 1.8
+   },
+   {
+    "name": "Jrue Holiday",
+    "gp": 24,
+    "mpg": 28.3,
+    "ppg": 13.6,
+    "rpg": 4.0,
+    "apg": 4.7,
+    "gs36": 14.7,
+    "pm": 4.2
+   },
+   {
+    "name": "Donovan Clingan",
+    "gp": 29,
+    "mpg": 27.4,
+    "ppg": 11.1,
+    "rpg": 10.9,
+    "apg": 2.1,
+    "gs36": 16.7,
+    "pm": 4.1
+   },
+   {
+    "name": "Scoot Henderson",
+    "gp": 29,
+    "mpg": 25.4,
+    "ppg": 11.8,
+    "rpg": 2.7,
+    "apg": 2.0,
+    "gs36": 8.7,
+    "pm": 0.8
+   },
+   {
+    "name": "Sidy Cissoko",
+    "gp": 29,
+    "mpg": 25.2,
+    "ppg": 7.5,
+    "rpg": 3.7,
+    "apg": 1.8,
+    "gs36": 8.8,
+    "pm": -4.6
+   },
+   {
+    "name": "Robert Williams III",
+    "gp": 23,
+    "mpg": 16.3,
+    "ppg": 5.7,
+    "rpg": 6.4,
+    "apg": 0.9,
+    "gs36": 16.2,
+    "pm": -1.3
+   }
+  ],
+  "SA": [
+   {
+    "name": "Victor Wembanyama",
+    "gp": 29,
+    "mpg": 32.0,
+    "ppg": 31.8,
+    "rpg": 12.6,
+    "apg": 3.0,
+    "gs36": 31.8,
+    "pm": 13.9
+   },
+   {
+    "name": "Stephon Castle",
+    "gp": 31,
+    "mpg": 31.6,
+    "ppg": 17.9,
+    "rpg": 5.3,
+    "apg": 6.8,
+    "gs36": 16.6,
+    "pm": 8.2
+   },
+   {
+    "name": "Devin Vassell",
+    "gp": 29,
+    "mpg": 31.6,
+    "ppg": 12.3,
+    "rpg": 3.8,
+    "apg": 3.0,
+    "gs36": 12.4,
+    "pm": 8.1
+   },
+   {
+    "name": "Dylan Harper",
+    "gp": 25,
+    "mpg": 30.5,
+    "ppg": 19.0,
+    "rpg": 4.8,
+    "apg": 4.7,
+    "gs36": 17.5,
+    "pm": 10.5
+   },
+   {
+    "name": "De'Aaron Fox",
+    "gp": 23,
+    "mpg": 29.3,
+    "ppg": 12.3,
+    "rpg": 4.1,
+    "apg": 5.7,
+    "gs36": 13.1,
+    "pm": 10.7
+   },
+   {
+    "name": "Julian Champagnie",
+    "gp": 32,
+    "mpg": 28.6,
+    "ppg": 10.5,
+    "rpg": 4.8,
+    "apg": 1.7,
+    "gs36": 10.4,
+    "pm": 4.3
+   },
+   {
+    "name": "Keldon Johnson",
+    "gp": 25,
+    "mpg": 23.3,
+    "ppg": 8.3,
+    "rpg": 5.2,
+    "apg": 2.2,
+    "gs36": 11.1,
+    "pm": 3.2
+   },
+   {
+    "name": "Tobias Harris",
+    "gp": 4,
+    "mpg": 21.5,
+    "ppg": 10.8,
+    "rpg": 6.2,
+    "apg": 1.5,
+    "gs36": 15.5,
+    "pm": 4.8
+   },
+   {
+    "name": "Carter Bryant",
+    "gp": 31,
+    "mpg": 16.3,
+    "ppg": 4.7,
+    "rpg": 2.5,
+    "apg": 0.9,
+    "gs36": 8.2,
+    "pm": -0.5
+   }
+  ],
+  "SAC": [
+   {
+    "name": "Darius Acuff Jr.",
+    "gp": 28,
+    "mpg": 36.4,
+    "ppg": 24.5,
+    "rpg": 3.5,
+    "apg": 7.2,
+    "gs36": 14.8,
+    "pm": -8.8
+   },
+   {
+    "name": "De'Andre Hunter",
+    "gp": 26,
+    "mpg": 34.2,
+    "ppg": 15.0,
+    "rpg": 4.7,
+    "apg": 2.1,
+    "gs36": 10.7,
+    "pm": -8.6
+   },
+   {
+    "name": "Zach LaVine",
+    "gp": 21,
+    "mpg": 31.8,
+    "ppg": 19.5,
+    "rpg": 3.7,
+    "apg": 2.5,
+    "gs36": 15.6,
+    "pm": -8.5
+   },
+   {
+    "name": "Domantas Sabonis",
+    "gp": 27,
+    "mpg": 31.2,
+    "ppg": 14.1,
+    "rpg": 12.9,
+    "apg": 4.5,
+    "gs36": 16.8,
+    "pm": -7.6
+   },
+   {
+    "name": "Keegan Murray",
+    "gp": 17,
+    "mpg": 30.7,
+    "ppg": 10.8,
+    "rpg": 4.6,
+    "apg": 1.5,
+    "gs36": 8.6,
+    "pm": -7.9
+   },
+   {
+    "name": "Precious Achiuwa",
+    "gp": 25,
+    "mpg": 23.8,
+    "ppg": 9.9,
+    "rpg": 5.7,
+    "apg": 1.2,
+    "gs36": 13.1,
+    "pm": -7.5
+   },
+   {
+    "name": "Emanuel Sharp",
+    "gp": 28,
+    "mpg": 17.3,
+    "ppg": 5.1,
+    "rpg": 1.4,
+    "apg": 0.9,
+    "gs36": 5.5,
+    "pm": -3.0
+   },
+   {
+    "name": "Leaky Black",
+    "gp": 23,
+    "mpg": 17.3,
+    "ppg": 3.7,
+    "rpg": 2.9,
+    "apg": 1.3,
+    "gs36": 9.3,
+    "pm": -4.5
+   },
+   {
+    "name": "Maxime Raynaud",
+    "gp": 8,
+    "mpg": 17.0,
+    "ppg": 8.2,
+    "rpg": 4.6,
+    "apg": 2.6,
+    "gs36": 14.9,
+    "pm": -6.2
+   }
+  ],
+  "TOR": [
+   {
+    "name": "Scottie Barnes",
+    "gp": 20,
+    "mpg": 35.0,
+    "ppg": 28.1,
+    "rpg": 6.8,
+    "apg": 5.5,
+    "gs36": 22.3,
+    "pm": 2.1
+   },
+   {
+    "name": "RJ Barrett",
+    "gp": 19,
+    "mpg": 33.5,
+    "ppg": 19.8,
+    "rpg": 6.1,
+    "apg": 4.2,
+    "gs36": 14.6,
+    "pm": -2.5
+   },
+   {
+    "name": "Immanuel Quickley",
+    "gp": 25,
+    "mpg": 32.5,
+    "ppg": 17.2,
+    "rpg": 3.8,
+    "apg": 7.2,
+    "gs36": 15.8,
+    "pm": -0.1
+   },
+   {
+    "name": "Ja'Kobe Walter",
+    "gp": 28,
+    "mpg": 31.4,
+    "ppg": 11.5,
+    "rpg": 3.9,
+    "apg": 2.1,
+    "gs36": 9.8,
+    "pm": -0.2
+   },
+   {
+    "name": "Kawhi Leonard",
+    "gp": 2,
+    "mpg": 26.0,
+    "ppg": 19.5,
+    "rpg": 7.5,
+    "apg": 1.5,
+    "gs36": 18.7,
+    "pm": 3.5
+   },
+   {
+    "name": "Jakob Poeltl",
+    "gp": 25,
+    "mpg": 25.9,
+    "ppg": 10.6,
+    "rpg": 7.2,
+    "apg": 1.7,
+    "gs36": 13.9,
+    "pm": -0.4
+   },
+   {
+    "name": "Collin Murray-Boyles",
+    "gp": 22,
+    "mpg": 24.0,
+    "ppg": 10.8,
+    "rpg": 5.3,
+    "apg": 2.0,
+    "gs36": 14.5,
+    "pm": 2.5
+   },
+   {
+    "name": "Jamal Shead",
+    "gp": 28,
+    "mpg": 23.4,
+    "ppg": 7.8,
+    "rpg": 1.7,
+    "apg": 6.0,
+    "gs36": 10.7,
+    "pm": -1.1
+   },
+   {
+    "name": "Jamison Battle",
+    "gp": 26,
+    "mpg": 20.3,
+    "ppg": 9.8,
+    "rpg": 3.1,
+    "apg": 0.5,
+    "gs36": 12.5,
+    "pm": 0.6
+   }
+  ],
+  "UTAH": [
+   {
+    "name": "Keyonte George",
+    "gp": 29,
+    "mpg": 34.0,
+    "ppg": 20.4,
+    "rpg": 3.7,
+    "apg": 6.7,
+    "gs36": 15.6,
+    "pm": -5.5
+   },
+   {
+    "name": "Ace Bailey",
+    "gp": 30,
+    "mpg": 30.7,
+    "ppg": 14.5,
+    "rpg": 5.4,
+    "apg": 1.9,
+    "gs36": 12.8,
+    "pm": -2.9
+   },
+   {
+    "name": "Darryn Peterson",
+    "gp": 27,
+    "mpg": 30.6,
+    "ppg": 15.6,
+    "rpg": 4.0,
+    "apg": 3.9,
+    "gs36": 13.2,
+    "pm": -4.4
+   },
+   {
+    "name": "Lauri Markkanen",
+    "gp": 14,
+    "mpg": 30.1,
+    "ppg": 17.1,
+    "rpg": 6.2,
+    "apg": 1.8,
+    "gs36": 14.1,
+    "pm": -9.3
+   },
+   {
+    "name": "Jaxson Hayes",
+    "gp": 26,
+    "mpg": 23.2,
+    "ppg": 9.7,
+    "rpg": 6.3,
+    "apg": 1.8,
+    "gs36": 15.4,
+    "pm": -5.5
+   },
+   {
+    "name": "Jaren Jackson Jr.",
+    "gp": 8,
+    "mpg": 21.9,
+    "ppg": 14.6,
+    "rpg": 4.2,
+    "apg": 1.6,
+    "gs36": 15.7,
+    "pm": -8.2
+   },
+   {
+    "name": "Jusuf Nurkic",
+    "gp": 11,
+    "mpg": 21.5,
+    "ppg": 7.2,
+    "rpg": 8.5,
+    "apg": 6.9,
+    "gs36": 15.7,
+    "pm": -2.4
+   },
+   {
+    "name": "Brice Sensabaugh",
+    "gp": 30,
+    "mpg": 20.9,
+    "ppg": 12.3,
+    "rpg": 3.9,
+    "apg": 1.7,
+    "gs36": 14.8,
+    "pm": -3.0
+   },
+   {
+    "name": "Svi Mykhailiuk",
+    "gp": 25,
+    "mpg": 20.2,
+    "ppg": 6.8,
+    "rpg": 2.2,
+    "apg": 1.6,
+    "gs36": 8.2,
+    "pm": -1.6
+   }
+  ],
+  "WSH": [
+   {
+    "name": "Anthony Davis",
+    "gp": 25,
+    "mpg": 34.7,
+    "ppg": 24.7,
+    "rpg": 11.1,
+    "apg": 2.6,
+    "gs36": 22.3,
+    "pm": -3.3
+   },
+   {
+    "name": "AJ Dybantsa",
+    "gp": 25,
+    "mpg": 34.5,
+    "ppg": 16.8,
+    "rpg": 7.4,
+    "apg": 3.1,
+    "gs36": 12.2,
+    "pm": -5.1
+   },
+   {
+    "name": "Trae Young",
+    "gp": 29,
+    "mpg": 34.1,
+    "ppg": 17.4,
+    "rpg": 2.6,
+    "apg": 8.9,
+    "gs36": 16.1,
+    "pm": -2.9
+   },
+   {
+    "name": "Kyshawn George",
+    "gp": 29,
+    "mpg": 33.6,
+    "ppg": 17.1,
+    "rpg": 4.8,
+    "apg": 4.3,
+    "gs36": 13.2,
+    "pm": -3.5
+   },
+   {
+    "name": "Alex Sarr",
+    "gp": 28,
+    "mpg": 26.4,
+    "ppg": 10.4,
+    "rpg": 6.2,
+    "apg": 1.6,
+    "gs36": 12.7,
+    "pm": -3.2
+   },
+   {
+    "name": "Bilal Coulibaly",
+    "gp": 28,
+    "mpg": 23.6,
+    "ppg": 6.3,
+    "rpg": 3.6,
+    "apg": 0.8,
+    "gs36": 7.6,
+    "pm": -6.4
+   },
+   {
+    "name": "Tre Johnson",
+    "gp": 26,
+    "mpg": 18.8,
+    "ppg": 8.1,
+    "rpg": 1.7,
+    "apg": 0.8,
+    "gs36": 7.8,
+    "pm": -1.4
+   },
+   {
+    "name": "Justin Champagnie",
+    "gp": 4,
+    "mpg": 18.5,
+    "ppg": 7.2,
+    "rpg": 7.5,
+    "apg": 1.2,
+    "gs36": 17.4,
+    "pm": 10.5
+   },
+   {
+    "name": "Bub Carrington",
+    "gp": 23,
+    "mpg": 15.0,
+    "ppg": 4.4,
+    "rpg": 1.4,
+    "apg": 1.5,
+    "gs36": 8.2,
+    "pm": -2.7
+   }
+  ]
+ },
+ "not_in_last_game": {
+  "ATL": [
+   "CJ McCollum",
+   "Aaron Wiggins",
+   "Jalen Johnson"
+  ],
+  "BKN": [
+   "Michael Porter Jr.",
+   "Day'Ron Sharpe",
+   "Mikel Brown Jr.",
+   "Nolan Traore"
+  ],
+  "BOS": [
+   "Neemias Queta"
+  ],
+  "CHA": [
+   "Sion James"
+  ],
+  "CHI": [
+   "Jalen Smith"
+  ],
+  "CLE": [
+   "Peyton Watson",
+   "Jaylon Tyson"
+  ],
+  "DAL": [
+   "Kyrie Irving",
+   "P.J. Washington"
+  ],
+  "DEN": [
+   "Aaron Gordon"
+  ],
+  "DET": [
+   "Cade Cunningham"
+  ],
+  "GS": [
+   "Draymond Green",
+   "De'Anthony Melton"
+  ],
+  "HOU": [],
+  "IND": [
+   "Quenton Jackson"
+  ],
+  "LAC": [
+   "Kris Dunn",
+   "Derrick Jones Jr.",
+   "Rui Hachimura",
+   "Darius Garland"
+  ],
+  "LAL": [],
+  "MEM": [
+   "Ty Jerome"
+  ],
+  "MIA": [],
+  "MIL": [
+   "Myles Turner",
+   "Kyle Kuzma",
+   "Tyler Herro",
+   "Jaime Jaquez Jr."
+  ],
+  "MIN": [],
+  "NO": [
+   "Jordan Poole",
+   "Trey Murphy III"
+  ],
+  "NY": [
+   "Landry Shamet",
+   "Jalen Brunson"
+  ],
+  "OKC": [
+   "Alex Caruso",
+   "Ajay Mitchell"
+  ],
+  "ORL": [
+   "Franz Wagner"
+  ],
+  "PHI": [
+   "Joel Embiid"
+  ],
+  "PHX": [
+   "Dillon Brooks",
+   "Collin Gillespie",
+   "Jalen Green"
+  ],
+  "POR": [
+   "Damian Lillard"
+  ],
+  "SA": [
+   "De'Aaron Fox",
+   "Devin Vassell",
+   "Keldon Johnson",
+   "Victor Wembanyama"
+  ],
+  "SAC": [
+   "Keegan Murray"
+  ],
+  "TOR": [
+   "Jakob Poeltl",
+   "Scottie Barnes"
+  ],
+  "UTAH": [
+   "Darryn Peterson"
+  ],
+  "WSH": []
+ }
+}
