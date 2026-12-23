@@ -640,3 +640,17 @@ Guesses written BEFORE running (script header):
 Who was more correct: no market. v3 and v4 are a statistical tie; red-zone usage is real game knowledge (GL carries double RB TD odds) but is already priced into v3's features.
 Verdict: v4 DEAD as a change (not out-of-time significant); v3 stays the TD model. Top-bin under-confidence is the one open calibration miss (small n, a Platt recalibration is a cheap next test).
 Next props: coverage/run-concept receiving splits, NBA version (points, rebounds, assists, 3PM) from sportsdataverse box scores, log book/Kalshi prop prices when games are on. Next sport: hockey (Kalshi NHL quotes tonight), then football, soccer weekend rerun, NBA. Props bot due cycle 36.
+
+## 2026-12-23 ~10:40 PT — Hourly cycle 34: NHL who-scores-next / score effects / first-goal value / clustering (wp/nhl_next_learn.py; data/nhl_goals.json.gz, 3,224 reg-season games 2024-25..2026-27, SO excluded; game-clustered bootstrap; OOT = train 2024-25, test 2025-26+)
+Health: live_soccer running (51377863957, chains), scan green (14:15Z). Nothing to fix. No NHL odds / Kalshi NHL quotes in repo, so graded on results vs plain baselines (coin flip, Poisson).
+Guesses written BEFORE running (script header):
+1. Next non-EN goal is by the same team as the last goal 50-52%. WRONG: 49.1% (CI 48.3..49.9, n=14,704). Slight reversal, not momentum.
+2. After a goal leaving a 1-goal game the trailer scores next ~51-53%. RIGHT: 51.3% (CI 50.1..52.6, n=6,590). OOT next-scorer model: adding score diff gains +0.0012 ll (CI +0.0004..+0.0021) over home-only, last-scorer adds 0.0000. Real but tiny score effect (coef -0.05 per goal of lead).
+3. Scoring first wins ~68% (home 72, away 64). HALF: 66.4% (CI 64.8..68.0); home 69.4, away 63.2. About 2 pts lower than I thought.
+4. First goal <=5:00 wins ~58%, >=40:00 ~78%. WRONG early: 63.5% (CI 60.6..66.3); late 88.5% but n=52 (CI 79..96), direction right. The first goal is worth less when it is early, still a lot.
+5. Goal clustering: P(next goal within 2 min) within 15% of Poisson. RIGHT: 14.9% vs 17.0% Poisson (ratio 0.88). After SH goal 22.7%, EV 18.5%, PP 17.2%.
+6. Total goal var/mean 1.05-1.15; 0-0 after P1 ~12%. BOTH WRONG: var/mean 0.925 (same finding as cycle 22, I repeated the miss: under-dispersed because OT caps tied games); 0-0 after P1 17.1% = exactly the Poisson 17.1%.
+7. (post-hoc, not a guess) OOT total-goal histogram vs Poisson: +0.0018 ll/game (CI -0.0045..+0.0079) = noise. Poisson P(reg total>=6) 53.4% vs actual 57.8% in test: the mean drifted up (5.97 -> ~6.2), not a shape problem.
+Who was more correct: Poisson/coin baselines beat my intuition on 1, 4, 6; I was right on 2 and 5. No market to grade against.
+Verdict: no model change. Kept as game knowledge: no momentum after a goal (49% same team, slight reversal); trailers score the next goal ~51% in 1-goal games (tiny); first goal wins 66% (home 69, away 63; early goal 63); goals are not clustered (a bit anti-clustered); per-period scoring is Poisson-like. Dead: last-scorer feature.
+Next sport: football (4th-down / 2-pt), then soccer weekend rerun (12-26..28), NBA (Kalshi quotes), hockey. Props bot due cycle 36 (NBA props version / Platt on TD top bin).
