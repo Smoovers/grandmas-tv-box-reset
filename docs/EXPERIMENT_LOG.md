@@ -669,3 +669,19 @@ Guesses written BEFORE running (script header):
 Who was more correct: the market, again. Closing ML is well calibrated and equals a spread-only fit; nothing in rest, byes or weather beats it (bye teams actually cover a bit less). My intuition was off on kicking range (40-49 is ~79, not 83) and home margin.
 Verdict: no model change; all market-beating ideas dead/noise. Kept as game knowledge: home field ~ +1.5 to +2 pts now (was +2.5); 3.6 pct pts per spread point; kickers: 50+ makes 69% since 2023; rest/bye do not move ATS; extreme weather maybe 1-2 pts of under that the market partly misses, unproven.
 Next sport: soccer weekend rerun (12-26..28), then NBA (Kalshi quotes), hockey. Props bot due cycle 36 (next cycle): NBA props version / Platt on TD top bin.
+
+## 2026-12-23 ~12:45 PT — Hourly cycle 36 (props bot): NBA player props v1/v2 (points, rebounds, assists, 3PM) (wp/props_nba_v1.py, wp/props_nba_v2.py; sportsdataverse espn_nba_player_boxscores pb<year>.parquet 2022-2027 REG, 135k player-games; walk-forward: train < S; v1 test 2025-2027 (2,907 games, 306k props = 5 lines per player-game around the last-10 avg), v2 test 2026-27; game-clustered CI)
+Health: live_soccer running (51414257384, chains), scan green (19:58Z). Nothing to fix. Still no prop prices in repo, so graded vs a plain last-10 average, not a market.
+Model: HistGB (Poisson loss) mean from EWM/rolling stat, per-minute rate, EWM minutes, starter rate, rest, home, position, team/opp scoring, plus "lost_min" = sum of EWM minutes of rotation players (>=18 min) from the prior game who are absent now; negative-binomial distribution.
+Guesses written BEFORE running (script headers):
+1. GBM beats plain last-10 average on points by >=0.003 ll. RIGHT: +0.0118 (CI +0.0096..+0.0141); with lost-minutes +0.0201 (+0.0175..+0.0229).
+2. Rebounds/assists gain less than points, 3PM ~0. WRONG: rebounds +0.0258, assists +0.0302, 3PM +0.0290 (all CIs clear of 0). Points had the smallest gain: points are the noisiest of the four.
+3. Teammate-out minutes add >=0.001 for points. RIGHT: +0.0083 (+0.0070..+0.0097); rebounds +0.0060, assists +0.0047, 3PM +0.0029. Lost rotation minutes move NBA props more than NFL injury shifts did.
+4. Top bin within 4 pts. WRONG for points: said 88% hit 69-70% (n=19k, v1); 60-80% bin said 68 hit 62. Rebounds/assists/3PM fine (top bin 87/84, 86/84, 85/84.5).
+5. Minutes alone give >=70% of gain. WRONG: a minutes-only GBM is far WORSE than the plain average (-0.04 to -0.07): the player's own stat level is the main signal; minutes alone are not.
+v2 (post-hoc after seeing 1-4): fit calibration on the season BEFORE test (model trained < S-1, scored on S-1), test 2026+2027:
+6. Platt recal on points >=0.003: RIGHT +0.0090 (+0.0079..+0.0102); rebounds +0.0008, assists +0.0009, 3PM +0.0002.
+7. Mu-tier NB alpha (3 terciles of predicted mean, fit on S-1): points +0.0114 (+0.0103..+0.0126), rebounds +0.0015, assists +0.0014, 3PM +0.0007, all CIs clear of 0. A single global alpha: ~0. Low-mean players (bench) are far more dispersed (alpha 0.3-0.7 vs 0.06 for high-mean).
+Who was more correct: no market. The GBM + lost minutes beat a plain last-10 average in all four stats out of time; the biggest miss was a global dispersion that made low-mean players' points look too certain.
+Verdict: KEEP v1 GBM + lost_min, and KEEP the mu-tier alpha from v2 (fit on prior-season held-out). Points high lines (>80%) still said 85% vs hit 75% after Platt (n=3k); treat the top bin as over-confident. Not an edge claim: a real book's line already uses similar info; this only shows the sim beats a rolling average.
+Next props: log book/Kalshi prop prices when games are on (only way to grade vs a market); coverage/run-concept NFL receiving splits; Platt on NFL TD top bin. Next sport: soccer weekend rerun (12-26..28), NBA (Kalshi quotes in game window), hockey (Kalshi NHL quotes), football. Props bot due cycle 39.
