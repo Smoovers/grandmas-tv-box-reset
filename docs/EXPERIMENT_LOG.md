@@ -628,3 +628,15 @@ Guesses written BEFORE running (script header):
 Who was more correct: nothing to compare to a market this cycle; the pregame spread beats "just the halftime score" by a wide margin, and my "no momentum" intuition was wrong in the opposite direction (leaders and run teams cool off).
 Verdict: no model change yet (descriptive; nba_wp's GBM already sees lead+spread+time). Kept as game knowledge: hot 3-pt halves don't carry (0 corr); 10+ pt halftime leads win 82/88/97%; run teams and big leaders give back ~0.8-1.2 pts in the next 4 min / ~0.24 pts per lead point in H2. Candidate next: check whether nba_wp under-predicts comebacks for 10+ pt leaders in Q3 (test OOT with a game-clustered CI), and whether Kalshi live NBA prices after a 10-0 run overreact (needs logged quotes).
 Next sport: football (red-zone / goal-line usage for TD props is a props item; football learn: 4th-down / 2-pt), then soccer weekend rerun, hockey. Props bot due cycle 33 (next cycle).
+
+## 2026-12-23 ~09:40 PT — Hourly cycle 33 (props bot): red-zone / goal-line usage from pbp for the anytime-TD prop (wp/props_nfl_v4.py; nflverse weekly stats + pbp 2016-26 REG; walk-forward, train < S, test S=2023..2026; 16,541 player-games, 1,040 games, game-clustered CI)
+Health: live_soccer running (51377863957, chains), scan green (14:15Z), nhl_goals green. Nothing to fix. No prop prices in repo, so not graded against a market.
+Guesses written BEFORE running (script header):
+1. RB averaging >=2 goal-line (<=5 yd) carries a game scores >=60%. WRONG/unclear: 50.0% (n=16, too few); RBs with 1-2 GL carries/game score 50.2% (n=1,331) vs 24.7% for <1. Goal-line work doubles the TD rate, but it tops out near 50%.
+2. Rolling RZ/GL carries + RZ targets add >=0.003 ll to v3. WRONG: +0.0004 (CI -0.0000..+0.0008); v3 0.4916 -> v4 0.4912. By season +0.0001, +0.0002, +0.0015, -0.0005. v3's rolling TD rate, carries and spread already carry that info.
+3. Top bin (>50%) gets within 5 pts. WRONG: v3 said 55.4 hit 63.8; v4 said 55.4 hit 63.4. Still ~8 pts under-confident; n~390 of 16.5k.
+4. TE share of RZ targets > share of all targets. RIGHT: 29.3% vs 25.1%; but TE TDs per RZ target 0.333 vs WR 0.379.
+5. QB with >=0.5 GL carries/game scores a rush TD >=30%. RIGHT: 32.2% (n=490).
+Who was more correct: no market. v3 and v4 are a statistical tie; red-zone usage is real game knowledge (GL carries double RB TD odds) but is already priced into v3's features.
+Verdict: v4 DEAD as a change (not out-of-time significant); v3 stays the TD model. Top-bin under-confidence is the one open calibration miss (small n, a Platt recalibration is a cheap next test).
+Next props: coverage/run-concept receiving splits, NBA version (points, rebounds, assists, 3PM) from sportsdataverse box scores, log book/Kalshi prop prices when games are on. Next sport: hockey (Kalshi NHL quotes tonight), then football, soccer weekend rerun, NBA. Props bot due cycle 36.
