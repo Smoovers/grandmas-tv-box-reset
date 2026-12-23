@@ -654,3 +654,18 @@ Guesses written BEFORE running (script header):
 Who was more correct: Poisson/coin baselines beat my intuition on 1, 4, 6; I was right on 2 and 5. No market to grade against.
 Verdict: no model change. Kept as game knowledge: no momentum after a goal (49% same team, slight reversal); trailers score the next goal ~51% in 1-goal games (tiny); first goal wins 66% (home 69, away 63; early goal 63); goals are not clustered (a bit anti-clustered); per-period scoring is Poisson-like. Dead: last-scorer feature.
 Next sport: football (4th-down / 2-pt), then soccer weekend rerun (12-26..28), NBA (Kalshi quotes), hockey. Props bot due cycle 36 (NBA props version / Platt on TD top bin).
+
+## 2026-12-23 ~11:45 PT — Hourly cycle 35: NFL home field / rest / weather / kickers / how good is the closing moneyline (wp/nfl_market_rest_learn.py; nflverse games.csv + pbp 2016-2026 REG; train 2016-22, test 2023-26)
+Health: live_soccer running (51414257384, chains), scan green (14:15Z), nhl_goals green. Nothing to fix. Real market here = closing moneyline + spread from nfldata (not Kalshi).
+Guesses written BEFORE running (script header):
+1. Home win 2023+ ~53%, margin ~+1.3. HALF: win 53.7% RIGHT, margin +1.95 (too low; 2023 +2.7, 2026 +1.0). Home win 2016-18 ~58%, 2019-21 ~51%, 2022-25 ~55%; the closing spread's home edge fell 2.1 -> 1.5, so the market tracked the drop.
+2. De-vigged closing ML calibrated within 3 pts per bucket. MOSTLY RIGHT: said/hit 26.6/22.8 (n=465, -3.8), 42.2/42.5, 58.4/57.0, 72.5/72.6, 85.3/87.1 (n=210). Tiny longshot over-price only.
+3. Spread-logit does not beat ML on 2023+ ll (<0.002). RIGHT: ML 0.6094 vs spread-logit 0.6075, ML-minus-spread +0.0019 (CI -0.0007..+0.0046): tie. One spread point ~ 3.6 pct pts near pick-em.
+4. Short-rest team margin-spread within +-1.5. RIGHT: home with >=2 fewer rest days -0.63 (covers 46.9%, n=350); with >=2 more +0.06 (n=323). Noise-size.
+5. Bye ATS 50+-3. HALF: home off bye covers 45.7% (n=140, margin-spread -0.70), away off bye 50.7% (n=134). Rested teams do not beat the line.
+6. Weather: market adjusts. UNCLEAR: wind>=15 actual-closing total -1.65 (se 0.95, n=193) vs +1.04 in calm/warm; temp<=25 -4.1 (n=47). Split OOT it fades: wind diff -1.5 (2016-22) / -2.5 (2023+, se 1.9), cold diff -2.8 / +1.3. Under hit 55-56% in train, 45% 2023+ for wind-or-cold. Not claimed.
+7. FG% 30-39 90 / 40-49 83 / 50+ 66, up since 2020. RIGHT on trend, WRONG on level: 92.5 / 78.8 / 66.4 (n=3165/3319/2181); by era 30-39 90.7 -> 94.2, 40-49 76.6 -> 80.5, 50+ 62.1 -> 69.1 (2023+). Kickers got much better; 18-29 is 97.9%.
+8. Div dogs cover >=51%. RIGHT but noise: 51.9% (n=1010, SE ~1.6) vs 50.5% non-div.
+Who was more correct: the market, again. Closing ML is well calibrated and equals a spread-only fit; nothing in rest, byes or weather beats it (bye teams actually cover a bit less). My intuition was off on kicking range (40-49 is ~79, not 83) and home margin.
+Verdict: no model change; all market-beating ideas dead/noise. Kept as game knowledge: home field ~ +1.5 to +2 pts now (was +2.5); 3.6 pct pts per spread point; kickers: 50+ makes 69% since 2023; rest/bye do not move ATS; extreme weather maybe 1-2 pts of under that the market partly misses, unproven.
+Next sport: soccer weekend rerun (12-26..28), then NBA (Kalshi quotes), hockey. Props bot due cycle 36 (next cycle): NBA props version / Platt on TD top bin.
