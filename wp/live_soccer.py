@@ -96,7 +96,10 @@ def ls_minute(eps):
     t = str(eps or "").strip()
     if t.upper() in ("HT", "HALF TIME"): return 45
     if t.upper() in ("FT", "AET", "AP", "NS", "POSTP", "CANC", "ABD"): return None
-    mm = re.findall(r"\d+", t); return (int(mm[0]) + (int(mm[1]) if len(mm) > 1 else 0)) if mm else None
+    mm = re.findall(r"\d+", t)
+    if not mm: return None
+    if int(mm[0]) == 45 and len(mm) > 1: return 45                     # 1st-half stoppage: still minute 45, not 2nd-half minute 47
+    return int(mm[0]) + (int(mm[1]) if len(mm) > 1 else 0)
 def ls_state(hn, an, kick=None):
     ev = ls_find(hn, an, kick)
     if not ev: return None
@@ -148,7 +151,7 @@ def best_ob(ob, side):
 
 
 def probs(l1, l2, minute, g1, g2):
-    m = int(min(max(minute, 0), 90)); f = 1.0 if m <= 0 else 1 - F[m - 1]; k = np.arange(13)
+    f = K.rem_frac(max(int(minute), 0), F); k = np.arange(13)     # stoppage-aware clock: goals after 90' are ~7% of all goals (was clamped at 90 => f=0 => P=1.00 at 1-1 90')
     lead = g1 - g2; L1, L2 = l1 * f * math.exp(-GS_G * lead), l2 * f * math.exp(GS_G * lead)    # game state: leader eases off, trailer pushes (g=0.10; test log loss at 41' 0.8308 -> 0.8256)
     M2 = np.outer(poisson.pmf(k, L1), poisson.pmf(k, L2)); d = (g1 - g2) + k[:, None] - k[None, :]
     for fi in (0, 1):                                    # Dixon-Coles: lift 0-0 / 1-1, trim 1-0 / 0-1, on the FINAL score (rho fitted on 36k games, out-of-time gain)
@@ -172,7 +175,7 @@ def minute_of(st):
     if "HALF" in nm and "FIRST" not in nm and "SECOND" not in nm: return 45
     txt = st.get("displayClock") or ""; mm = re.findall(r"\d+", txt)
     m = (int(mm[0]) + (int(mm[1]) if len(mm) > 1 else 0)) if mm else 0
-    return min(m, 50) if per == 1 else max(min(m, 100), 45)
+    return min(m, 45) if per == 1 else max(min(m, 110), 45)
 
 
 _ACTIVE = None

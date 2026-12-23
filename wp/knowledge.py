@@ -56,3 +56,16 @@ def tier_of(kind, code, fair, mid, reds, li_fav):
     if kind == "yes" and fair >= WIN_P and mid >= WIN_MKT: return "WIN"
     if kind == "no" and fair >= NL_P and mid >= NL_MKT: return "NOT-LOSE"
     return None
+
+
+# ---- stoppage-time clock (wp/stoppage_fit.py: 7.3% of goals come after 90', stoppage ~6.3 min; the old model clamped the clock at 90 and thought NO goal could come) ----
+import json as _json, os as _os
+try: _ST = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "stoppage.json")))
+except Exception: _ST = None
+def rem_frac(m, F_old):
+    """share of the match's goals still to come with m minutes completed. m<90: fitted cumulative shape; m>=90: stoppage share x expected stoppage left (floor 1 min)."""
+    if m <= 0: return 1.0
+    if _ST is None:
+        m = int(min(m, 90)); return 1 - F_old[m - 1]
+    if m < 90: return 1 - _ST["cum"][int(m) - 1]
+    s = int(m) - 90; pmf = _ST["pmf"]; left = sum(pmf[j] * max(j - s, 0) for j in range(len(pmf))); return _ST["q"] * max(left, 1.0) / _ST["ES"]
