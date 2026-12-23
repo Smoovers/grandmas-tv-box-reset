@@ -736,3 +736,14 @@ Data: 5,272 ESPN finished games (goal clocks reconcile to the final score) from 
 Result (H/D/A log loss, old clock vs new): all 2nd-half stoppage minutes 0.627 -> 0.255 (gain +0.372, CI +0.324..+0.423, n=19,474); at 90'+0 0.910 -> 0.325 (+0.585); at 89' +0.018 (CI +0.013..+0.024); control at 80' +0.002 (tiny, fine). Level at 90'+0: games stay level 81.0%; old model said 100%, new says 83.2%.
 Kept. Live changes: remaining-goals share is now 7.1% at 90'+0, 3.7% at 93', ~1.1% floor (while the game is still on); 1st-half stoppage holds at minute 45; ESPN minute cap 110. Takes effect on the next live_soccer chain (current run not cancelled).
 Caveat: the model still would have taken Freiburg NO at 1-1 90' (corrected P ~0.91 vs ask .86): that one was a genuine ~9% event, not only a bug; but 100% calls are gone. Open: stoppage length is longer when the game is chaotic (cards, subs, goals); condition the stoppage pmf on game state. 1st-half stoppage share (3.1%) is folded into minute 45.
+
+## 2026-12-23 ~15:50 PT — Hourly cycle 39 (props bot): Platt / isotonic recalibration of the anytime-TD model (wp/props_nfl_v5.py; v3 features, model trained < S-1, calibrated on S-1, tested S=2024..2026; 12,125 player-games, 768 games, game-clustered CI)
+Health: live_soccer running (51448575143, chains), scan green (19:58Z). Nothing to fix. Still no prop prices in repo, so graded vs the raw model, not a market.
+Guesses written BEFORE running (script header):
+1. Platt on S-1 improves OOT ll >=0.001. WRONG: +0.0001 (CI -0.0008..+0.0010). ll raw .4999, Platt .4997, isotonic .5007 (worse, -0.0009).
+2. Fixes the top bin (>50%) to within 4 pts. RIGHT on the bin: raw said 55.4 hit 64.5 (n=324) -> Platt said 57.7 hit 58.6 (n=560). But the other bins shift a little (0.4-0.5 said 44 hit 42), so total ll is a wash: the top bin is only ~3% of rows.
+3. Isotonic no better than Platt. RIGHT: Platt -0.0010 ll better (CI -0.0020..+0.0001).
+4. Slope > 1. RIGHT: 1.32 / 1.11 / 1.09 by season (intercept +0.36 / +0.19 / +0.09). The under-confidence is shrinking each year; the old-season fit over-corrects the next year.
+Who was more correct: no market; raw v3 and Platt-v3 are a tie in log loss.
+Verdict: Platt DEAD as a change (no significant ll gain, effect fades by season). v3 stays. Game knowledge: heavy-TD backs (goal-line) really are ~60% to score, and the model says ~55%; fix is cosmetic. Display idea only: show top-bin picks as ~+4 pts.
+Next props: log book/Kalshi prop prices when games are on; coverage/run-concept receiving splits (pbp). Next sport: hockey (Kalshi NHL quotes if on), then football, soccer weekend rerun 12-26..28. Props bot due cycle 42.
