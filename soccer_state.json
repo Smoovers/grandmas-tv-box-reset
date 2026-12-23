@@ -542,8 +542,58 @@
   }
  ],
  "cut_watch": [],
- "open": {},
- "samples": 6129,
+ "open": {
+  "KXSLGREECEGAME-26DEC23OLYAEK-AEK": {
+   "anchored_fair": 0.8156,
+   "ask": 0.79,
+   "bid_at_entry": 0.78,
+   "cut_streak": 0,
+   "entry_reds": 0,
+   "entry_score": "0-0",
+   "fair": 0.8428,
+   "fee": 0.02,
+   "game": "gre.1:401896717",
+   "kick": "2026-12-23T18:00Z",
+   "kind": "no",
+   "label": "NO AEK Athens",
+   "lineup": {
+    "away": {
+     "chg": 1,
+     "form": "4-4-2",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Barnab\u00e1s Varga",
+      "Lovro Majer"
+     ],
+     "prev_form": "4-4-2"
+    },
+    "home": {
+     "chg": 6,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 1,
+     "missing": [
+      "Joel Roca"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 0,
+   "n": 1,
+   "phase": "pregame",
+   "reds_entry": [
+    0,
+    0
+   ],
+   "settles_on": "A",
+   "t": "2026-12-23T17:16:36+00:00",
+   "thesis": "NOT-LOSE pregame NO AEK Athens: model 84% vs ask 0.79, market mid 0.79; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXSLGREECEGAME-26DEC23OLYAEK-AEK",
+   "tier": "NOT-LOSE"
+  }
+ },
+ "samples": 6235,
  "seen": {
   "bel.1:401878907": {
    "lastlog": 1797797293.291261,
@@ -700,11 +750,11 @@
    }
   },
   "gre.1:401896717": {
-   "lastlog": 1798042121.488708,
+   "lastlog": 1798052623.381108,
    "streak": {
     "AEK Athens YES": 0,
     "Draw YES": 0,
-    "NO AEK Athens": 0,
+    "NO AEK Athens": 2,
     "NO Draw": 0,
     "NO Olympiacos": 0,
     "Olympiacos YES": 0
