@@ -604,3 +604,14 @@ Guesses written BEFORE running (script header):
 Who was more correct: no market. The classifier beat the rolling rate cleanly; my shrink idea is dead. Guesses: 3 right (1 partly, 2, 3), 2 wrong (QB rate, top bin, shrink).
 Verdict: KEEP anytime-TD v3 (HistGB on usage + TD rate + spread/implied pts) as the TD prop model. Top bin (>50%) is under-confident by ~9 pts: candidate next fix (needs goal-line/red-zone carries from pbp, not in weekly stats). Passing shrink DEAD. wp/props_fetch.sh now also downloads injuries_*.csv.
 Next props: red-zone/goal-line usage from pbp for TD props, coverage/run-concept receiving splits, NBA version, log Kalshi/book prop prices when games are on. Next sport: soccer weekend rerun (when slate logs), then NBA (Kalshi quotes in game window), hockey. Props bot due cycle 33.
+
+## 2026-12-23 ~07:30 PT — Hourly cycle 31: soccer, game-clustered CIs on the Kalshi pregame track (wp/soccer_kalshi_ci.py; wp/soccer_pregame_track.json, 26 games / 156 sides, one slate 12-20; bootstrap over games, 4,000 draws)
+Health: live_soccer running (51341208562, chains), scan green (14:15Z), nhl_goals green. Nothing to fix. soccer_log still has no new slate (12-23 only 1 Greek game pregame), so the track is the same 26 games as before; this cycle only adds error bars.
+Guesses written BEFORE running (script header):
+1. Short-priced (ask >= .70) hit minus ask is ~+10 raw but the clustered CI is wide (lower bound < +4). RIGHT: +10.1 pts, CI +0.8..+17.4 (n=60 sides). Big but one weekend; the FD closing-line history says +1.5..+3 for this price range.
+2. NO-Draw sides calibrated within 5 pts. WRONG: +11.0 (CI -2.7..+22.3, n=25); NO-team sides +9.2 (-3.6..+18.7, n=27). Both are just "short-priced sides all won", they cannot be separated at this n.
+3. Market mid beats model on log loss, CI crosses 0. RIGHT: model minus mid = +0.033 worse (CI -0.005..+0.069).
+4. Entry ask-bid on short-priced sides >= 2 pts. WRONG: 1.0 pt on average (so Kalshi's spread is not what eats a 1-3 pt favourite edge; fees/size are the open question).
+Who was more correct: the Kalshi mid beat my model again (not proven; CI touches 0). Short-priced sides won 88% vs ~77% priced; 26 games and 8 league-days of correlated results cannot tell luck from a real favourite underpricing.
+Verdict: no change; nothing claimed. Kept as game knowledge: Kalshi soccer spreads on 70%+ sides are ~1 pt wide, so the thing to learn is calibration of the mid, which needs 150+ games, not 26. Do not read +10 pts as an edge.
+Next soccer: weekend slate (12-26..28 Boxing Day programme) rerun with these CIs. Next sport: NBA (Kalshi quotes in game window tonight), then hockey, football. Props bot due cycle 33.
