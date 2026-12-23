@@ -1,5 +1,5 @@
 {
- "bank": 36.05,
+ "bank": 36.24,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -539,19 +539,18 @@
    "thesis": "VALUE live NO Sporting CP: model 71% vs ask 0.52, market mid 0.48; ratings through 2026-12-16; reds 0/0",
    "ticker": "KXLIGAPORTUGALGAME-26DEC22SPOEST-SPO",
    "tier": "VALUE"
-  }
- ],
- "cut_watch": [],
- "open": {
-  "KXSLGREECEGAME-26DEC23OLYAEK-AEK": {
+  },
+  {
    "anchored_fair": 0.8156,
    "ask": 0.79,
    "bid_at_entry": 0.78,
    "cut_streak": 0,
    "entry_reds": 0,
    "entry_score": "0-0",
+   "exit": "settle",
    "fair": 0.8428,
    "fee": 0.02,
+   "final": "1-1",
    "game": "gre.1:401896717",
    "kick": "2026-12-23T18:00Z",
    "kind": "no",
@@ -582,18 +581,22 @@
    "minute": 0,
    "n": 1,
    "phase": "pregame",
+   "pnl": 0.19,
    "reds_entry": [
     0,
     0
    ],
+   "result": "WIN",
    "settles_on": "A",
    "t": "2026-12-23T17:16:36+00:00",
    "thesis": "NOT-LOSE pregame NO AEK Athens: model 84% vs ask 0.79, market mid 0.79; ratings through 2026-12-16; reds 0/0",
    "ticker": "KXSLGREECEGAME-26DEC23OLYAEK-AEK",
    "tier": "NOT-LOSE"
   }
- },
- "samples": 6235,
+ ],
+ "cut_watch": [],
+ "open": {},
+ "samples": 6266,
  "seen": {
   "bel.1:401878907": {
    "lastlog": 1797797293.291261,
@@ -750,7 +753,7 @@
    }
   },
   "gre.1:401896717": {
-   "lastlog": 1798052623.381108,
+   "lastlog": 1798055963.1345758,
    "streak": {
     "AEK Athens YES": 0,
     "Draw YES": 0,
