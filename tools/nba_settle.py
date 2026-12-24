@@ -12,10 +12,12 @@ for f in ("data/nba_correct_rank_20261223.json", "data/nba_combined_rank_2026122
         for r in json.load(open(f)):
             if isinstance(r, dict) and r.get("ticker"): tk.append(r["ticker"])
     except Exception as e: print("skip", f, e)
+K = json.load(open("data/nba_slate.json"))
+for ser in ("KXNBAGAME", "KXNBASPREAD"): tk += [m["ticker"] for m in K.get(ser, [])]
 tk = sorted(set(tk)); out = {}
 for t in tk:
     m = get(f"{B}/markets/{t}").get("market", {})
     out[t] = {k: m.get(k) for k in ("status", "result", "settlement_value", "expiration_value", "close_time", "latest_expiration_time")}
 from collections import Counter
 print(len(tk), Counter((v.get("status"), v.get("result")) for v in out.values()))
-json.dump({"_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "m": out}, open("data/nba_settle.json", "w"))
+json.dump({"_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "m": out}, open("data/nba_settle2.json", "w"))
