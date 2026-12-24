@@ -849,3 +849,13 @@ Results: G1 RIGHT: slope -0.009 [-.032,+.008] train, +0.021 [-.017,+.052] test. 
 Who was more correct: the closing spread, again. Momentum, blowout hangover, streaks and road-favourite stories add nothing; end-of-season variance is not bigger. My guesses: 4 right, 1 borderline, 1 wrong.
 Verdict: no model change, nothing kept. Game knowledge: NBA spread residual SD stays 13.5 all season including the last 10 days; the next game's cover is independent of the last game's margin or a streak; road favourites are priced fine.
 Next sport: hockey (cycle 48 = props bot due: grade a 2nd NBA prop night vs Kalshi if a 12-25 slate exists; NBA Christmas slate 12-25 will log).
+
+## 2026-12-24 ~00:45 PT — Hourly cycle 48 (props bot): NBA props regraded vs Kalshi settlement (2,544 settled, 15 games) + logit level-fix test (wp/nba_props_level_fix.py; same-night split by game, NOT out of time)
+Health: live_soccer running (chains), scan green (05:13Z), nba_settle/nba_slate/nhl_slate/ncaaf_slate green; nba_box still 403 (not needed). Nothing to fix.
+Regrade (wp/nba_props_grade_kalshi.py, more props now settled): hit .413; said: Kalshi .415, plain .403, model .371. Log loss Kalshi .4710, model .4838, plain .4898. Model-Kalshi +0.0128 [-.0044,+.0297] (now CI spans 0, still Kalshi-leaning); plain-Kalshi +0.0188 [+.0009,+.0392]; plain-model +0.0060 [-.013,+.022] (noise). Kalshi by bucket within ~1 pt in every bucket (e.g. .50-.75: said .630 hit .627); model under by 5-8 pts in the middle buckets again.
+Guesses written BEFORE running: G1 a single logit shift fit on half the games fixes the under-estimate and beats raw model on the other half by >.005 ll. G2 fixed model still loses to Kalshi by >.005. G3 shift unstable between halves (>0.1 logit).
+Results: full-sample shift +0.27 logit; across 200 random half splits shift .28 sd .11 (range .02-.58). Holdout gain of shifted over raw +0.0033 [-.0113,+.0081]; shifted-Kalshi +0.0094 [-.0047,+.0255]; raw-Kalshi +0.0127.
+G1 WRONG (gain .003, CI spans 0). G2 HALF (shifted still .009 worse than Kalshi but CI spans 0). G3 RIGHT (sd .11, range .02-.58).
+Who was more correct: Kalshi's mid, calibrated in every bucket; one night of 15 games cannot separate a fixed model from it.
+Verdict: level fix NOT kept (same-night split is not out of time, and the gain is inside noise). Waiting for a second night (NBA Christmas slate 12-25 logs) to test a +0.27 logit shift truly out of time. Game knowledge: NBA prop prices on Kalshi are a well-calibrated probability; the conservative min() model reads ~4 pts low across the board.
+Next sport: hockey (cycle 49). Props bot due cycle 51 (grade 12-25 NBA night, test the +0.27 shift out of time).
