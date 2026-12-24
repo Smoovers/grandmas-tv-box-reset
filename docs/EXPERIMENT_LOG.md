@@ -804,3 +804,12 @@ Results (ll gain of v6 over v0): receiving +0.0001 (CI -0.0006..+0.0007), rushin
 Who was more correct: v0 already beats the plain rolling average (+0.003..+0.009 ll, CIs mostly >0); the extra defence-EPA features add nothing, as the spread/total plus yards-allowed-to-position already carry the matchup.
 Verdict: v6 DEAD, v0/v1 stay. Game knowledge: opponent quality shows up through the closing total/spread and last-8 yards allowed; finer EPA/sack splits are noise. Run-concept / coverage-type splits would need FTN charting (not tested). Next props: grade NBA snapshot vs Kalshi mid when box scores land; NBA props is where Kalshi prices exist.
 Next sport: soccer (weekend 12-26..28 rerun, else a past-data soccer loop), then NBA. Props bot due cycle 45.
+
+## 2026-12-23 ~19:35 PT — Hourly cycle 43: soccer, does 2H stoppage length depend on game state? (wp/stoppage_state.py; ESPN events, 5,729 finished games, train < 2025-08-01 n=2,360, test n=3,369; bootstrap over games)
+Health: live_soccer running (51478238899, chains), scan green (23:58Z), slate workflows green. Nothing to fix.
+Guesses written BEFORE running (script header): G1 each 2H goal adds >=0.3 min; G2 each red adds >=0.8; G3 each sub ~0.1; G4 delays >=1 min; G5 close games (|diff|<=1) longer than decided by >=0.3; G6 conditional model beats mean-only OOT and stoppage goals scale with predicted S.
+Results (OLS on train, minutes of added time): goals +0.23 [.16,.30]; red +0.82 [.57,1.05]; sub +0.18 [.12,.24]; yellow +0.31 [.25,.36]; close game +1.33 [1.17,1.50] (uses final diff, so slightly leaky); mean 6.27.
+G1 WRONG (0.23 < 0.3, close). G2 RIGHT (0.82). G3 RIGHT, bigger (0.18). G4 UNCLEAR (delay events have no usable clock; coefficient 0 = data gap). G5 RIGHT, much bigger. G6 RIGHT: test MSE 5.09 -> 4.12 (gain 0.97, CI .81..1.14, R2 .19); 2H-stoppage goals/game by predicted-S tercile .177 / .185 / .298.
+Who was more correct: the flat 6.3-min stoppage (what the live model uses) is beaten by a state-based one, but R2 is only .19 and the official board gives the real number at 90', so no extra model.
+Verdict: no change to live model. Game knowledge: added time is ~2.7 + 0.3 per yellow + 0.8 per red + 0.2 per sub + 0.2 per goal, +1.3 min if the game is close; late goals in stoppage are ~60% more likely in the long-stoppage games (.30 vs .18 per game). Open idea: if Livescore exposes the added-time board, use it in rem_frac.
+Next sport: NBA. Props bot due cycle 45: grade NBA prop snapshot vs Kalshi mid once box scores land (12-24 morning).
