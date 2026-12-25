@@ -968,3 +968,6 @@ Forward-track: CIN @ IND 12-26 (lead rule's week 16 pick), Kalshi ask .78.
 
 ## 2026-12-25 ~02:45 PT — model vs Kalshi on HOU@PHI
 Yardage/volume props (251 mkts, one game): Kalshi ll .4213, model .4593; model side at 5-15pt gaps hit ~30% at ~45% price: worse than market. TD model (26 mkts): .3906 Kalshi, .3903 at 0.2 weight; 5-15pt gaps 5 of 6 hit (tiny n). TD candidates forward-tracked in picks_20261225.json (td_value). NOTE: anytime-TD model excludes QBs in training, so its QB rushing-TD numbers (Allen, Nix) are invalid.
+
+## 2026-12-25 ~08:40 PT — Rams receivers correction (Jacob)
+Excluding LAR receivers because "Adams out" was wrong: Adams last played wk6, Nacua wk9 (out for season), so wks 10,12-15 are a clean 5-game sample. Fix for future lists: only treat an absence as a role change if the player appeared in the last 2-3 team games. Model features still mix pre-wk10 usage, so its Mumpfield/Parkinson unders are not trusted.
