@@ -1,0 +1,161 @@
+{
+ "soccer biggest fav of week": {
+  "n": 660,
+  "hit": 0.877,
+  "mkt": 0.85,
+  "not_lose": 0.967,
+  "roi": [
+   -0.0,
+   -0.03,
+   0.029
+  ]
+ },
+ "soccer biggest fav of week since 2023-07": {
+  "n": 156,
+  "hit": 0.84,
+  "mkt": 0.841,
+  "not_lose": 0.955,
+  "roi": [
+   -0.05,
+   -0.12,
+   0.013
+  ]
+ },
+ "soccer biggest table mismatch of week": {
+  "n": 462,
+  "hit": 0.762,
+  "mkt": 0.731,
+  "not_lose": 0.909,
+  "roi": [
+   0.003,
+   -0.051,
+   0.06
+  ]
+ },
+ "soccer biggest table mismatch of week since 2023-07": {
+  "n": 38,
+  "hit": 0.737,
+  "mkt": 0.736,
+  "not_lose": 0.895,
+  "roi": [
+   -0.017,
+   -0.232,
+   0.201
+  ]
+ },
+ "soccer every fav 0.6-0.7": {
+  "n": 11815,
+  "hit": 0.659,
+  "mkt": 0.644,
+  "not_lose": 0.866,
+  "roi": [
+   -0.011,
+   -0.024,
+   0.001
+  ]
+ },
+ "soccer every fav 0.7-0.8": {
+  "n": 5773,
+  "hit": 0.781,
+  "mkt": 0.744,
+  "not_lose": 0.928,
+  "roi": [
+   0.015,
+   0.0,
+   0.028
+  ]
+ },
+ "soccer every fav 0.8-1": {
+  "n": 2505,
+  "hit": 0.868,
+  "mkt": 0.842,
+  "not_lose": 0.964,
+  "roi": [
+   -0.002,
+   -0.018,
+   0.013
+  ]
+ },
+ "soccer fav>=.6 bigger mismatch half": {
+  "n": 6601,
+  "hit": 0.751,
+  "mkt": 0.729,
+  "not_lose": 0.91,
+  "roi": [
+   -0.001,
+   -0.014,
+   0.014
+  ]
+ },
+ "soccer fav>=.6 smaller mismatch half": {
+  "n": 6629,
+  "hit": 0.688,
+  "mkt": 0.667,
+  "not_lose": 0.877,
+  "roi": [
+   0.002,
+   -0.015,
+   0.018
+  ]
+ },
+ "nba biggest fav of day": {
+  "n": 883,
+  "hit": 0.823,
+  "mkt": 0.805,
+  "diff": [
+   0.019,
+   -0.004,
+   0.043
+  ],
+  "margin_vs_spread": [
+   0.282,
+   -0.601,
+   1.16
+  ]
+ },
+ "nba biggest record gap of day": {
+  "n": 772,
+  "hit": 0.776,
+  "mkt": 0.754,
+  "diff": [
+   0.021,
+   -0.008,
+   0.05
+  ],
+  "margin_vs_spread": [
+   -0.177,
+   -1.097,
+   0.724
+  ]
+ },
+ "nba every fav, record gap>=.4": {
+  "n": 510,
+  "hit": 0.814,
+  "mkt": 0.787,
+  "diff": [
+   0.026,
+   -0.009,
+   0.059
+  ],
+  "margin_vs_spread": [
+   -0.128,
+   -1.301,
+   1.01
+  ]
+ },
+ "nba every fav .7+": {
+  "n": 2491,
+  "hit": 0.805,
+  "mkt": 0.783,
+  "diff": [
+   0.022,
+   0.007,
+   0.037
+  ],
+  "margin_vs_spread": [
+   0.254,
+   -0.28,
+   0.764
+  ]
+ }
+}

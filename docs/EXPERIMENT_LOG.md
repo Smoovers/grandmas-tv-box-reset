@@ -956,3 +956,9 @@ NBA, fit <=2025, test 2026 (30k player-games, 407 first-game-back). KEPT: return
 Result: Houston won by ~4 (spread yes up to 3.5), total 30-32 vs market ~35.5. Stroud <150 yds, <29 att, 2 pass TDs; McKee <27 att, 14-18 comp, <125 yds; Marks rush 60-69; Lemon 30-39 rec yds.
 Final list: be-right 3-1 (miss Stroud 29+ att), edge 2-3 (hit McKee 14+ comp, Lemon 30+; miss Stroud 225+, Stroud NO 1+/2+ pass TD). Morning list: be-right 8-2 but -$4.13 at $10 each (misses McKee 27+ att, Stroud 150+); edge 1-3. Rule-dropped: Marks rush NO and Marks TD NO would have hit; McKee 27+/32+/19+ would all have missed.
 Lessons: (1) picks priced .83-.89 need 85%+ to break even, 80% lost money; (2) volume overs for both QBs share one script and missed together, PHI never trailed big so the 5-start trailing-script sample overstated McKee attempts even after shrinkage; (3) low total (30-32 vs 35.5) was the sim's lean, not acted on. n=1 game, no conclusions on the model.
+
+## 2026-12-25 ~02:10 PT — 'One lock a week' deck (@monsterdotbet, 14-1) tested
+Their 15 scores match nflverse. Prices expected ~11 wins; P(>=14) 5-6.5% by luck. 13 of 15 claimed prices beat the close; at closing prices profit is $3,720 not $4,271. Dumb rule 'biggest favorite each week' went 15-0 in 2025, 14-1 in 2020 and 2023 (weeks 1-15), 12-3 in 2026, and is -2.8% ROI over 2006-26 (300-54).
+NFL rules (ROI at close): record gap +0.7% [-5.7,7.0]; point-diff gap +0.7%; cheaper than -300: -7.1% [-14.1,-0.6]; fav vs backup QB +2.9% [-2.4,8.1] (2016+ +6.5% [-0.1,12.8]) = lead only, 6 tries.
+Soccer (109k matches): biggest fav of week 0.0%, table mismatch +0.3%, favs .70-.80 +1.5% [0.0,2.8] (Kalshi fee eats it). NBA (6.6k games, spread-implied, no ML prices): record gap does not beat the spread (-0.18 pts [-1.1,0.7]). No price history for CFB/NHL here.
+Forward-track: CIN @ IND 12-26 (lead rule's week 16 pick), Kalshi ask .78.

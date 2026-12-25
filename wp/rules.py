@@ -12,3 +12,6 @@ DISMISSED = ["red-zone/goal-line usage (NFL TD)", "weather in TD/pass-TD models"
 def returning_factor(stat, games_back, gap_games):
     return RETURN_FACTOR.get(stat, 1.0) if gap_games >= RETURN_GAP_GAMES and games_back < RETURN_GAMES_AFFECTED else 1.0
 def cap(p, returning): return min(p, HARD_CAP_P) if returning else p
+# One-lock-a-week test (wp/nfl_lock.py, wp/lock_other.py, 2026-12-25). LEAD ONLY, forward-track, never raises a probability:
+LOCK_LEAD = dict(sport="nfl", rule="week>=4, biggest favorite whose opponent starts a non-usual QB while its own usual QB starts", hist="244-45, 84.4% vs 80.0% priced, ROI +2.9% [-2.4,+8.1]; 2016+ +6.5% [-0.1,+12.8]; best of 6 rules tried")
+DISMISSED += ["record / point-diff mismatch as a pick rule (NFL, soccer, NBA: already in the price)", "biggest favorite of the week (NFL -2.8% ROI, soccer 0.0%)", "cheaper-than--300 favorites (NFL -7.1%)"]
