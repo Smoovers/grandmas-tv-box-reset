@@ -1,0 +1,106 @@
+[
+ {
+  "list": "roles",
+  "player": "Baylor Scheierman",
+  "line": 4,
+  "side": "YES",
+  "ask": 0.55,
+  "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-4"
+ },
+ {
+  "list": "roles",
+  "player": "Yaxel Lendeborg",
+  "line": 4,
+  "side": "YES",
+  "ask": 0.61,
+  "ticker": "KXNBAAST-26DEC25DENGSW-GSWYLENDEBORG1-4"
+ },
+ {
+  "list": "roles",
+  "player": "RJ Harvey",
+  "line": 5,
+  "side": "YES",
+  "ask": 0.45,
+  "ticker": "KXNFLREC-26DEC25BUFDEN-DENRHARVEY12-5"
+ },
+ {
+  "list": "roles",
+  "player": "Payton Pritchard",
+  "line": 3,
+  "side": "NO",
+  "ask": 0.53,
+  "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPPRITCHARD11-3"
+ },
+ {
+  "list": "roles",
+  "player": "Blake Corum",
+  "line": 70,
+  "side": "YES",
+  "ask": 0.53,
+  "ticker": "KXNFLRSHYDS-26DEC25LARSEA-LARBCORUM24-70"
+ },
+ {
+  "list": "roles",
+  "player": "Jaden McDaniels",
+  "line": 2,
+  "side": "NO",
+  "ask": 0.5,
+  "ticker": "KXNBA3PT-26DEC25OKCMIN-MINJMCDANIELS3-2"
+ },
+ {
+  "list": "roles",
+  "player": "Josh Jacobs",
+  "line": 60,
+  "side": "YES",
+  "ask": 0.47,
+  "ticker": "KXNFLRSHYDS-26DEC25GBCHI-GBJJACOBS8-60"
+ },
+ {
+  "list": "roles",
+  "player": "Tyler Higbee",
+  "line": 3,
+  "side": "NO",
+  "ask": 0.44,
+  "ticker": "KXNFLREC-26DEC25LARSEA-LARTHIGBEE89-3"
+ },
+ {
+  "list": "roles",
+  "player": "Pat Bryant",
+  "line": 60,
+  "side": "YES",
+  "ask": 0.53,
+  "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENPBRYANT13-60"
+ },
+ {
+  "list": "roles",
+  "player": "Konata Mumpfield",
+  "line": 30,
+  "side": "YES",
+  "ask": 0.65,
+  "ticker": "KXNFLRECYDS-26DEC25LARSEA-LARKMUMPFIELD4-30"
+ },
+ {
+  "list": "roles",
+  "player": "VJ Edgecombe",
+  "line": 6,
+  "side": "NO",
+  "ask": 0.55,
+  "ticker": "KXNBAREB-26DEC25PHILAL-PHIVEDGECOMBE77-6"
+ },
+ {
+  "list": "roles",
+  "player": "Adam Trautman",
+  "line": 10,
+  "side": "YES",
+  "ask": 0.45,
+  "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENATRAUTMAN82-10"
+ },
+ {
+  "list": "roles",
+  "player": "Paul George",
+  "line": 4,
+  "side": "NO",
+  "ask": 0.31,
+  "ticker": "KXNBAREB-26DEC25MIABOS-BOSPGEORGE13-4"
+ }
+]
