@@ -965,3 +965,6 @@ Forward-track: CIN @ IND 12-26 (lead rule's week 16 pick), Kalshi ask .78.
 
 ## 2026-12-25 ~02:35 PT — Christmas lists (wp/xmas_list.py, data/picks_20261225.json)
 12-23 NBA props regraded (2,544 settled): best model weight next to Kalshi mid is ~0.2 (ll .4702 vs .4710 Kalshi alone, .4838 model alone). Where the model disagreed by 10-15 pts, its side hit 45.5% at 44.9% price: no edge. Kalshi .80-.90 sides hit 85.9% vs 85.3%. So est = 0.2 model + 0.8 mid from now on; nothing on the 12-25 slate clears fees by more than 0.6 pts. MLs vs books: best -1.4.
+
+## 2026-12-25 ~02:45 PT — model vs Kalshi on HOU@PHI
+Yardage/volume props (251 mkts, one game): Kalshi ll .4213, model .4593; model side at 5-15pt gaps hit ~30% at ~45% price: worse than market. TD model (26 mkts): .3906 Kalshi, .3903 at 0.2 weight; 5-15pt gaps 5 of 6 hit (tiny n). TD candidates forward-tracked in picks_20261225.json (td_value). NOTE: anytime-TD model excludes QBs in training, so its QB rushing-TD numbers (Allen, Nix) are invalid.

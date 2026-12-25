@@ -158,5 +158,35 @@
   "ask": 0.52,
   "est": 0.537,
   "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPGEORGE13-20"
+ },
+ {
+  "list": "td_value",
+  "player": "AJ Barner",
+  "stat": "TD",
+  "line": "1+",
+  "side": "NO",
+  "ask": 0.68,
+  "est": 0.77,
+  "ticker": "KXNFLTD-26DEC25LARSEA-SEAABARNER88-1"
+ },
+ {
+  "list": "td_value",
+  "player": "Matthew Golden",
+  "stat": "TD",
+  "line": "1+",
+  "side": "NO",
+  "ask": 0.6,
+  "est": 0.68,
+  "ticker": "KXNFLTD-26DEC25GBCHI-GBMGOLDEN0-1"
+ },
+ {
+  "list": "td_value",
+  "player": "Khalil Shakir",
+  "stat": "TD",
+  "line": "1+",
+  "side": "YES",
+  "ask": 0.28,
+  "est": 0.35,
+  "ticker": "KXNFLTD-26DEC25BUFDEN-BUFKSHAKIR10-1"
  }
 ]
