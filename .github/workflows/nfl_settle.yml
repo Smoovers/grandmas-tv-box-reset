@@ -11,5 +11,5 @@ jobs:
       - run: python3 tools/nfl_settle.py
       - run: |
           git config user.name "bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/nfl_settle2.json; git commit -qm "nba settle snapshot" || true
+          git add data/nfl_settle_HOUPHI.json; git commit -qm "nfl settle snapshot" || true
           git pull -q --rebase origin main; git push -q || true
