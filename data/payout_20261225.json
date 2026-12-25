@@ -1,0 +1,152 @@
+[
+ {
+  "list": "payout",
+  "player": "Jonah Coleman",
+  "stat": "receptions",
+  "line": "2+",
+  "side": "YES",
+  "ask": 0.56,
+  "est": 0.73,
+  "ticker": "KXNFLREC-26DEC25BUFDEN-DENJCOLEMAN20-2"
+ },
+ {
+  "list": "payout",
+  "player": "Baylor Scheierman",
+  "stat": "rebounds",
+  "line": "4+",
+  "side": "YES",
+  "ask": 0.55,
+  "est": 0.745,
+  "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-4"
+ },
+ {
+  "list": "payout",
+  "player": "Jaden McDaniels",
+  "stat": "fg3m",
+  "line": "2+",
+  "side": "NO",
+  "ask": 0.5,
+  "est": 0.6599999999999999,
+  "ticker": "KXNBA3PT-26DEC25OKCMIN-MINJMCDANIELS3-2"
+ },
+ {
+  "list": "payout",
+  "player": "Tyler Higbee",
+  "stat": "receptions",
+  "line": "3+",
+  "side": "NO",
+  "ask": 0.44,
+  "est": 0.59,
+  "ticker": "KXNFLREC-26DEC25LARSEA-LARTHIGBEE89-3"
+ },
+ {
+  "list": "payout",
+  "player": "Josh Jacobs",
+  "stat": "receptions",
+  "line": "3+",
+  "side": "NO",
+  "ask": 0.44,
+  "est": 0.59,
+  "ticker": "KXNFLREC-26DEC25GBCHI-GBJJACOBS8-3"
+ },
+ {
+  "list": "payout",
+  "player": "Adam Trautman",
+  "stat": "receiving_yards",
+  "line": "10+",
+  "side": "YES",
+  "ask": 0.45,
+  "est": 0.5700000000000001,
+  "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENATRAUTMAN82-10"
+ },
+ {
+  "list": "payout",
+  "player": "Yaxel Lendeborg",
+  "stat": "assists",
+  "line": "4+",
+  "side": "YES",
+  "ask": 0.61,
+  "est": 0.735,
+  "ticker": "KXNBAAST-26DEC25DENGSW-GSWYLENDEBORG1-4"
+ },
+ {
+  "list": "payout",
+  "player": "Matthew Golden",
+  "stat": "TD",
+  "line": "1+ TD",
+  "side": "NO",
+  "ask": 0.58,
+  "est": 0.68,
+  "ticker": "KXNFLTD-26DEC25GBCHI-GBMGOLDEN0-1"
+ },
+ {
+  "list": "payout",
+  "player": "Ayo Dosunmu",
+  "stat": "rebounds",
+  "line": "4+",
+  "side": "NO",
+  "ask": 0.43,
+  "est": 0.53,
+  "ticker": "KXNBAREB-26DEC25OKCMIN-MINADOSUNMU13-4"
+ },
+ {
+  "list": "payout",
+  "player": "Jaxon Smith-Njigba",
+  "stat": "TD",
+  "line": "1+ TD",
+  "side": "NO",
+  "ask": 0.51,
+  "est": 0.6,
+  "ticker": "KXNFLTD-26DEC25LARSEA-SEAJSMITHNJIGBA11-1"
+ },
+ {
+  "list": "payout",
+  "player": "Paul George",
+  "stat": "rebounds",
+  "line": "4+",
+  "side": "NO",
+  "ask": 0.31,
+  "est": 0.45999999999999996,
+  "ticker": "KXNBAREB-26DEC25MIABOS-BOSPGEORGE13-4"
+ },
+ {
+  "list": "payout",
+  "player": "Bobby Portis",
+  "stat": "points",
+  "line": "5+",
+  "side": "NO",
+  "ask": 0.34,
+  "est": 0.46499999999999997,
+  "ticker": "KXNBAPTS-26DEC25MIABOS-MIABPORTIS95-5"
+ },
+ {
+  "list": "payout",
+  "player": "Payton Pritchard",
+  "stat": "fg3m",
+  "line": "2+",
+  "side": "NO",
+  "ask": 0.31,
+  "est": 0.425,
+  "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPPRITCHARD11-2"
+ },
+ {
+  "list": "payout",
+  "player": "VJ Edgecombe",
+  "stat": "assists",
+  "line": "6+",
+  "side": "YES",
+  "ask": 0.25,
+  "est": 0.37,
+  "ticker": "KXNBAAST-26DEC25PHILAL-PHIVEDGECOMBE77-6"
+ },
+ {
+  "list": "payout",
+  "player": "Jonah Coleman",
+  "stat": "receiving_yards",
+  "line": "25+",
+  "side": "YES",
+  "ask": 0.22,
+  "est": 0.335,
+  "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENJCOLEMAN20-25"
+ }
+]
