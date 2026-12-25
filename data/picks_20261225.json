@@ -1,0 +1,162 @@
+[
+ {
+  "list": "right",
+  "player": "Stephon Castle",
+  "stat": "points",
+  "line": "10+",
+  "side": "YES",
+  "ask": 0.85,
+  "est": 0.854,
+  "ticker": "KXNBAPTS-26DEC25SASNYK-SASSCASTLE5-10"
+ },
+ {
+  "list": "right",
+  "player": "Baylor Scheierman",
+  "stat": "rebounds",
+  "line": "2+",
+  "side": "YES",
+  "ask": 0.86,
+  "est": 0.869,
+  "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-2"
+ },
+ {
+  "list": "right",
+  "player": "Paul George",
+  "stat": "assists",
+  "line": "6+",
+  "side": "NO",
+  "ask": 0.79,
+  "est": 0.809,
+  "ticker": "KXNBAAST-26DEC25MIABOS-BOSPGEORGE13-6"
+ },
+ {
+  "list": "right",
+  "player": "Tyrese Maxey",
+  "stat": "fg3m",
+  "line": "4+",
+  "side": "NO",
+  "ask": 0.78,
+  "est": 0.799,
+  "ticker": "KXNBA3PT-26DEC25PHILAL-PHITMAXEY0-4"
+ },
+ {
+  "list": "right",
+  "player": "Rudy Gobert",
+  "stat": "rebounds",
+  "line": "16+",
+  "side": "NO",
+  "ask": 0.85,
+  "est": 0.866,
+  "ticker": "KXNBAREB-26DEC25OKCMIN-MINRGOBERT27-16"
+ },
+ {
+  "list": "right",
+  "player": "Cameron Johnson",
+  "stat": "fg3m",
+  "line": "4+",
+  "side": "NO",
+  "ask": 0.86,
+  "est": 0.864,
+  "ticker": "KXNBA3PT-26DEC25DENGSW-DENCJOHNSON23-4"
+ },
+ {
+  "list": "right",
+  "player": "Kyle Monangai",
+  "stat": "rushing_yards",
+  "line": "20+",
+  "side": "YES",
+  "ask": 0.86,
+  "est": 0.868,
+  "ticker": "KXNFLRSHYDS-26DEC25GBCHI-CHIKMONANGAI25-20"
+ },
+ {
+  "list": "right",
+  "player": "Rome Odunze",
+  "stat": "receiving_yards",
+  "line": "25+",
+  "side": "YES",
+  "ask": 0.83,
+  "est": 0.832,
+  "ticker": "KXNFLRECYDS-26DEC25GBCHI-CHIRODUNZE15-25"
+ },
+ {
+  "list": "right",
+  "player": "Josh Allen",
+  "stat": "passing_yards",
+  "line": "175+",
+  "side": "YES",
+  "ask": 0.83,
+  "est": 0.837,
+  "ticker": "KXNFLPASSYDS-26DEC25BUFDEN-BUFJALLEN17-175"
+ },
+ {
+  "list": "right",
+  "player": "Rashid Shaheed",
+  "stat": "receiving_yards",
+  "line": "50+",
+  "side": "NO",
+  "ask": 0.88,
+  "est": 0.886,
+  "ticker": "KXNFLRECYDS-26DEC25LARSEA-SEARSHAHEED22-50"
+ },
+ {
+  "list": "right",
+  "player": "Sam Darnold",
+  "stat": "passing_yards",
+  "line": "300+",
+  "side": "NO",
+  "ask": 0.87,
+  "est": 0.874,
+  "ticker": "KXNFLPASSYDS-26DEC25LARSEA-SEASDARNOLD14-300"
+ },
+ {
+  "list": "lean",
+  "player": "Josh Jacobs",
+  "stat": "receptions",
+  "line": "4+",
+  "side": "NO",
+  "ask": 0.65,
+  "est": 0.669,
+  "ticker": "KXNFLREC-26DEC25GBCHI-GBJJACOBS8-4"
+ },
+ {
+  "list": "lean",
+  "player": "Dalton Kincaid",
+  "stat": "receptions",
+  "line": "4+",
+  "side": "NO",
+  "ask": 0.56,
+  "est": 0.58,
+  "ticker": "KXNFLREC-26DEC25BUFDEN-BUFDKINCAID86-4"
+ },
+ {
+  "list": "lean",
+  "player": "Jaxon Smith-Njigba",
+  "stat": "receptions",
+  "line": "7+",
+  "side": "NO",
+  "ask": 0.48,
+  "est": 0.502,
+  "ticker": "KXNFLREC-26DEC25LARSEA-SEAJSMITHNJIGBA11-7"
+ },
+ {
+  "list": "lean",
+  "player": "Payton Pritchard",
+  "stat": "fg3m",
+  "line": "3+",
+  "side": "NO",
+  "ask": 0.54,
+  "est": 0.56,
+  "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPPRITCHARD11-3"
+ },
+ {
+  "list": "lean",
+  "player": "Paul George",
+  "stat": "points",
+  "line": "20+",
+  "side": "NO",
+  "ask": 0.52,
+  "est": 0.537,
+  "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPGEORGE13-20"
+ }
+]

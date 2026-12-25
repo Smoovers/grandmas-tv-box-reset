@@ -962,3 +962,6 @@ Their 15 scores match nflverse. Prices expected ~11 wins; P(>=14) 5-6.5% by luck
 NFL rules (ROI at close): record gap +0.7% [-5.7,7.0]; point-diff gap +0.7%; cheaper than -300: -7.1% [-14.1,-0.6]; fav vs backup QB +2.9% [-2.4,8.1] (2016+ +6.5% [-0.1,12.8]) = lead only, 6 tries.
 Soccer (109k matches): biggest fav of week 0.0%, table mismatch +0.3%, favs .70-.80 +1.5% [0.0,2.8] (Kalshi fee eats it). NBA (6.6k games, spread-implied, no ML prices): record gap does not beat the spread (-0.18 pts [-1.1,0.7]). No price history for CFB/NHL here.
 Forward-track: CIN @ IND 12-26 (lead rule's week 16 pick), Kalshi ask .78.
+
+## 2026-12-25 ~02:35 PT — Christmas lists (wp/xmas_list.py, data/picks_20261225.json)
+12-23 NBA props regraded (2,544 settled): best model weight next to Kalshi mid is ~0.2 (ll .4702 vs .4710 Kalshi alone, .4838 model alone). Where the model disagreed by 10-15 pts, its side hit 45.5% at 44.9% price: no edge. Kalshi .80-.90 sides hit 85.9% vs 85.3%. So est = 0.2 model + 0.8 mid from now on; nothing on the 12-25 slate clears fees by more than 0.6 pts. MLs vs books: best -1.4.

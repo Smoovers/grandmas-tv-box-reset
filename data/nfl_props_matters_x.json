@@ -1,0 +1,56 @@
+{
+ "passing_yards": {
+  "n": 908,
+  "full dev": 38.56675457394333,
+  "vs plain avg (plain-minus-model, + = model better)": [
+   2.836187302435059,
+   1.3960596442434734,
+   5.087895023487781
+  ]
+ },
+ "receiving_yards": {
+  "n": 4293,
+  "full dev": 22.840536167928267,
+  "vs plain avg (plain-minus-model, + = model better)": [
+   0.46459039634696175,
+   0.3146073842066471,
+   0.653637021708297
+  ]
+ },
+ "rushing_yards": {
+  "n": 2009,
+  "full dev": 21.23566498307722,
+  "vs plain avg (plain-minus-model, + = model better)": [
+   0.2911243600472187,
+   -0.07115206320140777,
+   0.6923718546989397
+  ]
+ },
+ "receptions": {
+  "n": 4322,
+  "full dev": 1.365583110868505,
+  "vs plain avg (plain-minus-model, + = model better)": [
+   0.023027922716318157,
+   0.016945653418540263,
+   0.03090886490955074
+  ]
+ },
+ "carries": {
+  "n": 1582,
+  "full dev": 2.6181807981797016,
+  "vs plain avg (plain-minus-model, + = model better)": [
+   0.14507084875743156,
+   0.08537127025166116,
+   0.21989805304650908
+  ]
+ },
+ "attempts": {
+  "n": 956,
+  "full dev": 4.926738624965938,
+  "vs plain avg (plain-minus-model, + = model better)": [
+   0.2878134766514714,
+   0.09710880262888391,
+   0.6253134181051522
+  ]
+ }
+}
