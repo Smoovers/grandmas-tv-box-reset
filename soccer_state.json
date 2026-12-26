@@ -1,5 +1,5 @@
 {
- "bank": 36.24,
+ "bank": 35.19,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -592,14 +592,91 @@
    "thesis": "NOT-LOSE pregame NO AEK Athens: model 84% vs ask 0.79, market mid 0.79; ratings through 2026-12-16; reds 0/0",
    "ticker": "KXSLGREECEGAME-26DEC23OLYAEK-AEK",
    "tier": "NOT-LOSE"
+  },
+  {
+   "anchored_fair": 0.3303,
+   "ask": 0.24,
+   "bid_at_entry": 0.22,
+   "cut_reason": "state changed: entered at 0-0 reds 0, now 2-0 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "0-0",
+   "exit": "sold @0.06 min 53",
+   "fair": 0.4631,
+   "fee": 0.02,
+   "final": "2-0",
+   "game": "bel.1:401878906",
+   "hold_pnl": 3.7,
+   "hold_result": "WIN",
+   "kick": "2026-12-26T12:30Z",
+   "kind": "no",
+   "label": "NO Club Brugge",
+   "lineup": {
+    "away": {
+     "chg": 0,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 0,
+     "missing": [],
+     "prev_form": "4-2-3-1"
+    },
+    "home": {
+     "chg": 2,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 3,
+     "missing": [
+      "Felix Lemarechal",
+      "Jorne Spileers",
+      "Hugo Vetlesen"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 40,
+   "n": 5,
+   "phase": "live",
+   "pnl": -1.05,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-26T13:12:00+00:00",
+   "thesis": "VALUE live NO Club Brugge: model 46% vs ask 0.24, market mid 0.22; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXBELGIANPLGAME-26DEC26BRURCH-BRU",
+   "tier": "VALUE"
   }
  ],
  "cut_watch": [],
  "open": {},
- "samples": 7597,
+ "samples": 9173,
  "seen": {
+  "bel.1:401878898": {
+   "lastlog": 1798295709.7728388,
+   "streak": {
+    "Draw YES": 0,
+    "NO Draw": 0,
+    "NO Standard Liege": 0,
+    "NO Union St.-Gilloise": 0,
+    "Standard Liege YES": 0,
+    "Union St.-Gilloise YES": 0
+   }
+  },
+  "bel.1:401878899": {
+   "lastlog": 1798295709.675756,
+   "streak": {
+    "Draw YES": 0,
+    "NO Draw": 0,
+    "NO RAAL La Louvi\u00e8re": 0,
+    "NO Waasland-Beveren": 0,
+    "RAAL La Louvi\u00e8re YES": 0,
+    "Waasland-Beveren YES": 0
+   }
+  },
   "bel.1:401878902": {
-   "lastlog": 1798285004.8351076,
+   "lastlog": 1798295709.585025,
    "streak": {
     "Draw YES": 0,
     "KVC Westerlo YES": 0,
@@ -610,7 +687,7 @@
    }
   },
   "bel.1:401878903": {
-   "lastlog": 1798285004.8344898,
+   "lastlog": 1798295709.584207,
    "streak": {
     "Cercle Brugge KSV YES": 0,
     "Draw YES": 0,
@@ -621,7 +698,7 @@
    }
   },
   "bel.1:401878906": {
-   "lastlog": 1798285004.8338456,
+   "lastlog": 1798295109.6487107,
    "streak": {
     "Club Brugge YES": 0,
     "Draw YES": 0,
@@ -665,7 +742,7 @@
    }
   },
   "eng.1:401878731": {
-   "lastlog": 1798285004.2381418,
+   "lastlog": 1798295709.1331236,
    "streak": {
     "AFC Bournemouth YES": 0,
     "Draw YES": 0,
@@ -675,8 +752,19 @@
     "Tottenham Hotspur YES": 0
    }
   },
+  "eng.1:401878732": {
+   "lastlog": 1798295709.1631937,
+   "streak": {
+    "Draw YES": 0,
+    "Manchester City YES": 0,
+    "NO Draw": 0,
+    "NO Manchester City": 0,
+    "NO Newcastle United": 0,
+    "Newcastle United YES": 0
+   }
+  },
   "eng.1:401878733": {
-   "lastlog": 1798285004.2385726,
+   "lastlog": 1798295709.1337168,
    "streak": {
     "Draw YES": 0,
     "Hull City YES": 0,
@@ -687,7 +775,7 @@
    }
   },
   "eng.1:401878734": {
-   "lastlog": 1798285004.2369199,
+   "lastlog": 1798295709.1313818,
    "streak": {
     "Brighton & Hove Albion YES": 0,
     "Draw YES": 0,
@@ -698,7 +786,7 @@
    }
   },
   "eng.1:401878737": {
-   "lastlog": 1798285004.2357597,
+   "lastlog": 1798294928.8639452,
    "streak": {
     "Aston Villa YES": 0,
     "Draw YES": 0,
@@ -731,7 +819,7 @@
    }
   },
   "eng.1:401879196": {
-   "lastlog": 1798285004.2374637,
+   "lastlog": 1798295709.132176,
    "streak": {
     "Brentford YES": 0,
     "Draw YES": 0,
@@ -742,7 +830,7 @@
    }
   },
   "eng.1:401879197": {
-   "lastlog": 1798285004.236417,
+   "lastlog": 1798295709.1306088,
    "streak": {
     "Draw YES": 0,
     "Everton YES": 0,
@@ -995,7 +1083,7 @@
    }
   },
   "sco.1:401878297": {
-   "lastlog": 1798285004.768592,
+   "lastlog": 1798295709.5554624,
    "streak": {
     "Aberdeen YES": 0,
     "Draw YES": 0,
@@ -1005,8 +1093,19 @@
     "St Johnstone YES": 0
    }
   },
+  "sco.1:401878298": {
+   "lastlog": 1798295709.5561929,
+   "streak": {
+    "Draw YES": 0,
+    "Kilmarnock YES": 0,
+    "NO Draw": 0,
+    "NO Kilmarnock": 0,
+    "NO Rangers": 0,
+    "Rangers YES": 0
+   }
+  },
   "sco.1:401878300": {
-   "lastlog": 1798285004.7679765,
+   "lastlog": 1798295709.5547314,
    "streak": {
     "Draw YES": 0,
     "Dundee United YES": 0,
@@ -1017,7 +1116,7 @@
    }
   },
   "sco.1:401878301": {
-   "lastlog": 1798285004.767333,
+   "lastlog": 1798295709.5540018,
    "streak": {
     "Draw YES": 0,
     "Dundee YES": 0,
@@ -1028,7 +1127,7 @@
    }
   },
   "sco.1:401878302": {
-   "lastlog": 1798285004.7665052,
+   "lastlog": 1798295709.5531235,
    "streak": {
     "Celtic YES": 0,
     "Draw YES": 0,
