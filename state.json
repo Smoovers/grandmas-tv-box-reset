@@ -1,16 +1,10 @@
 {
   "closed": [],
-  "credits_left": 372,
+  "credits_left": 369,
   "events_cache": {
     "NBA": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
-        {
-          "commence_time": "2026-12-26T01:13:00Z"
-        },
-        {
-          "commence_time": "2026-12-26T03:40:00Z"
-        },
         {
           "commence_time": "2026-12-26T18:10:00Z"
         },
@@ -30,16 +24,16 @@
           "commence_time": "2026-12-27T01:10:00Z"
         },
         {
+          "commence_time": "2026-12-27T01:10:00Z"
+        },
+        {
           "commence_time": "2026-12-27T03:40:00Z"
         }
       ]
     },
     "NFL": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
-        {
-          "commence_time": "2026-12-26T01:16:01Z"
-        },
         {
           "commence_time": "2026-12-26T21:30:00Z"
         },
@@ -101,15 +95,33 @@
           "commence_time": "2027-01-03T18:00:00Z"
         },
         {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T18:00:00Z"
+        },
+        {
           "commence_time": "2027-01-03T21:05:00Z"
         },
         {
           "commence_time": "2027-01-03T21:05:00Z"
+        },
+        {
+          "commence_time": "2027-01-03T21:25:00Z"
+        },
+        {
+          "commence_time": "2027-01-04T01:20:00Z"
+        },
+        {
+          "commence_time": "2027-01-05T01:15:00Z"
         }
       ]
     },
     "NHL": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2026-12-26T23:00:00Z"
@@ -147,7 +159,7 @@
       ]
     },
     "austria_bundesliga": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-22T18:30:00Z"
@@ -170,7 +182,7 @@
       ]
     },
     "belgium_first_div": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2026-12-26T12:30:00Z"
@@ -202,11 +214,11 @@
       ]
     },
     "denmark_superliga": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": []
     },
     "epl": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2026-12-26T12:30:00Z"
@@ -274,7 +286,7 @@
       ]
     },
     "france_ligue_one": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-02T16:00:00Z"
@@ -333,7 +345,7 @@
       ]
     },
     "germany_bundesliga": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-08T19:30:00Z"
@@ -392,11 +404,11 @@
       ]
     },
     "greece_super_league": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": []
     },
     "italy_serie_a": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-02T11:30:00Z"
@@ -461,7 +473,7 @@
       ]
     },
     "netherlands_eredivisie": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-08T19:00:00Z"
@@ -493,15 +505,15 @@
       ]
     },
     "norway_eliteserien": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": []
     },
     "poland_ekstraklasa": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": []
     },
     "portugal_primeira_liga": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2026-12-27T15:30:00Z"
@@ -527,7 +539,7 @@
       ]
     },
     "spain_la_liga": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-02T13:00:00Z"
@@ -592,7 +604,7 @@
       ]
     },
     "spl": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2026-12-26T15:00:00Z"
@@ -633,11 +645,11 @@
       ]
     },
     "sweden_allsvenskan": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": []
     },
     "switzerland_superleague": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-16T17:00:00Z"
@@ -660,7 +672,7 @@
       ]
     },
     "turkey_super_league": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-15T17:00:00Z"
@@ -692,7 +704,7 @@
       ]
     },
     "uefa_champs_league": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-19T17:45:00Z"
@@ -751,11 +763,11 @@
       ]
     },
     "uefa_europa_conference_league": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": []
     },
     "uefa_europa_league": {
-      "at": "2026-12-26T03:19:16.088930+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "events": [
         {
           "commence_time": "2027-01-21T17:45:00Z"
@@ -1292,28 +1304,17 @@
       ]
     },
     "belgium_first_div": {
-      "at": "2026-12-20T18:04:44.972207+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "games": [
-        {
-          "away_team": "Gent",
-          "commence_time": "2026-12-20T18:15:00Z",
-          "home_team": "Westerlo",
-          "probs": {
-            "Draw": 0.2697,
-            "Gent": 0.3933,
-            "Westerlo": 0.3371,
-            "_books": 6
-          }
-        },
         {
           "away_team": "Charleroi",
           "commence_time": "2026-12-26T12:30:00Z",
           "home_team": "Club Brugge",
           "probs": {
-            "Charleroi": 0.1561,
-            "Club Brugge": 0.6673,
-            "Draw": 0.1766,
-            "_books": 4
+            "Charleroi": 0.1165,
+            "Club Brugge": 0.7185,
+            "Draw": 0.1649,
+            "_books": 6
           }
         },
         {
@@ -1321,10 +1322,21 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "KV Kortrijk",
           "probs": {
-            "Cercle Brugge KSV": 0.3484,
-            "Draw": 0.2686,
-            "KV Kortrijk": 0.383,
-            "_books": 4
+            "Cercle Brugge KSV": 0.3701,
+            "Draw": 0.2725,
+            "KV Kortrijk": 0.3574,
+            "_books": 6
+          }
+        },
+        {
+          "away_team": "Westerlo",
+          "commence_time": "2026-12-26T17:15:00Z",
+          "home_team": "Leuven",
+          "probs": {
+            "Draw": 0.2519,
+            "Leuven": 0.4605,
+            "Westerlo": 0.2877,
+            "_books": 6
           }
         },
         {
@@ -1332,10 +1344,10 @@
           "commence_time": "2026-12-26T19:45:00Z",
           "home_team": "RAAL La Louvi\u00e8re",
           "probs": {
-            "Draw": 0.273,
-            "RAAL La Louvi\u00e8re": 0.3402,
-            "SK Beveren": 0.3868,
-            "_books": 3
+            "Draw": 0.2747,
+            "RAAL La Louvi\u00e8re": 0.3423,
+            "SK Beveren": 0.383,
+            "_books": 6
           }
         },
         {
@@ -1343,10 +1355,10 @@
           "commence_time": "2026-12-26T19:45:00Z",
           "home_team": "Standard Liege",
           "probs": {
-            "Draw": 0.2233,
-            "Standard Liege": 0.1813,
-            "Union Saint-Gilloise": 0.5954,
-            "_books": 4
+            "Draw": 0.2139,
+            "Standard Liege": 0.1569,
+            "Union Saint-Gilloise": 0.6292,
+            "_books": 6
           }
         },
         {
@@ -1354,36 +1366,58 @@
           "commence_time": "2026-12-27T12:30:00Z",
           "home_team": "Anderlecht",
           "probs": {
-            "Anderlecht": 0.5068,
-            "Draw": 0.2404,
-            "Sint Truiden": 0.2528,
-            "_books": 4
+            "Anderlecht": 0.5063,
+            "Draw": 0.2376,
+            "Sint Truiden": 0.2561,
+            "_books": 6
+          }
+        },
+        {
+          "away_team": "Lommel SK",
+          "commence_time": "2026-12-27T15:00:00Z",
+          "home_team": "Genk",
+          "probs": {
+            "Draw": 0.1771,
+            "Genk": 0.6882,
+            "Lommel SK": 0.1347,
+            "_books": 6
+          }
+        },
+        {
+          "away_team": "Royal Antwerp",
+          "commence_time": "2026-12-27T17:30:00Z",
+          "home_team": "Gent",
+          "probs": {
+            "Draw": 0.2339,
+            "Gent": 0.5804,
+            "Royal Antwerp": 0.1857,
+            "_books": 6
+          }
+        },
+        {
+          "away_team": "SV Zulte-Waregem",
+          "commence_time": "2026-12-27T18:15:00Z",
+          "home_team": "KV Mechelen",
+          "probs": {
+            "Draw": 0.2794,
+            "KV Mechelen": 0.3209,
+            "SV Zulte-Waregem": 0.3998,
+            "_books": 6
           }
         }
       ]
     },
     "epl": {
-      "at": "2026-12-21T16:28:05.134262+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "games": [
-        {
-          "away_team": "Aston Villa",
-          "commence_time": "2026-12-21T20:00:00Z",
-          "home_team": "Chelsea",
-          "probs": {
-            "Aston Villa": 0.2811,
-            "Chelsea": 0.4641,
-            "Draw": 0.2548,
-            "_books": 9
-          }
-        },
         {
           "away_team": "Leeds United",
           "commence_time": "2026-12-26T12:30:00Z",
           "home_team": "Aston Villa",
           "probs": {
-            "Aston Villa": 0.4147,
-            "Draw": 0.2745,
-            "Leeds United": 0.3107,
+            "Aston Villa": 0.4513,
+            "Draw": 0.2701,
+            "Leeds United": 0.2786,
             "_books": 9
           }
         },
@@ -1392,9 +1426,9 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "Tottenham Hotspur",
           "probs": {
-            "Bournemouth": 0.3016,
-            "Draw": 0.2665,
-            "Tottenham Hotspur": 0.4319,
+            "Bournemouth": 0.3038,
+            "Draw": 0.2714,
+            "Tottenham Hotspur": 0.4248,
             "_books": 9
           }
         },
@@ -1403,9 +1437,9 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "Ipswich Town",
           "probs": {
-            "Brentford": 0.5503,
-            "Draw": 0.2319,
-            "Ipswich Town": 0.2178,
+            "Brentford": 0.5596,
+            "Draw": 0.2345,
+            "Ipswich Town": 0.2059,
             "_books": 9
           }
         },
@@ -1414,9 +1448,9 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "Fulham",
           "probs": {
-            "Brighton and Hove Albion": 0.5036,
-            "Draw": 0.2559,
-            "Fulham": 0.2404,
+            "Brighton and Hove Albion": 0.5238,
+            "Draw": 0.256,
+            "Fulham": 0.2201,
             "_books": 9
           }
         },
@@ -1425,9 +1459,9 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "Everton",
           "probs": {
-            "Draw": 0.273,
-            "Everton": 0.5157,
-            "Sunderland": 0.2113,
+            "Draw": 0.282,
+            "Everton": 0.4954,
+            "Sunderland": 0.2226,
             "_books": 9
           }
         },
@@ -1436,9 +1470,9 @@
           "commence_time": "2026-12-26T17:30:00Z",
           "home_team": "Hull City",
           "probs": {
-            "Draw": 0.2103,
-            "Hull City": 0.166,
-            "Liverpool": 0.6237,
+            "Draw": 0.1934,
+            "Hull City": 0.1583,
+            "Liverpool": 0.6483,
             "_books": 9
           }
         },
@@ -1447,9 +1481,9 @@
           "commence_time": "2026-12-26T20:00:00Z",
           "home_team": "Newcastle United",
           "probs": {
-            "Draw": 0.2353,
-            "Manchester City": 0.5164,
-            "Newcastle United": 0.2482,
+            "Draw": 0.2482,
+            "Manchester City": 0.4708,
+            "Newcastle United": 0.281,
             "_books": 9
           }
         },
@@ -1458,9 +1492,9 @@
           "commence_time": "2026-12-27T14:00:00Z",
           "home_team": "Coventry City",
           "probs": {
-            "Chelsea": 0.5717,
-            "Coventry City": 0.2078,
-            "Draw": 0.2206,
+            "Chelsea": 0.5753,
+            "Coventry City": 0.2039,
+            "Draw": 0.2208,
             "_books": 9
           }
         },
@@ -1469,9 +1503,9 @@
           "commence_time": "2026-12-27T16:30:00Z",
           "home_team": "Manchester United",
           "probs": {
-            "Draw": 0.2552,
-            "Manchester United": 0.4513,
-            "Nottingham Forest": 0.2934,
+            "Draw": 0.2539,
+            "Manchester United": 0.4654,
+            "Nottingham Forest": 0.2806,
             "_books": 9
           }
         },
@@ -1480,9 +1514,9 @@
           "commence_time": "2026-12-27T19:00:00Z",
           "home_team": "Crystal Palace",
           "probs": {
-            "Arsenal": 0.6532,
-            "Crystal Palace": 0.1454,
-            "Draw": 0.2014,
+            "Arsenal": 0.6843,
+            "Crystal Palace": 0.1259,
+            "Draw": 0.1898,
             "_books": 9
           }
         },
@@ -1491,10 +1525,10 @@
           "commence_time": "2026-12-29T19:30:00Z",
           "home_team": "Tottenham Hotspur",
           "probs": {
-            "Brighton and Hove Albion": 0.3593,
-            "Draw": 0.2669,
-            "Tottenham Hotspur": 0.3737,
-            "_books": 5
+            "Brighton and Hove Albion": 0.3544,
+            "Draw": 0.2717,
+            "Tottenham Hotspur": 0.3739,
+            "_books": 8
           }
         },
         {
@@ -1502,10 +1536,10 @@
           "commence_time": "2026-12-29T19:30:00Z",
           "home_team": "Hull City",
           "probs": {
-            "Draw": 0.259,
-            "Hull City": 0.1966,
-            "Leeds United": 0.5444,
-            "_books": 5
+            "Draw": 0.2586,
+            "Hull City": 0.1958,
+            "Leeds United": 0.5455,
+            "_books": 8
           }
         },
         {
@@ -1513,10 +1547,10 @@
           "commence_time": "2026-12-29T20:15:00Z",
           "home_team": "Everton",
           "probs": {
-            "Draw": 0.2315,
-            "Everton": 0.2072,
-            "Manchester City": 0.5613,
-            "_books": 5
+            "Draw": 0.229,
+            "Everton": 0.2042,
+            "Manchester City": 0.5668,
+            "_books": 8
           }
         },
         {
@@ -1524,10 +1558,10 @@
           "commence_time": "2026-12-30T19:30:00Z",
           "home_team": "Fulham",
           "probs": {
-            "Arsenal": 0.5895,
-            "Draw": 0.2302,
-            "Fulham": 0.1803,
-            "_books": 5
+            "Arsenal": 0.602,
+            "Draw": 0.2255,
+            "Fulham": 0.1725,
+            "_books": 7
           }
         },
         {
@@ -1535,10 +1569,10 @@
           "commence_time": "2026-12-30T19:30:00Z",
           "home_team": "Crystal Palace",
           "probs": {
-            "Bournemouth": 0.4841,
-            "Crystal Palace": 0.2657,
-            "Draw": 0.2503,
-            "_books": 5
+            "Bournemouth": 0.4877,
+            "Crystal Palace": 0.262,
+            "Draw": 0.2504,
+            "_books": 8
           }
         },
         {
@@ -1546,10 +1580,10 @@
           "commence_time": "2026-12-30T19:30:00Z",
           "home_team": "Coventry City",
           "probs": {
-            "Brentford": 0.512,
-            "Coventry City": 0.2493,
-            "Draw": 0.2388,
-            "_books": 5
+            "Brentford": 0.5143,
+            "Coventry City": 0.2474,
+            "Draw": 0.2383,
+            "_books": 8
           }
         },
         {
@@ -1557,10 +1591,10 @@
           "commence_time": "2026-12-30T19:30:00Z",
           "home_team": "Manchester United",
           "probs": {
-            "Draw": 0.237,
-            "Manchester United": 0.5777,
-            "Sunderland": 0.1853,
-            "_books": 5
+            "Draw": 0.2308,
+            "Manchester United": 0.5835,
+            "Sunderland": 0.1856,
+            "_books": 8
           }
         },
         {
@@ -1568,10 +1602,10 @@
           "commence_time": "2026-12-30T19:30:00Z",
           "home_team": "Newcastle United",
           "probs": {
-            "Draw": 0.2653,
-            "Newcastle United": 0.4463,
-            "Nottingham Forest": 0.2884,
-            "_books": 5
+            "Draw": 0.2647,
+            "Newcastle United": 0.4454,
+            "Nottingham Forest": 0.2899,
+            "_books": 7
           }
         },
         {
@@ -1579,10 +1613,10 @@
           "commence_time": "2026-12-30T20:15:00Z",
           "home_team": "Aston Villa",
           "probs": {
-            "Aston Villa": 0.361,
-            "Draw": 0.2384,
-            "Liverpool": 0.4006,
-            "_books": 5
+            "Aston Villa": 0.356,
+            "Draw": 0.2444,
+            "Liverpool": 0.3996,
+            "_books": 8
           }
         },
         {
@@ -1590,10 +1624,10 @@
           "commence_time": "2026-12-30T20:15:00Z",
           "home_team": "Ipswich Town",
           "probs": {
-            "Chelsea": 0.558,
-            "Draw": 0.2241,
-            "Ipswich Town": 0.2178,
-            "_books": 5
+            "Chelsea": 0.5679,
+            "Draw": 0.2211,
+            "Ipswich Town": 0.2111,
+            "_books": 8
           }
         },
         {
@@ -2206,39 +2240,17 @@
       ]
     },
     "spl": {
-      "at": "2026-12-20T09:55:31.744325+00:00",
+      "at": "2026-12-26T10:18:37.293867+00:00",
       "games": [
-        {
-          "away_team": "Celtic",
-          "commence_time": "2026-12-20T12:00:00Z",
-          "home_team": "Aberdeen",
-          "probs": {
-            "Aberdeen": 0.1587,
-            "Celtic": 0.6494,
-            "Draw": 0.1919,
-            "_books": 8
-          }
-        },
-        {
-          "away_team": "Hearts",
-          "commence_time": "2026-12-20T14:30:00Z",
-          "home_team": "Rangers",
-          "probs": {
-            "Draw": 0.2174,
-            "Hearts": 0.1852,
-            "Rangers": 0.5974,
-            "_books": 8
-          }
-        },
         {
           "away_team": "Aberdeen",
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "St Johnstone",
           "probs": {
-            "Aberdeen": 0.3444,
-            "Draw": 0.2618,
-            "St Johnstone": 0.3938,
-            "_books": 5
+            "Aberdeen": 0.3154,
+            "Draw": 0.2731,
+            "St Johnstone": 0.4115,
+            "_books": 8
           }
         },
         {
@@ -2246,10 +2258,10 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "Celtic",
           "probs": {
-            "Celtic": 0.7271,
-            "Draw": 0.1584,
-            "Motherwell": 0.1145,
-            "_books": 4
+            "Celtic": 0.7934,
+            "Draw": 0.1254,
+            "Motherwell": 0.0811,
+            "_books": 8
           }
         },
         {
@@ -2257,10 +2269,10 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "Dundee FC",
           "probs": {
-            "Draw": 0.2715,
-            "Dundee FC": 0.4096,
-            "St Mirren": 0.3189,
-            "_books": 7
+            "Draw": 0.2893,
+            "Dundee FC": 0.3488,
+            "St Mirren": 0.3618,
+            "_books": 8
           }
         },
         {
@@ -2268,10 +2280,10 @@
           "commence_time": "2026-12-26T15:00:00Z",
           "home_team": "Falkirk F.C.",
           "probs": {
-            "Draw": 0.2611,
-            "Dundee United": 0.3959,
-            "Falkirk F.C.": 0.343,
-            "_books": 7
+            "Draw": 0.2582,
+            "Dundee United": 0.3748,
+            "Falkirk F.C.": 0.3669,
+            "_books": 8
           }
         },
         {
@@ -2279,9 +2291,86 @@
           "commence_time": "2026-12-26T17:45:00Z",
           "home_team": "Kilmarnock",
           "probs": {
-            "Draw": 0.1516,
-            "Kilmarnock": 0.1178,
-            "Rangers": 0.7306,
+            "Draw": 0.1634,
+            "Kilmarnock": 0.1132,
+            "Rangers": 0.7234,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "Hibernian",
+          "commence_time": "2026-12-27T12:00:00Z",
+          "home_team": "Hearts",
+          "probs": {
+            "Draw": 0.2285,
+            "Hearts": 0.5872,
+            "Hibernian": 0.1843,
+            "_books": 8
+          }
+        },
+        {
+          "away_team": "Motherwell",
+          "commence_time": "2026-12-30T19:45:00Z",
+          "home_team": "Aberdeen",
+          "probs": {
+            "Aberdeen": 0.4391,
+            "Draw": 0.2635,
+            "Motherwell": 0.2975,
+            "_books": 3
+          }
+        },
+        {
+          "away_team": "Celtic",
+          "commence_time": "2026-12-30T19:45:00Z",
+          "home_team": "Dundee United",
+          "probs": {
+            "Celtic": 0.6313,
+            "Draw": 0.1947,
+            "Dundee United": 0.174,
+            "_books": 3
+          }
+        },
+        {
+          "away_team": "Dundee FC",
+          "commence_time": "2026-12-30T19:45:00Z",
+          "home_team": "Rangers",
+          "probs": {
+            "Draw": 0.12,
+            "Dundee FC": 0.0655,
+            "Rangers": 0.8144,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Falkirk F.C.",
+          "commence_time": "2026-12-30T19:45:00Z",
+          "home_team": "Kilmarnock",
+          "probs": {
+            "Draw": 0.2578,
+            "Falkirk F.C.": 0.2844,
+            "Kilmarnock": 0.4578,
+            "_books": 5
+          }
+        },
+        {
+          "away_team": "Hearts",
+          "commence_time": "2026-12-30T19:45:00Z",
+          "home_team": "St Johnstone",
+          "probs": {
+            "Draw": 0.2215,
+            "Hearts": 0.5925,
+            "St Johnstone": 0.186,
+            "_books": 3
+          }
+        },
+        {
+          "away_team": "St Mirren",
+          "commence_time": "2026-12-30T19:45:00Z",
+          "home_team": "Hibernian",
+          "probs": {
+            "Draw": 0.2322,
+            "Hibernian": 0.5804,
+            "St Mirren": 0.1874,
             "_books": 3
           }
         }
@@ -2513,8 +2602,8 @@
       "NBA": 12,
       "NFL": 9,
       "NHL": 9,
-      "belgium_first_div": 2,
-      "epl": 2,
+      "belgium_first_div": 3,
+      "epl": 3,
       "germany_bundesliga": 2,
       "greece_super_league": 1,
       "italy_serie_a": 2,
@@ -2522,7 +2611,7 @@
       "norway_eliteserien": 1,
       "portugal_primeira_liga": 4,
       "spain_la_liga": 3,
-      "spl": 1,
+      "spl": 2,
       "switzerland_superleague": 1,
       "turkey_super_league": 2
     }
