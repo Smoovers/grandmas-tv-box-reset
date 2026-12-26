@@ -596,10 +596,32 @@
  ],
  "cut_watch": [],
  "open": {},
- "samples": 6440,
+ "samples": 7597,
  "seen": {
+  "bel.1:401878902": {
+   "lastlog": 1798285004.8351076,
+   "streak": {
+    "Draw YES": 0,
+    "KVC Westerlo YES": 0,
+    "NO Draw": 0,
+    "NO KVC Westerlo": 0,
+    "NO OH Leuven": 0,
+    "OH Leuven YES": 0
+   }
+  },
+  "bel.1:401878903": {
+   "lastlog": 1798285004.8344898,
+   "streak": {
+    "Cercle Brugge KSV YES": 0,
+    "Draw YES": 0,
+    "KV Kortrijk YES": 0,
+    "NO Cercle Brugge KSV": 0,
+    "NO Draw": 0,
+    "NO KV Kortrijk": 0
+   }
+  },
   "bel.1:401878906": {
-   "lastlog": 1798274511.756813,
+   "lastlog": 1798285004.8338456,
    "streak": {
     "Club Brugge YES": 0,
     "Draw YES": 0,
@@ -642,8 +664,41 @@
     "Standard Liege YES": 0
    }
   },
+  "eng.1:401878731": {
+   "lastlog": 1798285004.2381418,
+   "streak": {
+    "AFC Bournemouth YES": 0,
+    "Draw YES": 0,
+    "NO AFC Bournemouth": 0,
+    "NO Draw": 0,
+    "NO Tottenham Hotspur": 0,
+    "Tottenham Hotspur YES": 0
+   }
+  },
+  "eng.1:401878733": {
+   "lastlog": 1798285004.2385726,
+   "streak": {
+    "Draw YES": 0,
+    "Hull City YES": 0,
+    "Liverpool YES": 0,
+    "NO Draw": 0,
+    "NO Hull City": 0,
+    "NO Liverpool": 0
+   }
+  },
+  "eng.1:401878734": {
+   "lastlog": 1798285004.2369199,
+   "streak": {
+    "Brighton & Hove Albion YES": 0,
+    "Draw YES": 0,
+    "Fulham YES": 0,
+    "NO Brighton & Hove Albion": 0,
+    "NO Draw": 0,
+    "NO Fulham": 0
+   }
+  },
   "eng.1:401878737": {
-   "lastlog": 1798274511.3669248,
+   "lastlog": 1798285004.2357597,
    "streak": {
     "Aston Villa YES": 0,
     "Draw YES": 0,
@@ -673,6 +728,28 @@
     "NO Brighton & Hove Albion": 0,
     "NO Draw": 0,
     "NO Ipswich Town": 0
+   }
+  },
+  "eng.1:401879196": {
+   "lastlog": 1798285004.2374637,
+   "streak": {
+    "Brentford YES": 0,
+    "Draw YES": 0,
+    "Ipswich Town YES": 0,
+    "NO Brentford": 0,
+    "NO Draw": 0,
+    "NO Ipswich Town": 0
+   }
+  },
+  "eng.1:401879197": {
+   "lastlog": 1798285004.236417,
+   "streak": {
+    "Draw YES": 0,
+    "Everton YES": 0,
+    "NO Draw": 0,
+    "NO Everton": 0,
+    "NO Sunderland": 0,
+    "Sunderland YES": 0
    }
   },
   "eng.1:401879198": {
@@ -915,6 +992,50 @@
     "NO Acad\u00e9mico de Viseu": 0,
     "NO Braga": 0,
     "NO Draw": 0
+   }
+  },
+  "sco.1:401878297": {
+   "lastlog": 1798285004.768592,
+   "streak": {
+    "Aberdeen YES": 0,
+    "Draw YES": 0,
+    "NO Aberdeen": 0,
+    "NO Draw": 0,
+    "NO St Johnstone": 0,
+    "St Johnstone YES": 0
+   }
+  },
+  "sco.1:401878300": {
+   "lastlog": 1798285004.7679765,
+   "streak": {
+    "Draw YES": 0,
+    "Dundee United YES": 0,
+    "Falkirk YES": 0,
+    "NO Draw": 0,
+    "NO Dundee United": 0,
+    "NO Falkirk": 0
+   }
+  },
+  "sco.1:401878301": {
+   "lastlog": 1798285004.767333,
+   "streak": {
+    "Draw YES": 0,
+    "Dundee YES": 0,
+    "NO Draw": 0,
+    "NO Dundee": 0,
+    "NO St Mirren": 0,
+    "St Mirren YES": 0
+   }
+  },
+  "sco.1:401878302": {
+   "lastlog": 1798285004.7665052,
+   "streak": {
+    "Celtic YES": 0,
+    "Draw YES": 0,
+    "Motherwell YES": 0,
+    "NO Celtic": 0,
+    "NO Draw": 0,
+    "NO Motherwell": 0
    }
   },
   "sco.1:401878304": {
