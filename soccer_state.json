@@ -1,5 +1,5 @@
 {
- "bank": 35.19,
+ "bank": 33.13,
  "closed": [
   {
    "anchored_fair": 0.8471,
@@ -647,14 +647,267 @@
    "thesis": "VALUE live NO Club Brugge: model 46% vs ask 0.24, market mid 0.22; ratings through 2026-12-16; reds 0/0",
    "ticker": "KXBELGIANPLGAME-26DEC26BRURCH-BRU",
    "tier": "VALUE"
+  },
+  {
+   "anchored_fair": 0.8694,
+   "ask": 0.81,
+   "bid_at_entry": 0.8,
+   "cut_reason": "state changed: entered at 1-0 reds 0, now 0-0 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "1-0",
+   "exit": "sold @0.66 min 62",
+   "fair": 0.8905,
+   "fee": 0.02,
+   "final": "0-0",
+   "game": "sco.1:401878302",
+   "hold_pnl": -1.66,
+   "hold_result": "LOSS",
+   "kick": "2026-12-26T15:00Z",
+   "kind": "yes",
+   "label": "Celtic YES",
+   "lineup": {
+    "away": {
+     "chg": 3,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 3,
+     "missing": [
+      "Tawanda Maswanhise",
+      "Seb Palmer-Houlden",
+      "Joseph Hodge"
+     ],
+     "prev_form": "4-2-3-1"
+    },
+    "home": {
+     "chg": 3,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Callum McGregor",
+      "Colby Donovan"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 58,
+   "n": 2,
+   "phase": "live",
+   "pnl": -0.38,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "H",
+   "t": "2026-12-26T16:14:12+00:00",
+   "thesis": "WIN live Celtic YES: model 89% vs ask 0.81, market mid 0.84; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXSCOTTISHPREMGAME-26DEC26CELMOT-CEL",
+   "tier": "WIN"
+  },
+  {
+   "anchored_fair": 0.4986,
+   "ask": 0.43000000000000005,
+   "bid_at_entry": 0.42,
+   "cut_reason": "state changed: entered at 0-0 reds 0, now 0-3 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "0-0",
+   "exit": "sold @0.00 min 60",
+   "fair": 0.5722,
+   "fee": 0.02,
+   "final": "0-3",
+   "game": "eng.1:401878734",
+   "hold_pnl": -0.9,
+   "hold_result": "LOSS",
+   "kick": "2026-12-26T15:00Z",
+   "kind": "no",
+   "label": "NO Brighton & Hove Albion",
+   "lineup": {
+    "away": {
+     "chg": 1,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 2,
+     "missing": [
+      "Yasin Ayari",
+      "Costinha"
+     ],
+     "prev_form": "4-2-3-1"
+    },
+    "home": {
+     "chg": 3,
+     "form": "4-3-3",
+     "fshift": true,
+     "miss": 3,
+     "missing": [
+      "Ryan Sessegnon",
+      "Antonee Robinson",
+      "Shea Charles"
+     ],
+     "prev_form": "3-4-2-1"
+    }
+   },
+   "minute": 2,
+   "n": 2,
+   "phase": "live",
+   "pnl": -0.9,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "A",
+   "t": "2026-12-26T15:02:12+00:00",
+   "thesis": "VALUE live NO Brighton & Hove Albion: model 57% vs ask 0.43, market mid 0.42; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXEPLGAME-26DEC26FULBRI-BRI",
+   "tier": "VALUE"
+  },
+  {
+   "anchored_fair": 0.6665,
+   "ask": 0.5900000000000001,
+   "bid_at_entry": 0.58,
+   "cut_reason": "state changed: entered at 0-0 reds 0, now 0-1 reds 0",
+   "cut_streak": 2,
+   "entry_reds": 0,
+   "entry_score": "0-0",
+   "exit": "sold @0.15 min 88",
+   "fair": 0.7392,
+   "fee": 0.02,
+   "final": "0-1",
+   "game": "sco.1:401878300",
+   "hold_pnl": -1.22,
+   "hold_result": "LOSS",
+   "kick": "2026-12-26T15:00Z",
+   "kind": "no",
+   "label": "NO Dundee United",
+   "lineup": {
+    "away": {
+     "chg": 0,
+     "form": "4-2-3-1",
+     "fshift": true,
+     "miss": 1,
+     "missing": [
+      "Lyall Cameron"
+     ],
+     "prev_form": "4-3-3"
+    },
+    "home": {
+     "chg": 1,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 1,
+     "missing": [
+      "Ben Krauhaus"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 18,
+   "n": 2,
+   "phase": "live",
+   "pnl": -0.94,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "CUT",
+   "settles_on": "A",
+   "t": "2026-12-26T15:19:12+00:00",
+   "thesis": "VALUE live NO Dundee United: model 74% vs ask 0.59, market mid 0.58; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXSCOTTISHPREMGAME-26DEC26FALDUU-DUU",
+   "tier": "VALUE"
+  },
+  {
+   "anchored_fair": 0.8458,
+   "ask": 0.83,
+   "bid_at_entry": 0.82,
+   "cut_streak": 0,
+   "entry_reds": 0,
+   "entry_score": "0-1",
+   "exit": "settle",
+   "fair": 0.8646,
+   "fee": 0.01,
+   "final": "0-2",
+   "game": "eng.1:401879197",
+   "kick": "2026-12-26T15:00Z",
+   "kind": "no",
+   "label": "NO Everton",
+   "lineup": {
+    "away": {
+     "chg": 3,
+     "form": "5-4-1",
+     "fshift": true,
+     "miss": 2,
+     "missing": [
+      "Wilson Isidor",
+      "Chemsdine Talbi"
+     ],
+     "prev_form": "3-4-2-1"
+    },
+    "home": {
+     "chg": 1,
+     "form": "4-2-3-1",
+     "fshift": false,
+     "miss": 1,
+     "missing": [
+      "James Garner"
+     ],
+     "prev_form": "4-2-3-1"
+    }
+   },
+   "minute": 58,
+   "n": 1,
+   "phase": "live",
+   "pnl": 0.16,
+   "reds_entry": [
+    0,
+    0
+   ],
+   "result": "WIN",
+   "settles_on": "H",
+   "t": "2026-12-26T16:17:12+00:00",
+   "thesis": "NOT-LOSE live NO Everton: model 86% vs ask 0.83, market mid 0.82; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXEPLGAME-26DEC26EVESUN-EVE",
+   "tier": "NOT-LOSE"
   }
  ],
  "cut_watch": [],
- "open": {},
- "samples": 9173,
+ "open": {
+  "KXEPLGAME-26DEC26HULLFC-LFC": {
+   "anchored_fair": 0.4482,
+   "ask": 0.36,
+   "bid_at_entry": 0.35,
+   "cut_streak": 0,
+   "entry_reds": 0,
+   "entry_score": "0-0",
+   "fair": 0.5451,
+   "fee": 0.02,
+   "game": "eng.1:401878733",
+   "kick": "2026-12-26T17:30Z",
+   "kind": "no",
+   "label": "NO Liverpool",
+   "lineup": null,
+   "minute": 0,
+   "n": 3,
+   "phase": "pregame",
+   "reds_entry": [
+    0,
+    0
+   ],
+   "settles_on": "A",
+   "t": "2026-12-26T16:16:12+00:00",
+   "thesis": "VALUE pregame NO Liverpool: model 55% vs ask 0.36, market mid 0.35; ratings through 2026-12-16; reds 0/0",
+   "ticker": "KXEPLGAME-26DEC26HULLFC-LFC",
+   "tier": "VALUE"
+  }
+ },
+ "samples": 10621,
  "seen": {
+  "arbsco.1:401878302": 1,
   "bel.1:401878898": {
-   "lastlog": 1798295709.7728388,
+   "lastlog": 1798306279.5639057,
    "streak": {
     "Draw YES": 0,
     "NO Draw": 0,
@@ -665,7 +918,7 @@
    }
   },
   "bel.1:401878899": {
-   "lastlog": 1798295709.675756,
+   "lastlog": 1798306279.5631607,
    "streak": {
     "Draw YES": 0,
     "NO Draw": 0,
@@ -676,7 +929,7 @@
    }
   },
   "bel.1:401878902": {
-   "lastlog": 1798295709.585025,
+   "lastlog": 1798306279.5624073,
    "streak": {
     "Draw YES": 0,
     "KVC Westerlo YES": 0,
@@ -687,7 +940,7 @@
    }
   },
   "bel.1:401878903": {
-   "lastlog": 1798295709.584207,
+   "lastlog": 1798304180.3629508,
    "streak": {
     "Cercle Brugge KSV YES": 0,
     "Draw YES": 0,
@@ -742,7 +995,7 @@
    }
   },
   "eng.1:401878731": {
-   "lastlog": 1798295709.1331236,
+   "lastlog": 1798303999.7966838,
    "streak": {
     "AFC Bournemouth YES": 0,
     "Draw YES": 0,
@@ -753,7 +1006,7 @@
    }
   },
   "eng.1:401878732": {
-   "lastlog": 1798295709.1631937,
+   "lastlog": 1798306279.1570735,
    "streak": {
     "Draw YES": 0,
     "Manchester City YES": 0,
@@ -764,18 +1017,18 @@
    }
   },
   "eng.1:401878733": {
-   "lastlog": 1798295709.1337168,
+   "lastlog": 1798306279.155673,
    "streak": {
     "Draw YES": 0,
     "Hull City YES": 0,
     "Liverpool YES": 0,
     "NO Draw": 0,
     "NO Hull City": 0,
-    "NO Liverpool": 0
+    "NO Liverpool": 2
    }
   },
   "eng.1:401878734": {
-   "lastlog": 1798295709.1313818,
+   "lastlog": 1798303999.515656,
    "streak": {
     "Brighton & Hove Albion YES": 0,
     "Draw YES": 0,
@@ -819,7 +1072,7 @@
    }
   },
   "eng.1:401879196": {
-   "lastlog": 1798295709.132176,
+   "lastlog": 1798304179.7357864,
    "streak": {
     "Brentford YES": 0,
     "Draw YES": 0,
@@ -830,12 +1083,12 @@
    }
   },
   "eng.1:401879197": {
-   "lastlog": 1798295709.1306088,
+   "lastlog": 1798303879.8856635,
    "streak": {
     "Draw YES": 0,
     "Everton YES": 0,
     "NO Draw": 0,
-    "NO Everton": 0,
+    "NO Everton": 2,
     "NO Sunderland": 0,
     "Sunderland YES": 0
    }
@@ -1083,7 +1336,7 @@
    }
   },
   "sco.1:401878297": {
-   "lastlog": 1798295709.5554624,
+   "lastlog": 1798304000.519055,
    "streak": {
     "Aberdeen YES": 0,
     "Draw YES": 0,
@@ -1094,7 +1347,7 @@
    }
   },
   "sco.1:401878298": {
-   "lastlog": 1798295709.5561929,
+   "lastlog": 1798306279.5004969,
    "streak": {
     "Draw YES": 0,
     "Kilmarnock YES": 0,
@@ -1105,7 +1358,7 @@
    }
   },
   "sco.1:401878300": {
-   "lastlog": 1798295709.5547314,
+   "lastlog": 1798304120.1468892,
    "streak": {
     "Draw YES": 0,
     "Dundee United YES": 0,
@@ -1116,7 +1369,7 @@
    }
   },
   "sco.1:401878301": {
-   "lastlog": 1798295709.5540018,
+   "lastlog": 1798303880.8763773,
    "streak": {
     "Draw YES": 0,
     "Dundee YES": 0,
@@ -1127,7 +1380,7 @@
    }
   },
   "sco.1:401878302": {
-   "lastlog": 1798295709.5531235,
+   "lastlog": 1798303880.7143252,
    "streak": {
     "Celtic YES": 0,
     "Draw YES": 0,
