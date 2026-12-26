@@ -1,0 +1,1154 @@
+{
+ "A_right": [
+  {
+   "label": "Stephon Castle points 10+ YES",
+   "ticker": "KXNBAPTS-26DEC25SASNYK-SASSCASTLE5-10",
+   "side": "YES",
+   "ask": 0.85
+  },
+  {
+   "label": "Baylor Scheierman rebounds 2+ YES",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-2",
+   "side": "YES",
+   "ask": 0.86
+  },
+  {
+   "label": "Paul George assists 6+ NO",
+   "ticker": "KXNBAAST-26DEC25MIABOS-BOSPGEORGE13-6",
+   "side": "NO",
+   "ask": 0.79
+  },
+  {
+   "label": "Tyrese Maxey fg3m 4+ NO",
+   "ticker": "KXNBA3PT-26DEC25PHILAL-PHITMAXEY0-4",
+   "side": "NO",
+   "ask": 0.78
+  },
+  {
+   "label": "Rudy Gobert rebounds 16+ NO",
+   "ticker": "KXNBAREB-26DEC25OKCMIN-MINRGOBERT27-16",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Cameron Johnson fg3m 4+ NO",
+   "ticker": "KXNBA3PT-26DEC25DENGSW-DENCJOHNSON23-4",
+   "side": "NO",
+   "ask": 0.86
+  },
+  {
+   "label": "Kyle Monangai rushing_yards 20+ YES",
+   "ticker": "KXNFLRSHYDS-26DEC25GBCHI-CHIKMONANGAI25-20",
+   "side": "YES",
+   "ask": 0.86
+  },
+  {
+   "label": "Rome Odunze receiving_yards 25+ YES",
+   "ticker": "KXNFLRECYDS-26DEC25GBCHI-CHIRODUNZE15-25",
+   "side": "YES",
+   "ask": 0.83
+  },
+  {
+   "label": "Josh Allen passing_yards 175+ YES",
+   "ticker": "KXNFLPASSYDS-26DEC25BUFDEN-BUFJALLEN17-175",
+   "side": "YES",
+   "ask": 0.83
+  },
+  {
+   "label": "Rashid Shaheed receiving_yards 50+ NO",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-SEARSHAHEED22-50",
+   "side": "NO",
+   "ask": 0.88
+  },
+  {
+   "label": "Sam Darnold passing_yards 300+ NO",
+   "ticker": "KXNFLPASSYDS-26DEC25LARSEA-SEASDARNOLD14-300",
+   "side": "NO",
+   "ask": 0.87
+  }
+ ],
+ "A_lean": [
+  {
+   "label": "Josh Jacobs receptions 4+ NO",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBJJACOBS8-4",
+   "side": "NO",
+   "ask": 0.65
+  },
+  {
+   "label": "Dalton Kincaid receptions 4+ NO",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-BUFDKINCAID86-4",
+   "side": "NO",
+   "ask": 0.56
+  },
+  {
+   "label": "Jaxon Smith-Njigba receptions 7+ NO",
+   "ticker": "KXNFLREC-26DEC25LARSEA-SEAJSMITHNJIGBA11-7",
+   "side": "NO",
+   "ask": 0.48
+  },
+  {
+   "label": "Payton Pritchard fg3m 3+ NO",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPPRITCHARD11-3",
+   "side": "NO",
+   "ask": 0.54
+  },
+  {
+   "label": "Paul George points 20+ NO",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPGEORGE13-20",
+   "side": "NO",
+   "ask": 0.52
+  }
+ ],
+ "A_td_value": [
+  {
+   "label": "AJ Barner TD 1+ NO",
+   "ticker": "KXNFLTD-26DEC25LARSEA-SEAABARNER88-1",
+   "side": "NO",
+   "ask": 0.68
+  },
+  {
+   "label": "Matthew Golden TD 1+ NO",
+   "ticker": "KXNFLTD-26DEC25GBCHI-GBMGOLDEN0-1",
+   "side": "NO",
+   "ask": 0.6
+  },
+  {
+   "label": "Khalil Shakir TD 1+ YES",
+   "ticker": "KXNFLTD-26DEC25BUFDEN-BUFKSHAKIR10-1",
+   "side": "YES",
+   "ask": 0.28
+  }
+ ],
+ "B_full120": [
+  {
+   "label": "Payton Pritchard under 25 pts",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPPRITCHARD11-25",
+   "side": "NO",
+   "ask": 0.92
+  },
+  {
+   "label": "Josh Hart under 12 reb",
+   "ticker": "KXNBAREB-26DEC25SASNYK-NYKJHART3-12",
+   "side": "NO",
+   "ask": 0.92
+  },
+  {
+   "label": "Andrew Wiggins under 6 reb",
+   "ticker": "KXNBAREB-26DEC25MIABOS-MIAAWIGGINS22-6",
+   "side": "NO",
+   "ask": 0.92
+  },
+  {
+   "label": "Bo Melton under 30 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25GBCHI-GBBMELTON16-30",
+   "side": "NO",
+   "ask": 0.91
+  },
+  {
+   "label": "Payton Pritchard under 8 ast",
+   "ticker": "KXNBAAST-26DEC25MIABOS-BOSPPRITCHARD11-8",
+   "side": "NO",
+   "ask": 0.91
+  },
+  {
+   "label": "Chris Brooks under 40 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25GBCHI-GBCBROOKS30-40",
+   "side": "NO",
+   "ask": 0.9
+  },
+  {
+   "label": "Paul George under 6 threes",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPGEORGE13-6",
+   "side": "NO",
+   "ask": 0.9
+  },
+  {
+   "label": "Savion Williams under 6 rec",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBSWILLIAMS83-6",
+   "side": "NO",
+   "ask": 0.89
+  },
+  {
+   "label": "Luther Burden III under 8 rec",
+   "ticker": "KXNFLREC-26DEC25GBCHI-CHILBURDEN10-8",
+   "side": "NO",
+   "ask": 0.89
+  },
+  {
+   "label": "Bam Adebayo 10+ pts",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-MIABADEBAYO13-10",
+   "side": "YES",
+   "ask": 0.89
+  },
+  {
+   "label": "Bobby Portis 2+ reb",
+   "ticker": "KXNBAREB-26DEC25MIABOS-MIABPORTIS95-2",
+   "side": "YES",
+   "ask": 0.89
+  },
+  {
+   "label": "Julian Champagnie under 5 threes",
+   "ticker": "KXNBA3PT-26DEC25SASNYK-SASJCHAMPAGNIE30-5",
+   "side": "NO",
+   "ask": 0.88
+  },
+  {
+   "label": "Rashid Shaheed under 4 rec",
+   "ticker": "KXNFLREC-26DEC25LARSEA-SEARSHAHEED22-4",
+   "side": "NO",
+   "ask": 0.88
+  },
+  {
+   "label": "Savion Williams under 70 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25GBCHI-GBSWILLIAMS83-70",
+   "side": "NO",
+   "ask": 0.86
+  },
+  {
+   "label": "Kyle Monangai 20+ rush yds",
+   "ticker": "KXNFLRSHYDS-26DEC25GBCHI-CHIKMONANGAI25-20",
+   "side": "YES",
+   "ask": 0.86
+  },
+  {
+   "label": "Bam Adebayo under 6 ast",
+   "ticker": "KXNBAAST-26DEC25MIABOS-MIABADEBAYO13-6",
+   "side": "NO",
+   "ask": 0.87
+  },
+  {
+   "label": "Sam Darnold under 300 pass yds",
+   "ticker": "KXNFLPASSYDS-26DEC25LARSEA-SEASDARNOLD14-300",
+   "side": "NO",
+   "ask": 0.87
+  },
+  {
+   "label": "Kenrich Williams under 4 ast",
+   "ticker": "KXNBAAST-26DEC25OKCMIN-OKCKWILLIAMSSF-4",
+   "side": "NO",
+   "ask": 0.87
+  },
+  {
+   "label": "Christian Watson under 130 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25GBCHI-GBCWATSON9-130",
+   "side": "NO",
+   "ask": 0.87
+  },
+  {
+   "label": "Jonnu Smith NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25GBCHI-GBJSMITH18-1",
+   "side": "NO",
+   "ask": 0.87
+  },
+  {
+   "label": "Jamal Murray under 10 ast",
+   "ticker": "KXNBAAST-26DEC25DENGSW-DENJMURRAY27-10",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Rudy Gobert under 16 reb",
+   "ticker": "KXNBAREB-26DEC25OKCMIN-MINRGOBERT27-16",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Baylor Scheierman 2+ reb",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-2",
+   "side": "YES",
+   "ask": 0.85
+  },
+  {
+   "label": "Matthew Stafford under 10 rush yds",
+   "ticker": "KXNFLRSHYDS-26DEC25LARSEA-LARMSTAFFORD9-10",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "VJ Edgecombe under 20 pts",
+   "ticker": "KXNBAPTS-26DEC25PHILAL-PHIVEDGECOMBE77-20",
+   "side": "NO",
+   "ask": 0.86
+  },
+  {
+   "label": "Dylan Harper under 8 ast",
+   "ticker": "KXNBAAST-26DEC25SASNYK-SASDHARPER2-8",
+   "side": "NO",
+   "ask": 0.86
+  },
+  {
+   "label": "Devin Vassell under 4 threes",
+   "ticker": "KXNBA3PT-26DEC25SASNYK-SASDVASSELL24-4",
+   "side": "NO",
+   "ask": 0.86
+  },
+  {
+   "label": "Kyle Monangai under 3 rec",
+   "ticker": "KXNFLREC-26DEC25GBCHI-CHIKMONANGAI25-3",
+   "side": "NO",
+   "ask": 0.86
+  },
+  {
+   "label": "Josh Allen under 70 rush yds",
+   "ticker": "KXNFLRSHYDS-26DEC25BUFDEN-BUFJALLEN17-70",
+   "side": "NO",
+   "ask": 0.84
+  },
+  {
+   "label": "Stephon Castle 1+ threes",
+   "ticker": "KXNBA3PT-26DEC25SASNYK-SASSCASTLE5-1",
+   "side": "YES",
+   "ask": 0.85
+  },
+  {
+   "label": "Stephon Castle 10+ pts",
+   "ticker": "KXNBAPTS-26DEC25SASNYK-SASSCASTLE5-10",
+   "side": "YES",
+   "ask": 0.85
+  },
+  {
+   "label": "Dawson Knox NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25BUFDEN-BUFDKNOX88-1",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Dylan Harper under 3 threes",
+   "ticker": "KXNBA3PT-26DEC25SASNYK-SASDHARPER2-3",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Rashid Shaheed NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25LARSEA-SEARSHAHEED22-1",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "RJ Harvey under 7 rec",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-DENRHARVEY12-7",
+   "side": "NO",
+   "ask": 0.83
+  },
+  {
+   "label": "Jayson Tatum under 10 ast",
+   "ticker": "KXNBAAST-26DEC25MIABOS-BOSJTATUM0-10",
+   "side": "NO",
+   "ask": 0.82
+  },
+  {
+   "label": "Brandin Podziemski 10+ pts",
+   "ticker": "KXNBAPTS-26DEC25DENGSW-GSWBPODZIEMSKI2-10",
+   "side": "YES",
+   "ask": 0.83
+  },
+  {
+   "label": "Dylan Harper under 8 reb",
+   "ticker": "KXNBAREB-26DEC25SASNYK-SASDHARPER2-8",
+   "side": "NO",
+   "ask": 0.84
+  },
+  {
+   "label": "Mikal Bridges 1+ threes",
+   "ticker": "KXNBA3PT-26DEC25SASNYK-NYKMBRIDGES25-1",
+   "side": "YES",
+   "ask": 0.84
+  },
+  {
+   "label": "Klay Thompson under 20 pts",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-MIAKTHOMPSON11-20",
+   "side": "NO",
+   "ask": 0.84
+  },
+  {
+   "label": "Savion Williams NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25GBCHI-GBSWILLIAMS83-1",
+   "side": "NO",
+   "ask": 0.84
+  },
+  {
+   "label": "Jaden McDaniels under 25 pts",
+   "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-25",
+   "side": "NO",
+   "ask": 0.82
+  },
+  {
+   "label": "Paul George under 6 ast",
+   "ticker": "KXNBAAST-26DEC25MIABOS-BOSPGEORGE13-6",
+   "side": "NO",
+   "ask": 0.82
+  },
+  {
+   "label": "Shai Gilgeous-Alexander under 40 pts",
+   "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCSGILGEOUSALEXANDER2-40",
+   "side": "NO",
+   "ask": 0.82
+  },
+  {
+   "label": "Total: over 28.5",
+   "ticker": "KXNFLTOTAL-26DEC25LARSEA-29",
+   "side": "YES",
+   "ask": 0.83
+  },
+  {
+   "label": "Tyrese Maxey under 4 threes",
+   "ticker": "KXNBA3PT-26DEC25PHILAL-PHITMAXEY0-4",
+   "side": "NO",
+   "ask": 0.79
+  },
+  {
+   "label": "Isaiah Hartenstein under 6 ast",
+   "ticker": "KXNBAAST-26DEC25OKCMIN-OKCIHARTENSTEIN55-6",
+   "side": "NO",
+   "ask": 0.79
+  },
+  {
+   "label": "Kyle Monangai 8+ carries",
+   "ticker": "KXNFLRSHATT-26DEC25GBCHI-CHIKMONANGAI25-8",
+   "side": "YES",
+   "ask": 0.8
+  },
+  {
+   "label": "Trey Lyles under 8 reb",
+   "ticker": "KXNBAREB-26DEC25OKCMIN-MINTLYLES41-8",
+   "side": "NO",
+   "ask": 0.78
+  },
+  {
+   "label": "Jaden McDaniels under 6 ast",
+   "ticker": "KXNBAAST-26DEC25OKCMIN-MINJMCDANIELS3-6",
+   "side": "NO",
+   "ask": 0.77
+  },
+  {
+   "label": "Yaxel Lendeborg under 25 pts",
+   "ticker": "KXNBAPTS-26DEC25DENGSW-GSWYLENDEBORG1-25",
+   "side": "NO",
+   "ask": 0.77
+  },
+  {
+   "label": "Spread: Rams don't win by 4+",
+   "ticker": "KXNFLSPREAD-26DEC25LARSEA-LAR4",
+   "side": "NO",
+   "ask": 0.77
+  },
+  {
+   "label": "Total: under 235.5",
+   "ticker": "KXNBATOTAL-26DEC25OKCMIN-236",
+   "side": "NO",
+   "ask": 0.77
+  },
+  {
+   "label": "Spread: Warriors don't win by 6+",
+   "ticker": "KXNBASPREAD-26DEC25DENGSW-GSW6",
+   "side": "NO",
+   "ask": 0.76
+  },
+  {
+   "label": "Total: over 223.5",
+   "ticker": "KXNBATOTAL-26DEC25DENGSW-224",
+   "side": "YES",
+   "ask": 0.76
+  },
+  {
+   "label": "Klay Thompson under 5 threes",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-MIAKTHOMPSON11-5",
+   "side": "NO",
+   "ask": 0.73
+  },
+  {
+   "label": "Blake Corum under 22 carries",
+   "ticker": "KXNFLRSHATT-26DEC25LARSEA-LARBCORUM24-22",
+   "side": "NO",
+   "ask": 0.73
+  },
+  {
+   "label": "Spread: Thunder don't win by 6+",
+   "ticker": "KXNBASPREAD-26DEC25OKCMIN-OKC6",
+   "side": "NO",
+   "ask": 0.75
+  },
+  {
+   "label": "Jordan Love under 41 pass att",
+   "ticker": "KXNFLPASSATT-26DEC25GBCHI-GBJLOVE10-41",
+   "side": "NO",
+   "ask": 0.71
+  },
+  {
+   "label": "Bobby Portis under 10 pts",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-MIABPORTIS95-10",
+   "side": "NO",
+   "ask": 0.72
+  },
+  {
+   "label": "Jaxon Smith-Njigba under 120 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-SEAJSMITHNJIGBA11-120",
+   "side": "NO",
+   "ask": 0.69
+  },
+  {
+   "label": "Jordan Love under 300 pass yds",
+   "ticker": "KXNFLPASSYDS-26DEC25GBCHI-GBJLOVE10-300",
+   "side": "NO",
+   "ask": 0.68
+  },
+  {
+   "label": "AJ Barner NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25LARSEA-SEAABARNER88-1",
+   "side": "NO",
+   "ask": 0.68
+  },
+  {
+   "label": "Josh Jacobs under 4 rec",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBJJACOBS8-4",
+   "side": "NO",
+   "ask": 0.66
+  },
+  {
+   "label": "Kenrich Williams under 6 reb",
+   "ticker": "KXNBAREB-26DEC25OKCMIN-OKCKWILLIAMSSF-6",
+   "side": "NO",
+   "ask": 0.66
+  },
+  {
+   "label": "Baylor Scheierman 5+ pts",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-BOSBSCHEIERMAN55-5",
+   "side": "YES",
+   "ask": 0.66
+  },
+  {
+   "label": "Payton Pritchard under 4 reb",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSPPRITCHARD11-4",
+   "side": "NO",
+   "ask": 0.66
+  },
+  {
+   "label": "Pat Bryant under 6 rec",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-DENPBRYANT13-6",
+   "side": "NO",
+   "ask": 0.66
+  },
+  {
+   "label": "Jalen Brunson under 4 reb",
+   "ticker": "KXNBAREB-26DEC25SASNYK-NYKJBRUNSON11-4",
+   "side": "NO",
+   "ask": 0.64
+  },
+  {
+   "label": "Ayo Dosunmu under 3 threes",
+   "ticker": "KXNBA3PT-26DEC25OKCMIN-MINADOSUNMU13-3",
+   "side": "NO",
+   "ask": 0.64
+  },
+  {
+   "label": "Nuggets ML",
+   "ticker": "KXNBAGAME-26DEC25DENGSW-DEN",
+   "side": "YES",
+   "ask": 0.64
+  },
+  {
+   "label": "Seahawks ML",
+   "ticker": "KXNFLGAME-26DEC25LARSEA-SEA",
+   "side": "YES",
+   "ask": 0.65
+  },
+  {
+   "label": "Bam Adebayo under 2 threes",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-MIABADEBAYO13-2",
+   "side": "NO",
+   "ask": 0.6
+  },
+  {
+   "label": "RJ Harvey under 40 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENRHARVEY12-40",
+   "side": "NO",
+   "ask": 0.6
+  },
+  {
+   "label": "Yaxel Lendeborg 4+ ast",
+   "ticker": "KXNBAAST-26DEC25DENGSW-GSWYLENDEBORG1-4",
+   "side": "YES",
+   "ask": 0.61
+  },
+  {
+   "label": "Wolves ML",
+   "ticker": "KXNBAGAME-26DEC25OKCMIN-MIN",
+   "side": "YES",
+   "ask": 0.63
+  },
+  {
+   "label": "Josh Allen 225+ pass yds",
+   "ticker": "KXNFLPASSYDS-26DEC25BUFDEN-BUFJALLEN17-225",
+   "side": "YES",
+   "ask": 0.59
+  },
+  {
+   "label": "Matthew Golden under 6 rec",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBMGOLDEN0-6",
+   "side": "NO",
+   "ask": 0.59
+  },
+  {
+   "label": "Matthew Golden NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25GBCHI-GBMGOLDEN0-1",
+   "side": "NO",
+   "ask": 0.6
+  },
+  {
+   "label": "Ayo Dosunmu under 20 pts",
+   "ticker": "KXNBAPTS-26DEC25OKCMIN-MINADOSUNMU13-20",
+   "side": "NO",
+   "ask": 0.59
+  },
+  {
+   "label": "Jayson Tatum under 30 pts",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-BOSJTATUM0-30",
+   "side": "NO",
+   "ask": 0.57
+  },
+  {
+   "label": "Brandin Podziemski under 6 reb",
+   "ticker": "KXNBAREB-26DEC25DENGSW-GSWBPODZIEMSKI2-6",
+   "side": "NO",
+   "ask": 0.57
+  },
+  {
+   "label": "D'Andre Swift 12+ carries",
+   "ticker": "KXNFLRSHATT-26DEC25GBCHI-CHIDSWIFT4-12",
+   "side": "YES",
+   "ask": 0.58
+  },
+  {
+   "label": "Dalton Kincaid under 4 rec",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-BUFDKINCAID86-4",
+   "side": "NO",
+   "ask": 0.55
+  },
+  {
+   "label": "Jonah Coleman 2+ rec",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-DENJCOLEMAN20-2",
+   "side": "YES",
+   "ask": 0.56
+  },
+  {
+   "label": "Yaxel Lendeborg under 8 reb",
+   "ticker": "KXNBAREB-26DEC25DENGSW-GSWYLENDEBORG1-8",
+   "side": "NO",
+   "ask": 0.56
+  },
+  {
+   "label": "Trey Lyles under 10 pts",
+   "ticker": "KXNBAPTS-26DEC25OKCMIN-MINTLYLES41-10",
+   "side": "NO",
+   "ask": 0.56
+  },
+  {
+   "label": "Christian Watson NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25GBCHI-GBCWATSON9-1",
+   "side": "NO",
+   "ask": 0.57
+  },
+  {
+   "label": "VJ Edgecombe under 6 reb",
+   "ticker": "KXNBAREB-26DEC25PHILAL-PHIVEDGECOMBE77-6",
+   "side": "NO",
+   "ask": 0.55
+  },
+  {
+   "label": "Rashid Shaheed under 20 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-SEARSHAHEED22-20",
+   "side": "NO",
+   "ask": 0.55
+  },
+  {
+   "label": "James Cook under 2 rec",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-BUFJCOOK4-2",
+   "side": "NO",
+   "ask": 0.56
+  },
+  {
+   "label": "Josh Jacobs under 20 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25GBCHI-GBJJACOBS8-20",
+   "side": "NO",
+   "ask": 0.54
+  },
+  {
+   "label": "James Cook under 10 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-BUFJCOOK4-10",
+   "side": "NO",
+   "ask": 0.55
+  },
+  {
+   "label": "Carter Bryant 5+ pts",
+   "ticker": "KXNBAPTS-26DEC25SASNYK-SASCBRYANT11-5",
+   "side": "YES",
+   "ask": 0.53
+  },
+  {
+   "label": "Paul George under 20 pts",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-BOSPGEORGE13-20",
+   "side": "NO",
+   "ask": 0.5
+  },
+  {
+   "label": "Jaxon Smith-Njigba NO anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25LARSEA-SEAJSMITHNJIGBA11-1",
+   "side": "NO",
+   "ask": 0.51
+  },
+  {
+   "label": "Stephon Castle under 8 ast",
+   "ticker": "KXNBAAST-26DEC25SASNYK-SASSCASTLE5-8",
+   "side": "NO",
+   "ask": 0.51
+  },
+  {
+   "label": "Ayo Dosunmu under 4 ast",
+   "ticker": "KXNBAAST-26DEC25OKCMIN-MINADOSUNMU13-4",
+   "side": "NO",
+   "ask": 0.48
+  },
+  {
+   "label": "Pat Bryant under 60 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENPBRYANT13-60",
+   "side": "NO",
+   "ask": 0.49
+  },
+  {
+   "label": "Jaden McDaniels under 2 threes",
+   "ticker": "KXNBA3PT-26DEC25OKCMIN-MINJMCDANIELS3-2",
+   "side": "NO",
+   "ask": 0.5
+  },
+  {
+   "label": "Davion Mitchell under 2 threes",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-MIADMITCHELL2-2",
+   "side": "NO",
+   "ask": 0.5
+  },
+  {
+   "label": "Tyrese Maxey under 25 pts",
+   "ticker": "KXNBAPTS-26DEC25PHILAL-PHITMAXEY0-25",
+   "side": "NO",
+   "ask": 0.48
+  },
+  {
+   "label": "Dalton Kincaid under 40 rec yds",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-BUFDKINCAID86-40",
+   "side": "NO",
+   "ask": 0.49
+  },
+  {
+   "label": "Josh Jacobs under 16 carries",
+   "ticker": "KXNFLRSHATT-26DEC25GBCHI-GBJJACOBS8-16",
+   "side": "NO",
+   "ask": 0.49
+  },
+  {
+   "label": "Khalil Shakir YES anytime TD \u2020",
+   "ticker": "KXNFLTD-26DEC25BUFDEN-BUFKSHAKIR10-1",
+   "side": "YES",
+   "ask": 0.28
+  }
+ ],
+ "C_top20": [
+  {
+   "label": "Matthew Stafford rushing_yards 10+ NO",
+   "ticker": "KXNFLRSHYDS-26DEC25LARSEA-LARMSTAFFORD9-10",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Josh Jacobs receptions 6+ NO",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBJJACOBS8-6",
+   "side": "NO",
+   "ask": 0.9
+  },
+  {
+   "label": "Bo Melton receiving_yards 25+ NO",
+   "ticker": "KXNFLRECYDS-26DEC25GBCHI-GBBMELTON16-25",
+   "side": "NO",
+   "ask": 0.89
+  },
+  {
+   "label": "Savion Williams receptions 6+ NO",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBSWILLIAMS83-6",
+   "side": "NO",
+   "ask": 0.89
+  },
+  {
+   "label": "Baylor Scheierman rebounds 2+ YES",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-2",
+   "side": "YES",
+   "ask": 0.85
+  },
+  {
+   "label": "James Cook receiving_yards 30+ NO",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-BUFJCOOK4-30",
+   "side": "NO",
+   "ask": 0.9
+  },
+  {
+   "label": "Payton Pritchard fg3m 5+ NO",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPPRITCHARD11-5",
+   "side": "NO",
+   "ask": 0.87
+  },
+  {
+   "label": "Rashid Shaheed receiving_yards 50+ NO",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-SEARSHAHEED22-50",
+   "side": "NO",
+   "ask": 0.88
+  },
+  {
+   "label": "Jaden McDaniels points 25+ NO",
+   "ticker": "KXNBAPTS-26DEC25OKCMIN-MINJMCDANIELS3-25",
+   "side": "NO",
+   "ask": 0.82
+  },
+  {
+   "label": "Tyrese Maxey assists 8+ NO",
+   "ticker": "KXNBAAST-26DEC25PHILAL-PHITMAXEY0-8",
+   "side": "NO",
+   "ask": 0.89
+  },
+  {
+   "label": "Jamal Murray assists 10+ NO",
+   "ticker": "KXNBAAST-26DEC25DENGSW-DENJMURRAY27-10",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Jordan Love passing_yards 350+ NO",
+   "ticker": "KXNFLPASSYDS-26DEC25GBCHI-GBJLOVE10-350",
+   "side": "NO",
+   "ask": 0.87
+  },
+  {
+   "label": "Pat Bryant receptions 8+ NO",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-DENPBRYANT13-8",
+   "side": "NO",
+   "ask": 0.88
+  },
+  {
+   "label": "Matthew Golden receptions 8+ NO",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBMGOLDEN0-8",
+   "side": "NO",
+   "ask": 0.85
+  },
+  {
+   "label": "Paul George assists 6+ NO",
+   "ticker": "KXNBAAST-26DEC25MIABOS-BOSPGEORGE13-6",
+   "side": "NO",
+   "ask": 0.82
+  },
+  {
+   "label": "Ayo Dosunmu fg3m 4+ NO",
+   "ticker": "KXNBA3PT-26DEC25OKCMIN-MINADOSUNMU13-4",
+   "side": "NO",
+   "ask": 0.83
+  },
+  {
+   "label": "Brandin Podziemski points 10+ YES",
+   "ticker": "KXNBAPTS-26DEC25DENGSW-GSWBPODZIEMSKI2-10",
+   "side": "YES",
+   "ask": 0.83
+  },
+  {
+   "label": "Jaxon Smith-Njigba receptions 10+ NO",
+   "ticker": "KXNFLREC-26DEC25LARSEA-SEAJSMITHNJIGBA11-10",
+   "side": "NO",
+   "ask": 0.84
+  },
+  {
+   "label": "Dalton Kincaid receiving_yards 70+ NO",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-BUFDKINCAID86-70",
+   "side": "NO",
+   "ask": 0.81
+  },
+  {
+   "label": "Josh Hart rebounds 10+ NO",
+   "ticker": "KXNBAREB-26DEC25SASNYK-NYKJHART3-10",
+   "side": "NO",
+   "ask": 0.79
+  }
+ ],
+ "D_payout": [
+  {
+   "label": "Jonah Coleman receptions 2+ YES",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-DENJCOLEMAN20-2",
+   "side": "YES",
+   "ask": 0.56
+  },
+  {
+   "label": "Baylor Scheierman rebounds 4+ YES",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-4",
+   "side": "YES",
+   "ask": 0.55
+  },
+  {
+   "label": "Jaden McDaniels fg3m 2+ NO",
+   "ticker": "KXNBA3PT-26DEC25OKCMIN-MINJMCDANIELS3-2",
+   "side": "NO",
+   "ask": 0.5
+  },
+  {
+   "label": "Tyler Higbee receptions 3+ NO",
+   "ticker": "KXNFLREC-26DEC25LARSEA-LARTHIGBEE89-3",
+   "side": "NO",
+   "ask": 0.44
+  },
+  {
+   "label": "Josh Jacobs receptions 3+ NO",
+   "ticker": "KXNFLREC-26DEC25GBCHI-GBJJACOBS8-3",
+   "side": "NO",
+   "ask": 0.44
+  },
+  {
+   "label": "Adam Trautman receiving_yards 10+ YES",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENATRAUTMAN82-10",
+   "side": "YES",
+   "ask": 0.45
+  },
+  {
+   "label": "Yaxel Lendeborg assists 4+ YES",
+   "ticker": "KXNBAAST-26DEC25DENGSW-GSWYLENDEBORG1-4",
+   "side": "YES",
+   "ask": 0.61
+  },
+  {
+   "label": "Matthew Golden TD 1+ TD NO",
+   "ticker": "KXNFLTD-26DEC25GBCHI-GBMGOLDEN0-1",
+   "side": "NO",
+   "ask": 0.58
+  },
+  {
+   "label": "Ayo Dosunmu rebounds 4+ NO",
+   "ticker": "KXNBAREB-26DEC25OKCMIN-MINADOSUNMU13-4",
+   "side": "NO",
+   "ask": 0.43
+  },
+  {
+   "label": "Jaxon Smith-Njigba TD 1+ TD NO",
+   "ticker": "KXNFLTD-26DEC25LARSEA-SEAJSMITHNJIGBA11-1",
+   "side": "NO",
+   "ask": 0.51
+  },
+  {
+   "label": "Paul George rebounds 4+ NO",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSPGEORGE13-4",
+   "side": "NO",
+   "ask": 0.31
+  },
+  {
+   "label": "Bobby Portis points 5+ NO",
+   "ticker": "KXNBAPTS-26DEC25MIABOS-MIABPORTIS95-5",
+   "side": "NO",
+   "ask": 0.34
+  },
+  {
+   "label": "Payton Pritchard fg3m 2+ NO",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPPRITCHARD11-2",
+   "side": "NO",
+   "ask": 0.31
+  },
+  {
+   "label": "VJ Edgecombe assists 6+ YES",
+   "ticker": "KXNBAAST-26DEC25PHILAL-PHIVEDGECOMBE77-6",
+   "side": "YES",
+   "ask": 0.25
+  },
+  {
+   "label": "Jonah Coleman receiving_yards 25+ YES",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENJCOLEMAN20-25",
+   "side": "YES",
+   "ask": 0.22
+  }
+ ],
+ "E_roles": [
+  {
+   "label": "Baylor Scheierman  4 YES",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSBSCHEIERMAN55-4",
+   "side": "YES",
+   "ask": 0.55
+  },
+  {
+   "label": "Yaxel Lendeborg  4 YES",
+   "ticker": "KXNBAAST-26DEC25DENGSW-GSWYLENDEBORG1-4",
+   "side": "YES",
+   "ask": 0.61
+  },
+  {
+   "label": "RJ Harvey  5 YES",
+   "ticker": "KXNFLREC-26DEC25BUFDEN-DENRHARVEY12-5",
+   "side": "YES",
+   "ask": 0.45
+  },
+  {
+   "label": "Payton Pritchard  3 NO",
+   "ticker": "KXNBA3PT-26DEC25MIABOS-BOSPPRITCHARD11-3",
+   "side": "NO",
+   "ask": 0.53
+  },
+  {
+   "label": "Blake Corum  70 YES",
+   "ticker": "KXNFLRSHYDS-26DEC25LARSEA-LARBCORUM24-70",
+   "side": "YES",
+   "ask": 0.53
+  },
+  {
+   "label": "Jaden McDaniels  2 NO",
+   "ticker": "KXNBA3PT-26DEC25OKCMIN-MINJMCDANIELS3-2",
+   "side": "NO",
+   "ask": 0.5
+  },
+  {
+   "label": "Josh Jacobs  60 YES",
+   "ticker": "KXNFLRSHYDS-26DEC25GBCHI-GBJJACOBS8-60",
+   "side": "YES",
+   "ask": 0.47
+  },
+  {
+   "label": "Tyler Higbee  3 NO",
+   "ticker": "KXNFLREC-26DEC25LARSEA-LARTHIGBEE89-3",
+   "side": "NO",
+   "ask": 0.44
+  },
+  {
+   "label": "Pat Bryant  60 YES",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENPBRYANT13-60",
+   "side": "YES",
+   "ask": 0.53
+  },
+  {
+   "label": "Konata Mumpfield  30 YES",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-LARKMUMPFIELD4-30",
+   "side": "YES",
+   "ask": 0.65
+  },
+  {
+   "label": "VJ Edgecombe  6 NO",
+   "ticker": "KXNBAREB-26DEC25PHILAL-PHIVEDGECOMBE77-6",
+   "side": "NO",
+   "ask": 0.55
+  },
+  {
+   "label": "Adam Trautman  10 YES",
+   "ticker": "KXNFLRECYDS-26DEC25BUFDEN-DENATRAUTMAN82-10",
+   "side": "YES",
+   "ask": 0.45
+  },
+  {
+   "label": "Paul George  4 NO",
+   "ticker": "KXNBAREB-26DEC25MIABOS-BOSPGEORGE13-4",
+   "side": "NO",
+   "ask": 0.31
+  }
+ ],
+ "F_rams": [
+  {
+   "label": "Konata Mumpfield 3+ YES",
+   "ticker": "KXNFLREC-26DEC25LARSEA-LARKMUMPFIELD4-3",
+   "side": "YES",
+   "ask": 0.69
+  },
+  {
+   "label": "Tyler Higbee 4+ NO",
+   "ticker": "KXNFLREC-26DEC25LARSEA-LARTHIGBEE89-4",
+   "side": "NO",
+   "ask": 0.65
+  },
+  {
+   "label": "Konata Mumpfield 30+ YES",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-LARKMUMPFIELD4-30",
+   "side": "YES",
+   "ask": 0.65
+  }
+ ],
+ "G_night": [
+  {
+   "label": "LaMelo Ball 6+ NO",
+   "ticker": "KXNBAREB-26DEC25OKCMIN-MINLBALL1-6",
+   "side": "NO",
+   "ask": 0.63
+  },
+  {
+   "label": "Bennett Stirtz 2+ YES",
+   "ticker": "KXNBAREB-26DEC25OKCMIN-OKCBSTIRTZ14-2",
+   "side": "YES",
+   "ask": 0.63
+  },
+  {
+   "label": "Ayo Dosunmu 3+ NO",
+   "ticker": "KXNBA3PT-26DEC25OKCMIN-MINADOSUNMU13-3",
+   "side": "NO",
+   "ask": 0.64
+  },
+  {
+   "label": "Rudy Gobert 2+ YES",
+   "ticker": "KXNBAAST-26DEC25OKCMIN-MINRGOBERT27-2",
+   "side": "YES",
+   "ask": 0.59
+  },
+  {
+   "label": "Shai Gilgeous-Alexander 35+ NO",
+   "ticker": "KXNBAPTS-26DEC25OKCMIN-OKCSGILGEOUSALEXANDER2-35",
+   "side": "NO",
+   "ask": 0.62
+  },
+  {
+   "label": "Tyler Higbee 4+ NO",
+   "ticker": "KXNFLREC-26DEC25LARSEA-LARTHIGBEE89-4",
+   "side": "NO",
+   "ask": 0.65
+  },
+  {
+   "label": "Blake Corum 70+ YES",
+   "ticker": "KXNFLRSHYDS-26DEC25LARSEA-LARBCORUM24-70",
+   "side": "YES",
+   "ask": 0.53
+  },
+  {
+   "label": "Konata Mumpfield 30+ YES",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-LARKMUMPFIELD4-30",
+   "side": "YES",
+   "ask": 0.65
+  },
+  {
+   "label": "Rashid Shaheed 25+ NO",
+   "ticker": "KXNFLRECYDS-26DEC25LARSEA-SEARSHAHEED22-25",
+   "side": "NO",
+   "ask": 0.64
+  },
+  {
+   "label": "Matthew Stafford 33+ NO",
+   "ticker": "KXNFLPASSATT-26DEC25LARSEA-LARMSTAFFORD9-33",
+   "side": "NO",
+   "ask": 0.58
+  },
+  {
+   "label": "Yaxel Lendeborg 4+ YES",
+   "ticker": "KXNBAAST-26DEC25DENGSW-GSWYLENDEBORG1-4",
+   "side": "YES",
+   "ask": 0.62
+  },
+  {
+   "label": "Cameron Johnson 3+ NO",
+   "ticker": "KXNBA3PT-26DEC25DENGSW-DENCJOHNSON23-3",
+   "side": "NO",
+   "ask": 0.63
+  },
+  {
+   "label": "Julian Strawther 10+ YES",
+   "ticker": "KXNBAPTS-26DEC25DENGSW-DENJSTRAWTHER1-10",
+   "side": "YES",
+   "ask": 0.55
+  },
+  {
+   "label": "Brandin Podziemski 20+ YES",
+   "ticker": "KXNBAPTS-26DEC25DENGSW-GSWBPODZIEMSKI2-20",
+   "side": "YES",
+   "ask": 0.3
+  }
+ ]
+}
