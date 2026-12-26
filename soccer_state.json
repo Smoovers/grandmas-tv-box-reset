@@ -596,8 +596,19 @@
  ],
  "cut_watch": [],
  "open": {},
- "samples": 6266,
+ "samples": 6440,
  "seen": {
+  "bel.1:401878906": {
+   "lastlog": 1798274511.756813,
+   "streak": {
+    "Club Brugge YES": 0,
+    "Draw YES": 0,
+    "NO Club Brugge": 0,
+    "NO Draw": 0,
+    "NO Royal Charleroi SC": 0,
+    "Royal Charleroi SC YES": 0
+   }
+  },
   "bel.1:401878907": {
    "lastlog": 1797797293.291261,
    "streak": {
@@ -629,6 +640,17 @@
     "NO Draw": 0,
     "NO Standard Liege": 0,
     "Standard Liege YES": 0
+   }
+  },
+  "eng.1:401878737": {
+   "lastlog": 1798274511.3669248,
+   "streak": {
+    "Aston Villa YES": 0,
+    "Draw YES": 0,
+    "Leeds United YES": 0,
+    "NO Aston Villa": 0,
+    "NO Draw": 0,
+    "NO Leeds United": 0
    }
   },
   "eng.1:401878738": {
